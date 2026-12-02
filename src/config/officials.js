@@ -98,14 +98,14 @@ export const OFFICIAL_EFFECT_TYPES = {
         description: (val, target) => `${target}原料消耗 ${(val * 100).toFixed(0)}%`,
     },
 
-    // 税收收入加成
+    // 奉献收入加成
     income_percent: {
         type: 'taxIncome',
         category: 'economy',
         valueRange: [0.06, 0.22], // 大幅提升
         weight: 12,
         costMultiplier: 1.5,
-        description: (val) => `税收收入 +${(val * 100).toFixed(0)}%`,
+        description: (val) => `奉献收入 +${(val * 100).toFixed(0)}%`,
     },
 
     // 固定被动产出
@@ -312,7 +312,7 @@ export const OFFICIAL_EFFECT_TYPES = {
 // [DEPRECATED] 此配置已废弃，不再使用批处理机制
 // 原因：
 // 1. 建筑生产、工资发放、盈利都是每个Tick更新的
-// 2. 官员的收入（薪水、产业收益）和支出（消费、税收）应该实时计算
+// 2. 官员的收入（薪水、产业收益）和支出（消费、奉献）应该实时计算
 // 3. 投资决策已有内置冷却时间（INVESTMENT_COOLDOWN=90, UPGRADE_COOLDOWN=60），不会造成性能问题
 // 现在所有官员每个Tick都进行完整计算，确保数据实时性
 export const OFFICIAL_SIM_CONFIG = {
@@ -360,13 +360,13 @@ export const OFFICIAL_DRAWBACK_TYPES = {
         description: (val, target) => `${target} 满意度 ${val}`,
     },
 
-    // 腐败 - 税收损失 (新增)
+    // 腐败 - 奉献损失 (新增)
     corruption: {
         type: 'corruption',
         category: 'economy',
         valueRange: [0.02, 0.08],
         weight: 15,
-        description: (val) => `腐败：税收损失 ${(val * 100).toFixed(0)}%`,
+        description: (val) => `腐败：奉献损失 ${(val * 100).toFixed(0)}%`,
     },
 
     // 班底冲突 - 联盟内部稳定度降低 (新增)
@@ -1297,7 +1297,7 @@ const GLOBAL_VALUE_SCALE_TYPES = new Set([
 // 效果类型权重：调整为更均衡的数值，避免某些效果估值过高
 const EFFECT_TYPE_WEIGHTS = {
     // 经济类：高价值但不要太极端
-    taxIncome: 1.4,      // 降低：税收收入
+    taxIncome: 1.4,      // 降低：奉献收入
     taxEfficiency: 1.3,      // 降低：征收效率
     tradeBonus: 1.2,         // 降低：贸易利润
 

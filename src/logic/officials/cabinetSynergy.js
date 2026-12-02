@@ -208,9 +208,9 @@ export const REFORM_DECREES = {
         cooldown: 240,
         cost: 500,
         effects: {
-            taxIncome: 0.25, // 税收收入 +25%
+            taxIncome: 0.25, // 奉献收入 +25%
         },
-        description: '税收收入 +25%',
+        description: '奉献收入 +25%',
     },
     industrialSubsidy: {
         id: 'industrialSubsidy',
@@ -221,9 +221,9 @@ export const REFORM_DECREES = {
         cost: 800,
         effects: {
             industry: 0.20, // 工业产出 +20%
-            taxIncome: -0.10, // 税收 -10%（补贴成本）
+            taxIncome: -0.10, // 奉献 -10%（补贴成本）
         },
-        description: '工业产出 +20%，税收 -10%',
+        description: '工业产出 +20%，奉献 -10%',
     },
     migrationIncentive: {
         id: 'migrationIncentive',
@@ -256,12 +256,12 @@ export const REFORM_DECREES = {
         icon: 'Gift',
         duration: 45,
         cooldown: 200,
-        cost: 0, // 无前置成本，但损失税收
+        cost: 0, // 无前置成本，但损失奉献
         effects: {
-            taxIncome: -0.30, // 税收 -30%
+            taxIncome: -0.30, // 奉献 -30%
             stability: 0.15, // 稳定度 +15%
         },
-        description: '税收 -30%，稳定度 +15%',
+        description: '奉献 -30%，稳定度 +15%',
     },
     forced_labor: {
         id: 'forced_labor',
@@ -736,10 +736,10 @@ const MIN_EXPANSION_STAFFING_RATIO = 1.0;
 
 /**
  * 计算建筑的每座利润
- * 利润 = 产出价值 - 投入成本 - 营业税 - 雇员工资
+ * 利润 = 产出价值 - 投入成本 - 营业奉献 - 雇员工资
  * @param {Object} building - 建筑配置
  * @param {Object} market - 市场数据 { prices: {...}, wages: {...} }
- * @param {Object} taxPolicies - 税收政策
+ * @param {Object} taxPolicies - 奉献章程
  * @returns {Object} { profit, outputValue, inputValue, wageCost, businessTax }
  */
 export const calculateBuildingProfit = (building, market = {}, taxPolicies = {}, { taxEfficiency = 1 } = {}) => {
@@ -771,7 +771,7 @@ export const calculateBuildingProfit = (building, market = {}, taxPolicies = {},
         (sum, [res, val]) => sum + getPrice(res, true) * val, 0
     );
 
-    // 营业税 WYSIWYG：正值=直接税率(如0.5=50%)，负值=每栋固定补贴🪙
+    // 营业奉献 WYSIWYG：正值=直接奉献比例(如0.5=50%)，负值=每栋固定补贴🪙
     const businessTaxRate = getBusinessTaxRate(building.id, taxPolicies?.businessTaxRates || {});
     const rawBusinessTax = businessTaxRate < 0
         ? businessTaxRate
@@ -807,7 +807,7 @@ export const calculateBuildingProfit = (building, market = {}, taxPolicies = {},
  * @param {Object} expansionSettings - 玩家设置 { buildingId: { allowed } }
  * @param {number} currentCount - 当前建筑数量
  * @param {Object} market - 市场数据 { prices: {...}, wages: {...} }
- * @param {Object} taxPolicies - 税收政策
+ * @param {Object} taxPolicies - 奉献章程
  * @param {Object} staffingRatios - 建筑岗位填充率 { buildingId: ratio }
  * @returns {Object} { canExpand, reason, cost, profit, roi }
  */
@@ -866,7 +866,7 @@ export const canOwnerExpand = (building, ownerStratum, ownerWealth, expansionSet
  * @param {Object} expansionSettings - 扩张设置
  * @param {Object} buildingCounts - 当前建筑数量 { buildingId: count }
  * @param {Object} market - 市场数据 { prices: {...}, wages: {...} }
- * @param {Object} taxPolicies - 税收政策
+ * @param {Object} taxPolicies - 奉献章程
  * @param {Object} staffingRatios - 建筑岗位填充率 { buildingId: ratio }
  * @returns {Object} { expansions, wealthDeductions }
  */
@@ -1059,7 +1059,7 @@ export const calculateBuyPriceControl = (resourceKey, amount, marketPrice, price
  * 计算单次出售交易的政府价格管制效果
  * 当卖家出售资源时：
  * - 若市场价 < 政府收购价：政府支付差价给卖家（保底收购）
- * - 若市场价 > 政府收购价：卖家上缴差价给政府（超额利润税）
+ * - 若市场价 > 政府收购价：卖家上缴差价给政府（超额利润奉献）
  * 
  * @param {string} resourceKey - 资源键
  * @param {number} amount - 交易数量
@@ -1081,7 +1081,7 @@ export const calculateSellPriceControl = (resourceKey, amount, marketPrice, pric
     // 卖家实际获得的价格是政府收购价
     const effectivePrice = govBuyPrice;
 
-    // 政府全额支付收购款，不再是补差价或收税
+    // 政府全额支付收购款，不再是补差价或收奉献
     // 无论市场价如何，政府都必须支付 govBuyPrice * amount
     // 这总是政府的支出 (isIncome: false)
     const totalCost = govBuyPrice * amount;
@@ -1091,14 +1091,14 @@ export const calculateSellPriceControl = (resourceKey, amount, marketPrice, pric
 
 /**
  * 应用购买时的价格管制效果
- * 修改实际支付成本，并更新税务分解
+ * 修改实际支付成本，并更新奉献事务分解
  * 
  * @param {Object} params - 参数对象
  * @param {string} params.resourceKey - 资源键
  * @param {number} params.amount - 交易数量
  * @param {number} params.marketPrice - 市场价格
  * @param {Object} params.priceControls - 价格管制设置
- * @param {Object} params.taxBreakdown - 税务分解对象（会被修改）
+ * @param {Object} params.taxBreakdown - 奉献事务分解对象（会被修改）
  * @param {Object} params.resources - 资源对象（用于政府支出时扣除银币）
  * @returns {Object} { effectivePrice: number, success: boolean }
  */
@@ -1149,7 +1149,7 @@ export const applyBuyPriceControl = ({
  * @param {number} params.amount - 交易数量
  * @param {number} params.marketPrice - 市场价格
  * @param {Object} params.priceControls - 价格管制设置
- * @param {Object} params.taxBreakdown - 税务分解对象（会被修改）
+ * @param {Object} params.taxBreakdown - 奉献事务分解对象（会被修改）
  * @param {Object} params.resources - 资源对象（用于政府支出时扣除银币）
  * @returns {Object} { effectivePrice: number, success: boolean }
  */
@@ -1167,7 +1167,7 @@ export const applySellPriceControl = ({
 
     if (result.adjustment > 0) {
         if (result.isIncome) {
-            // 政府收入（超额利润税）
+            // 政府收入（超额利润奉献）
             taxBreakdown.priceControlIncome = (taxBreakdown.priceControlIncome || 0) + result.adjustment;
         } else {
             // 政府支出（保底收购补贴）

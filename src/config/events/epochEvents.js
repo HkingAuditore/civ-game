@@ -1542,7 +1542,7 @@ export const EPOCH_EVENTS = [
         name: '农民起义',
         icon: 'Pitchfork',
         image: null,
-        description: '不堪重负的农民们拿起草叉和镰刀，在一位神秘领袖的带领下起义了。他们要求减免税赋，废除农奴制度。',
+        description: '不堪重负的农民们拿起草叉和镰刀，在一位神秘领袖的带领下起义了。他们要求减免奉献赋，废除农奴制度。',
         triggerConditions: {
             minEpoch: 3,
             maxEpoch: 5,
@@ -1572,7 +1572,7 @@ export const EPOCH_EVENTS = [
             {
                 id: 'negotiate_terms',
                 text: '谈判让步',
-                description: '减免部分税赋，换取和平。',
+                description: '减免部分奉献，换取安宁。',
                 effects: {
                     resourcePercent: {
                         silver: -0.02,
@@ -2704,7 +2704,7 @@ export const EPOCH_EVENTS = [
             {
                 id: 'incentivize_private',
                 text: '鼓励私人建设',
-                description: '给予开发商税收优惠。',
+                description: '给予开发商奉献优惠。',
                 effects: {
                     resourcePercent: {
                         silver: -0.02,
@@ -3586,7 +3586,7 @@ export const EPOCH_EVENTS = [
         id: 'grand_secretary_reform',
         name: '首辅改革',
         icon: 'Scale',
-        description: '一位铁腕首辅大臣主持朝政，推行"一条鞭法"简化税制，清丈全国土地，严厉打击贪腐。他的改革触动了既得利益者的蛋糕。',
+        description: '一位铁腕首辅大臣主持朝政，推行"一条鞭法"简化奉献章程，清丈全国土地，严厉打击贪腐。他的改革触动了既得利益者的蛋糕。',
         triggerConditions: {
             minEpoch: 4,
             maxEpoch: 6,
@@ -3683,7 +3683,7 @@ export const EPOCH_EVENTS = [
         id: 'universal_taxation',
         name: '官绅一体纳粮',
         icon: 'Coins',
-        description: '长期以来，官员和有功名的士绅享有免税特权，导致税负集中在普通百姓身上。是否要打破这一惯例，要求所有人一体纳税。',
+        description: '长期以来，官员和有功名的士绅享有免奉献特权，导致奉献负担集中在普通百姓身上。是否要打破这一惯例，要求所有人一体缴纳奉献。',
         triggerConditions: {
             minEpoch: 4,
             maxEpoch: 6,
@@ -3693,7 +3693,7 @@ export const EPOCH_EVENTS = [
             {
                 id: 'enforce_universal_tax',
                 text: '强制推行一体纳粮',
-                description: '官民一体，公平税负！',
+                description: '官民一体，公平奉献！',
                 effects: {
                     resourcePercent: {
                         silver: 0.012,
@@ -3708,7 +3708,7 @@ export const EPOCH_EVENTS = [
                         merchant: 10,
                     },
                     resourceDemandMod: {
-                        silver: 0.05, // 征税成本
+                        silver: 0.05, // 收取奉献成本
                         papyrus: 0.03, // 记录
                     },
                 },
@@ -3721,7 +3721,7 @@ export const EPOCH_EVENTS = [
                             },
                             stability: 20,
                         },
-                        description: '改革成功，税收大增，民心归附！',
+                        description: '改革成功，奉献大增，民心归附！',
                     },
                     {
                         chance: 0.3,
@@ -3739,7 +3739,7 @@ export const EPOCH_EVENTS = [
             {
                 id: 'partial_reform',
                 text: '部分取消特权',
-                description: '只对大地主征税，保留小士绅优免。',
+                description: '只对大地主收取奉献，保留小士绅优免。',
                 effects: {
                     resourcePercent: {
                         silver: 0.02,
@@ -4519,7 +4519,7 @@ export const EPOCH_EVENTS = [
         id: 'census_taking',
         name: '大普查',
         icon: 'Clipboard',
-        description: '为了更有效地征税和征兵，官员们请求进行一次全国性的人口普查。这将是一项浩大的工程，且可能引起民众的恐慌。',
+        description: '为了更有效地收取奉献和征兵，官员们请求进行一次全国性的人口普查。这将是一项浩大的工程，且可能引起民众的恐慌。',
         triggerConditions: {
             minEpoch: 2,
         },
@@ -4529,7 +4529,7 @@ export const EPOCH_EVENTS = [
                 text: '彻底普查',
                 description: '挨家挨户登记，清查隐匿人口。',
                 effects: {
-                    resourcePercent: { silver: 0.1 }, // 税基增加
+                    resourcePercent: { silver: 0.1 }, // 奉献基增加
                     stability: -10,
                     approval: { official: 20, peasant: -15, landowner: -15 },
                     resourceDemandMod: { papyrus: 0.1 },
@@ -4586,7 +4586,7 @@ export const EPOCH_EVENTS = [
         id: 'magna_carta_demand',
         name: '大宪章的呼声',
         icon: 'Scroll',
-        description: '贵族们对国王的专权和重税感到愤怒。他们在兰尼米德草地集结，要求国王签署一份限制王权、保障贵族权利的文件。',
+        description: '贵族们对国王的专权和重额奉献感到愤怒。他们在兰尼米德草地集结，要求国王签署一份限制王权、保障贵族权利的文件。',
         triggerConditions: {
             minEpoch: 3,
             maxEpoch: 4,
@@ -4599,7 +4599,7 @@ export const EPOCH_EVENTS = [
                 effects: {
                     stability: 20,
                     approval: { landowner: 35, merchant: 15, peasant: 5 },
-                    resourcePercent: { silver: -0.05 }, // 税收受限
+                    resourcePercent: { silver: -0.05 }, // 奉献受限
                     stratumDemandMod: { landowner: 0.1 }, // 贵族力量增强
                 },
             },
@@ -4906,7 +4906,7 @@ export const EPOCH_EVENTS = [
             },
             {
                 id: 'join_speculation',
-                text: '征收交易税',
+                text: '收取交易奉献',
                 description: '既然大家都在炒，国库也要分一杯羹。',
                 effects: {
                     resourcePercent: { silver: 0.15 },
@@ -5085,9 +5085,9 @@ export const EPOCH_EVENTS = [
     },
     {
         id: 'taxation_representation',
-        name: '无代表不纳税',
+        name: '无人商议，不予奉献',
         icon: 'Flag',
-        description: '殖民地和边远省份的居民抗议中央政府的征税，因为他们在议会中没有代表权。"对自由人强加税赋是暴政！"',
+        description: '殖民地和边远省份的居民抗议中央政府的收取奉献，因为他们在议会中没有代表权。"对自由人强增加奉献赋是暴政！"',
         triggerConditions: {
             minEpoch: 5,
         },
@@ -5100,13 +5100,13 @@ export const EPOCH_EVENTS = [
                     stability: 20,
                     stability: 20,
                     approval: { merchant: 40, merchant: 20, landowner: -10 },
-                    resourcePercent: { silver: 0.05 }, // 自愿纳税
+                    resourcePercent: { silver: 0.05 }, // 自愿缴纳奉献
                     nationRelation: { all: 30 },
                 },
             },
             {
                 id: 'suppress_protest',
-                text: '镇压抗税',
+                text: '弹压拒缴',
                 description: '这是叛乱行为！',
                 effects: {
                     stability: -20,

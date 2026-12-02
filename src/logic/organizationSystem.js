@@ -93,7 +93,7 @@ export const RIVAL_PAIRS = {
 
 // 诉求类型
 export const DEMAND_TYPE = {
-    TAX_RELIEF: 'tax_relief',    // 减税
+    TAX_RELIEF: 'tax_relief',    // 减少奉献
     SUBSIDY: 'subsidy',          // 补贴
     RESOURCE: 'resource',        // 物资
     POLITICAL: 'political',      // 政治
@@ -283,7 +283,7 @@ const buildDriverContext = (stratumKey, {
     }
 
     let incomePerCapita = (classIncome[stratumKey] || 0) / population;
-    // 失业者没有工作收入，用全社会加权平均工资作为人头税课税基数估算
+    // 失业者没有工作收入，用全社会加权平均工资作为按人奉献课奉献基数估算
     if (incomePerCapita <= 0 && stratumKey === 'unemployed') {
         const avgWage = calculateWeightedAverageWage(popStructure, market?.wages || {});
         if (Number.isFinite(avgWage) && avgWage > 0) {
@@ -384,8 +384,8 @@ const buildDriverContext = (stratumKey, {
             type: PASSIVE_DEMAND_TYPES.TAX_PRESSURE,
             createdDay: currentDay,
             deadline: currentDay + PASSIVE_DEMAND_DURATION,
-            requirement: `将综合税负降至 ${Math.round(taxThreshold * 100)}% 以下（当前 ${currentPercent}%）`,
-            failurePenalty: { description: '若继续加税，该阶层会组织抗税并积累叛乱势力。' },
+            requirement: `将总体奉献降至 ${Math.round(taxThreshold * 100)}% 以下（当前 ${currentPercent}%）`,
+            failurePenalty: { description: '若继续增加奉献，该阶层会组织拒缴奉献并积累叛乱势力。' },
             currentProgress: Math.max(0, Math.min(1, 1 - Math.max(0, taxBurdenRatio - taxThreshold))),
         });
     }

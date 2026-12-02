@@ -949,9 +949,9 @@ export function createOrganizationInviteEvent(nation, organization, callback) {
     if (orgType === 'military_alliance') {
         benefits = '\n\n加入后的效益:\n• 与成员国共同防御\n• 成员间关系加成 +5\n• 军事力量加成 +10%';
     } else if (orgType === 'economic_bloc') {
-        benefits = '\n\n加入后的效益:\n• 成员间关税减免 30%\n• 成员间关系加成 +5\n• 贸易效率加成 +20%';
+        benefits = '\n\n加入后的效益:\n• 成员间商路奉献减免 30%\n• 成员间关系加成 +5\n• 贸易效率加成 +20%';
     } else if (orgType === 'free_trade_zone') {
-        benefits = '\n\n加入后的效益:\n• 成员间关税全免\n• 贸易效率大幅提升';
+        benefits = '\n\n加入后的效益:\n• 成员间商路奉献全免\n• 贸易效率大幅提升';
     }
 
     return {
@@ -1738,7 +1738,7 @@ export function createNationalizationThreatEvent(nation, investment, callback) {
  */
 export function createTradeDisputeEvent(nation1, nation2, disputeType, callback) {
     const disputeDescriptions = {
-        tariff: `${nation1.name}单方面提高了对${nation2.name}商品的关税，引发了贸易争端。`,
+        tariff: `${nation1.name}单方面提高了对${nation2.name}商品的商路奉献，引发了贸易争端。`,
         dumping: `${nation1.name}指控${nation2.name}在其市场上倾销商品，要求采取保护措施。`,
         subsidy: `${nation2.name}对本国产业的补贴政策引发了${nation1.name}的不满。`,
     };

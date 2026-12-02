@@ -250,11 +250,11 @@ const OverseasAssetsTab = ({ overseasInvestments, nations, summary }) => {
 
                                 {/* Tax line */}
                                 <div className="flex justify-between items-center text-xs text-gray-500 mb-1">
-                                    <span>外资利润税/汇回税</span>
+                                    <span>外资利润奉献/汇回奉献</span>
                                     <span>
-                                        <span className="text-gray-400">税率</span> <span className="text-amber-300 font-mono">{(inv.effectiveTaxRate * 100).toFixed(1)}%</span>
+                                        <span className="text-gray-400">奉献比例</span> <span className="text-amber-300 font-mono">{(inv.effectiveTaxRate * 100).toFixed(1)}%</span>
                                         <span className="mx-2 text-gray-600">|</span>
-                                        <span className="text-gray-400">日税额</span> <span className="text-red-300 font-mono">-{Math.round(inv.taxPerDay)}</span>
+                                        <span className="text-gray-400">日奉献额</span> <span className="text-red-300 font-mono">-{Math.round(inv.taxPerDay)}</span>
                                     </span>
                                 </div>
 
@@ -397,7 +397,7 @@ const ForeignCapitalTab = ({ foreignInvestments, nations, currentPolicy, onPolic
                 <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-1.5">
                         <Icon name="Percent" size={14} className="text-amber-400" />
-                        <span className="text-xs font-bold text-gray-200">外资利润税政策</span>
+                        <span className="text-xs font-bold text-gray-200">外资利润奉献章程</span>
                     </div>
                     <button
                         onClick={() => onNationalize?.()}
@@ -453,8 +453,8 @@ const ForeignCapitalTab = ({ foreignInvestments, nations, currentPolicy, onPolic
             {/* Note about tax source */}
             <div className="text-xs text-gray-500 bg-gray-900/30 border border-gray-800/40 rounded-lg p-2">
                 {currentPolicy === 'normal'
-                    ? '外资利润税会在每日结算时自动扣除并计入国库（税率受条约/共同体等外交规则影响）。'
-                    : `当前执行「${currentPolicyConfig.label}」政策，有效税率取玩家政策（${(currentPolicyConfig.taxRate * 100).toFixed(0)}%）与外交规则税率中的较高值。`
+                    ? '外资利润奉献会在每日结算时自动扣除并计入国库（奉献比例受条约/共同体等外交规则影响）。'
+                    : `当前执行「${currentPolicyConfig.label}」政策，有效奉献比例取玩家政策（${(currentPolicyConfig.taxRate * 100).toFixed(0)}%）与外交规则奉献比例中的较高值。`
                 }
             </div>
 
@@ -475,11 +475,11 @@ const ForeignCapitalTab = ({ foreignInvestments, nations, currentPolicy, onPolic
                                 <div className="text-right text-xs text-gray-400">
                                     <div className="flex flex-col items-end">
                                         <div className="flex gap-2">
-                                            <span>纳税: <span className="text-green-400">+{formatNumberShortCN(group.totalTax)}</span></span>
+                                            <span>缴纳奉献: <span className="text-green-400">+{formatNumberShortCN(group.totalTax)}</span></span>
                                             <span>流出: <span className="text-red-400">-{formatNumberShortCN(group.totalProfit - group.totalTax)}</span></span>
                                         </div>
                                         <div className="text-xs opacity-70 flex items-center gap-1">
-                                            实际税率: {group.totalProfit > 0 ? ((group.totalTax / group.totalProfit) * 100).toFixed(1) : 0}%
+                                            实际奉献比例: {group.totalProfit > 0 ? ((group.totalTax / group.totalProfit) * 100).toFixed(1) : 0}%
                                         </div>
                                     </div>
                                 </div>

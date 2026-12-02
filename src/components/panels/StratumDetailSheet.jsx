@@ -344,7 +344,7 @@ const StratumDetailSheetComponent = ({
     }
 
 
-    // 人头税：正值 = 税收（百分比），负值 = 补贴（银币/人/日绝对值）
+    // 按人奉献：正值 = 奉献（百分比），负值 = 补贴（银币/人/日绝对值）
     // headBaseRate, isSubsidyMode already defined above (before headTaxExp calculation)
     const displayHeadPercent = isSubsidyMode ? 0 : headTaxMultiplier * headBaseRate * 100;
     const displaySubsidyValue = isSubsidyMode ? Math.abs(headTaxMultiplier) : 0;
@@ -365,7 +365,7 @@ const StratumDetailSheetComponent = ({
         } else if (isSubsidyMode) {
             storeValue = -(Math.max(0, Math.abs(parsed)));
         } else {
-            // 人头税不设上限，仅保证非负
+            // 按人奉献不设上限，仅保证非负
             const validPct = Math.max(0, parsed);
             storeValue = headPercentToMultiplier(validPct);
         }
@@ -395,7 +395,7 @@ const StratumDetailSheetComponent = ({
             } else if (ctx.isSubsidyMode) {
                 storeValue = -(Math.max(0, Math.abs(parsed)));
             } else {
-                // 人头税不设上限，仅保证非负
+                // 按人奉献不设上限，仅保证非负
                 const validPct = Math.max(0, parsed);
                 storeValue = ctx.headPercentToMultiplier(validPct);
             }
@@ -653,17 +653,17 @@ const StratumDetailSheetComponent = ({
 
                     </div>
 
-                    {/* 人头税调整 */}
+                    {/* 按人奉献调整 */}
                     {onUpdateTaxPolicies && (
                         <div className="bg-gray-700/50 rounded p-2 border border-gray-600">
                             <h3 className="text-xs font-bold text-white mb-1.5 flex items-center gap-1">
                                 <Icon name="Sliders" size={12} className="text-yellow-400" />
-                                人头税调整
+                                按人奉献调整
                             </h3>
                             <div className="grid grid-cols-2 gap-2 items-center">
                                 <div>
                                     <div className="text-xs text-gray-400 mb-0.5 leading-none">
-                                        {isSubsidyMode ? '补贴 (银币/人/日)' : '税率 (%)'}
+                                        {isSubsidyMode ? '补贴 (银币/人/日)' : '奉献比例 (%)'}
                                     </div>
                                     <div className="flex items-center gap-1">
                                         <button
@@ -684,9 +684,9 @@ const StratumDetailSheetComponent = ({
                                                     ? 'bg-green-900/50 hover:bg-green-800/50 border-green-600 text-green-300'
                                                     : 'bg-gray-700 hover:bg-gray-600 border-gray-500 text-gray-300'
                                             }`}
-                                            title={isSubsidyMode ? '切换到税收模式' : '切换到补贴模式'}
+                                            title={isSubsidyMode ? '切换到奉献模式' : '切换到补贴模式'}
                                         >
-                                            {isSubsidyMode ? '补' : '税'}
+                                            {isSubsidyMode ? '补' : '奉'}
                                         </button>
                                         <input
                                             type="text"
@@ -705,7 +705,7 @@ const StratumDetailSheetComponent = ({
                                                 }
                                             }}
                                             className="flex-grow min-w-0 bg-gray-900/70 border border-gray-600 text-sm text-gray-200 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-center"
-                                            placeholder={isSubsidyMode ? '银币/人/日' : '收入税率%'}
+                                            placeholder={isSubsidyMode ? '银币/人/日' : '收入奉献比例%'}
                                         />
                                     </div>
                                 </div>
@@ -721,7 +721,7 @@ const StratumDetailSheetComponent = ({
                                             : actualHeadTaxPerCapita;
                                         return (
                                             <>
-                                                <div className="text-xs text-gray-400 mb-0.5 leading-none">{isSubsidyMode ? '设定补贴' : '实际税额'} (每人每日)</div>
+                                                <div className="text-xs text-gray-400 mb-0.5 leading-none">{isSubsidyMode ? '设定补贴' : '实际奉献额'} (每人每日)</div>
                                                 <div className="bg-gray-800/50 rounded px-2 py-1.5 text-center">
                                                     <span className={`text-sm font-bold font-mono ${isTax ? 'text-yellow-300' : isSubsidyMode ? 'text-green-300' : 'text-gray-400'}`}>
                                                         {isSubsidyMode ? '补贴 ' : ''}{isSubsidyMode ? displayValue.toFixed(2) : Math.abs(displayValue).toFixed(3)}
@@ -738,8 +738,8 @@ const StratumDetailSheetComponent = ({
                                                     </div>
                                                 )}
                                                 {!isSubsidyMode && taxableIncomePerCapita > 0.01 && (
-                                                    <div className="text-[11px] text-gray-500 mt-1 text-center" title="人头税的应税收入（工资+建筑产出+产业利润+贸易收入，不含补贴）">
-                                                        应税收入: {taxableIncomePerCapita.toFixed(2)}/人/日
+                                                    <div className="text-[11px] text-gray-500 mt-1 text-center" title="按人奉献的应计奉献（工资+建筑产出+产业利润+贸易收入，不含补贴）">
+                                                        应计奉献: {taxableIncomePerCapita.toFixed(2)}/人/日
                                                     </div>
                                                 )}
                                             </>
@@ -1280,7 +1280,7 @@ const StratumDetailSheetComponent = ({
                         // 计算收入总计
                         const wage = (incomeData.wage || 0) / safeDayScale / Math.max(count, 1);
                         const ownerRevenue = (incomeData.ownerRevenue || 0) / safeDayScale / Math.max(count, 1);
-                        // income.subsidy 已经包含人头税补贴（ledger 自动记账），不再单独加 headTaxSubsidy
+                        // income.subsidy 已经包含按人奉献补贴（ledger 自动记账），不再单独加 headTaxSubsidy
                         const subsidy = (incomeData.subsidy || 0) / safeDayScale / Math.max(count, 1);
                         const salary = (incomeData.salary || 0) / safeDayScale / Math.max(count, 1);
                         const militaryPay = (incomeData.militaryPay || 0) / safeDayScale / Math.max(count, 1);
@@ -1360,7 +1360,7 @@ const StratumDetailSheetComponent = ({
                             const data = finData.income || {};
                             const wage = (data.wage || 0) / safeDayScale / Math.max(count, 1);
                             const ownerRevenue = (data.ownerRevenue || 0) / safeDayScale / Math.max(count, 1);
-                            // income.subsidy 已包含人头税补贴，拆分为：人头税补贴 + 其他补贴
+                            // income.subsidy 已包含按人奉献补贴，拆分为：按人奉献补贴 + 其他补贴
                             const headTaxSubsidyInc = (data.headTaxSubsidy || 0) / safeDayScale / Math.max(count, 1);
                             const otherSubsidy = Math.max(0, ((data.subsidy || 0) - (data.headTaxSubsidy || 0))) / safeDayScale / Math.max(count, 1);
                             const salary = (data.salary || 0) / safeDayScale / Math.max(count, 1);
@@ -1401,7 +1401,7 @@ const StratumDetailSheetComponent = ({
                                     )}
                                     {headTaxSubsidyInc > 0.001 && (
                                         <div className="flex justify-between items-center text-xs">
-                                            <span className="text-gray-300">人头税补贴</span>
+                                            <span className="text-gray-300">按人奉献补贴</span>
                                             <span className="text-green-400 font-mono">+{headTaxSubsidyInc.toFixed(2)}</span>
                                         </div>
                                     )}
@@ -1429,7 +1429,7 @@ const StratumDetailSheetComponent = ({
                                     {taxableIncome > 0.01 && (
                                         <div className="mt-1 pt-1 border-t border-gray-600/40">
                                             <div className="flex justify-between items-center text-xs">
-                                                <span className="text-gray-500" title="人头税的征税基数（建筑产出+工资+上一tick贸易收入，不含补贴）">应税收入</span>
+                                                <span className="text-gray-500" title="按人奉献的收取奉献基数（建筑产出+工资+上一tick贸易收入，不含补贴）">应计奉献</span>
                                                 <span className="text-gray-500 font-mono">{taxableIncome.toFixed(2)}</span>
                                             </div>
                                         </div>
@@ -1492,25 +1492,25 @@ const StratumDetailSheetComponent = ({
                                 <div className="space-y-1.5">
                                     {headTax > 0.001 && (
                                         <div className="flex justify-between items-center text-xs">
-                                            <span className="text-gray-300">人头税</span>
+                                            <span className="text-gray-300">按人奉献</span>
                                             <span className="text-red-400 font-mono">-{headTax.toFixed(2)}</span>
                                         </div>
                                     )}
                                     {transactionTax > 0.001 && (
                                         <div className="flex justify-between items-center text-xs">
-                                            <span className="text-gray-300">交易税</span>
+                                            <span className="text-gray-300">交易奉献</span>
                                             <span className="text-red-400 font-mono">-{transactionTax.toFixed(2)}</span>
                                         </div>
                                     )}
                                     {businessTax > 0.001 && (
                                         <div className="flex justify-between items-center text-xs">
-                                            <span className="text-gray-300">营业税</span>
+                                            <span className="text-gray-300">营业奉献</span>
                                             <span className="text-red-400 font-mono">-{businessTax.toFixed(2)}</span>
                                         </div>
                                     )}
                                     {tariffs > 0.001 && (
                                         <div className="flex justify-between items-center text-xs">
-                                            <span className="text-gray-300">关税支出</span>
+                                            <span className="text-gray-300">商路奉献支出</span>
                                             <span className="text-red-400 font-mono">-{tariffs.toFixed(2)}</span>
                                         </div>
                                     )}

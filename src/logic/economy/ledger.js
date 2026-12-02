@@ -19,7 +19,7 @@ export const TRANSACTION_CATEGORIES = {
     EXPENSE: {
         HEAD_TAX: 'headTax',
         BUSINESS_TAX: 'businessTax',
-        RESOURCE_TAX: 'transactionTax', // 交易税/资源税
+        RESOURCE_TAX: 'transactionTax', // 交易奉献/资源奉献
         TARIFF: 'tariffs',
         PRODUCTION_COST: 'productionCosts',
         WAGES_PAID: 'wages', // 业主支付给工人的工资
@@ -44,7 +44,7 @@ export class EconomyLedger {
         this.wealth = state.wealth; // 各阶层财富 (wealth[key])
         this.officials = state.officials; // 官员列表 (独立财富)
         this.classFinancialData = state.classFinancialData; // 阶层财务统计
-        this.taxBreakdown = state.taxBreakdown; // 税收统计
+        this.taxBreakdown = state.taxBreakdown; // 奉献统计
         this.silverChangeLog = state.silverChangeLog; // 银币变动日志
         this.buildingFinancialData = state.buildingFinancialData; // 建筑财务统计 (可选)
         this.classWealthChangeLog = state.classWealthChangeLog || {}; // 阶层财富变动日志
@@ -82,7 +82,7 @@ export class EconomyLedger {
             this._recordIncome(to, amount, subCategory, metadata);
         }
 
-        // 3. 特殊统计 (如税收)
+        // 3. 特殊统计 (如奉献)
         this._updateSystemStats(from, to, amount, subCategory, metadata);
     }
 
@@ -191,7 +191,7 @@ export class EconomyLedger {
     }
 
     _updateSystemStats(from, to, amount, type, metadata = {}) {
-        // 税收统计
+        // 奉献统计
         if (to === 'state') {
             if (type === TRANSACTION_CATEGORIES.EXPENSE.HEAD_TAX) this.taxBreakdown.headTax += amount;
             if (type === TRANSACTION_CATEGORIES.EXPENSE.BUSINESS_TAX) this.taxBreakdown.businessTax += amount;

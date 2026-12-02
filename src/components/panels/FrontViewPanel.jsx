@@ -28,7 +28,7 @@ const formatFrontPenaltyText = (impact = {}) => {
         parts.push(`产出 -${Math.round(Number(impact.productionPenalty || 0) * 100)}%`);
     }
     if (impact.taxEfficiencyPenalty > 0) {
-        parts.push(`税效 -${Math.round(Number(impact.taxEfficiencyPenalty || 0) * 100)}%`);
+        parts.push(`奉献效率 -${Math.round(Number(impact.taxEfficiencyPenalty || 0) * 100)}%`);
     }
     return parts.length > 0 ? parts.join(' / ') : '当前未形成明显经济损失';
 };

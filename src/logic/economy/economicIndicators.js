@@ -191,7 +191,7 @@ export function calculateEquilibriumPrices({
  * @param {number} params.dailyOwnerRevenue - 当日建筑产出收入（从ledger统计，用于存货变动）
  * @param {number} params.dailyMilitaryExpense - 每日军费
  * @param {Array} params.officials - 官员列表
- * @param {Object} params.taxBreakdown - 税收分解
+ * @param {Object} params.taxBreakdown - 奉献分解
  * @param {Object} params.demandBreakdown - 需求分解（用于出口统计）
  * @param {Object} params.supplyBreakdown - 供给分解（用于进口统计）
  * @param {Object} params.marketPrices - 市场价格

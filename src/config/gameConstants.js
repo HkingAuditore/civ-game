@@ -986,7 +986,7 @@ export const RESOURCES = {
 };
 
 /**
- * 税收上限限制
+ * 奉献上限限制
  */
 /**
  * 战争经济联动常量
@@ -1129,14 +1129,14 @@ export const AI_WAR_DECISION = {
 };
 
 export const TAX_LIMITS = {
-    // 人头税不设上限，已移除 MAX_HEAD_TAX
-    MAX_RESOURCE_TAX: 5.0,      // 交易税率上限 (500%)
-    MAX_BUSINESS_TAX: 10,       // 营业税率上限 (10 = 1000%)
+    // 按人奉献不设上限，已移除 MAX_HEAD_TAX
+    MAX_RESOURCE_TAX: 5.0,      // 交易奉献率上限 (500%)
+    MAX_BUSINESS_TAX: 10,       // 营业奉献率上限 (10 = 1000%)
 };
 
 export const TAX_BASE_RATES = {
-    HEAD_TAX_INCOME_RATIO: 1.0,         // 人头税：headTaxRates 直接存储税率比率（所见即所得）
-    BUSINESS_TAX_REVENUE_RATIO: 0.03,   // 营业税默认税率 3%（仅作为未设置时的缺省值）
+    HEAD_TAX_INCOME_RATIO: 1.0,         // 按人奉献：headTaxRates 直接存储奉献比例比率（所见即所得）
+    BUSINESS_TAX_REVENUE_RATIO: 0.03,   // 营业奉献默认奉献比例 3%（仅作为未设置时的缺省值）
 };
 
 /**

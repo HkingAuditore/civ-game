@@ -23,7 +23,7 @@ export const ORGANIZATION_PENALTIES = {
             description: '抗粮与囤积',
             effects: {
                 buildingOutput: { farm: -0.30, plantation: -0.30 },
-                taxMultiplier: { food: 0 }, // 粮食税收归零
+                taxMultiplier: { food: 0 }, // 粮食奉献归零
                 marketSupply: { food: -0.30 }, // 市场供应减少
             },
         },
@@ -78,7 +78,7 @@ export const ORGANIZATION_PENALTIES = {
 
     merchant: {
         30: {
-            description: '避税',
+            description: '规避奉献',
             effects: {
                 taxMultiplier: { business: -0.15 },
             },
@@ -117,7 +117,7 @@ export const ORGANIZATION_PENALTIES = {
         60: {
             description: '地方割据',
             effects: {
-                taxMultiplier: { agriculture: 0 }, // 农业税收归零
+                taxMultiplier: { agriculture: 0 }, // 农业奉献归零
                 buildingCost: 0.20, // 建筑建造成本+20%
             },
         },
@@ -339,7 +339,7 @@ export function calculateAllPenalties(organizationStates) {
             });
         }
 
-        // 税收惩罚
+        // 奉献惩罚
         if (effects.taxMultiplier) {
             Object.entries(effects.taxMultiplier).forEach(([taxType, modifier]) => {
                 if (modifier === 0) {

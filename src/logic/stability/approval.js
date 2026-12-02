@@ -61,7 +61,7 @@ export const calculateClassApproval = ({
         // Tax Burden Logic — 使用收入比例公式
         const headRate = getHeadTaxRate(key);
         let incomePerCapita = (roleWagePayout[key] || 0) / Math.max(1, count);
-        // 失业者没有工作收入，用全社会加权平均工资作为人头税课税基数估算
+        // 失业者没有工作收入，用全社会加权平均工资作为按人奉献课奉献基数估算
         if (incomePerCapita <= 0 && key === 'unemployed') {
             const avgWage = calculateWeightedAverageWage(popStructure, roleWagePayout);
             if (Number.isFinite(avgWage) && avgWage > 0) {

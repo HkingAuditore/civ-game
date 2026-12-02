@@ -38,7 +38,7 @@ export const COALITION_APPROVAL_CAP_PENALTY = {
 // 班底阶层敏感度配置
 // 班底阶层对不满因素更敏感，组织度增长更快
 export const COALITION_SENSITIVITY = {
-    // 税收负担阈值：普通50%，班底20%（更低容忍度）
+    // 奉献负担阈值：普通50%，班底20%（更低容忍度）
     TAX_THRESHOLD_NORMAL: 0.50,
     TAX_THRESHOLD_COALITION: 0.20,  // 0.25 -> 0.20
 
@@ -184,11 +184,11 @@ export function getLegitimacyLevelInfo(level) {
 }
 
 /**
- * 获取权威对税收的修正系数（线性映射）
+ * 获取权威对奉献的修正系数（线性映射）
  * 权威 0 → 0.3倍征收效率
  * 权威 100 → 1.5倍征收效率
  * @param {number} legitimacy - 权威值 (0-100)
- * @returns {number} 税收修正系数 (0.3 ~ 1.0)
+ * @returns {number} 奉献修正系数 (0.3 ~ 1.0)
  */
 export function getLegitimacyTaxModifier(legitimacy) {
     // 线性映射：legitimacy [0, 100] → modifier [0.3, 1.0]

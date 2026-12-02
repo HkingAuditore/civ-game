@@ -35,18 +35,18 @@ const getMarketWage = (role, market = {}) => {
 /**
  * 计算建筑当前所有级别的加权平均收入
  * 雇员收入 = market.wages[role]
- * 业主收入 = (产出价值 - 投入成本 - 营业税 - 其他雇员工资) / 业主岗位数
+ * 业主收入 = (产出价值 - 投入成本 - 营业奉献 - 其他雇员工资) / 业主岗位数
  * @param {Object} building - 建筑配置
  * @param {number} count - 建筑数量
  * @param {Object} upgradeLevels - 各建筑实例的升级等级 {0: 1, 1: 0, 2: 2, ...}
  * @param {Object} market - 市场数据
- * @param {Object} taxPolicies - 税收政策
+ * @param {Object} taxPolicies - 奉献章程
  * @returns {Object} 各角色的加权平均收入 {role: { avgIncome, isOwner }}
  */
 /**
  * 计算建筑当前所有级别的加权平均收入
  * 【修改】雇员收入现在基于建筑实际利润按比例分配，而非全局市场工资
- * 业主收入 = (产出价值 - 投入成本 - 营业税 - 雇员工资) / 业主岗位数
+ * 业主收入 = (产出价值 - 投入成本 - 营业奉献 - 雇员工资) / 业主岗位数
  * 雇员收入 = 建筑净利润按生活成本权重分配后的实际工资
  */
 const calculateBuildingAverageIncomes = (building, count, upgradeLevels = {}, market = {}, taxPolicies = {}) => {
@@ -102,13 +102,13 @@ const calculateBuildingAverageIncomes = (building, count, upgradeLevels = {}, ma
             (sum, [res, val]) => sum + getResourcePrice(res) * val, 0
         );
 
-        // 营业税 WYSIWYG：正值=直接税率，负值=每栋固定补贴
+        // 营业奉献 WYSIWYG：正值=直接奉献比例，负值=每栋固定补贴
         const businessTaxRate = taxPolicies?.businessTaxRates?.[building.id] ?? (TAX_BASE_RATES?.BUSINESS_TAX_REVENUE_RATIO || 0.03);
         const businessTax = businessTaxRate < 0
             ? businessTaxRate
             : Math.max(0, outputValue) * businessTaxRate;
 
-        // 建筑净利润 = 产出 - 投入 - 营业税
+        // 建筑净利润 = 产出 - 投入 - 营业奉献
         const buildingNetProfit = outputValue - inputValue - businessTax;
 
         // 计算所有非业主雇员的总生活成本权重（用于按比例分配工资）
@@ -860,7 +860,7 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
         }).sort((a, b) => b.required - a.required);
     }, [effectiveTotalStats, jobFill, building, market, buildingAvgIncomes, gameState]);
 
-    // 营业税 WYSIWYG：正值=税率%(输入50→存0.5)，负值=每栋补贴🪙(输入-500→存-500)
+    // 营业奉献 WYSIWYG：正值=奉献比例%(输入50→存0.5)，负值=每栋补贴🪙(输入-500→存-500)
     const bizDefaultRate = TAX_BASE_RATES?.BUSINESS_TAX_REVENUE_RATIO || 0.03;
     const rawRate = clampBusinessTaxRate(taxPolicies?.businessTaxRates?.[building.id] ?? bizDefaultRate);
     const displayBizPercent = rawRate < 0 ? rawRate : rawRate * 100;
@@ -955,24 +955,24 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
 
             {activeSection === 'overview' && (
                 <>
-                    {/* 营业税调整 - 居住性建筑和军事建筑不显示 */}
+                    {/* 营业奉献调整 - 居住性建筑和军事建筑不显示 */}
                     {onUpdateTaxPolicies && (() => {
                         // 判断是否为居住性建筑（无owner且产出maxPop的civic建筑）
                         const isHousingBuilding = building.cat === 'civic' && !building.owner && building.output?.maxPop > 0;
                         // 判断是否为军事建筑
                         const isMilitaryBuilding = building.cat === 'military';
-                        // 居住性建筑和军事建筑不收营业税，不显示设置UI
+                        // 居住性建筑和军事建筑不收营业奉献，不显示设置UI
                         if (isHousingBuilding || isMilitaryBuilding) return null;
                         return (
                             <div className="bg-gray-900/50 p-3 rounded-lg border border-gray-700/80">
                                 <h4 className="text-xs font-semibold text-gray-300 mb-2 flex items-center gap-1.5 font-decorative">
                                     <Icon name="Sliders" size={16} className="text-yellow-400" />
-                                    营业税调整
+                                    营业奉献调整
                                 </h4>
                                 <div className="grid grid-cols-2 gap-2 items-center">
                                     <div>
                                         <div className="text-xs text-gray-400 mb-0.5 leading-none">
-                                            {displayBizPercent < 0 ? '补贴 (🪙/栋)' : '税率 (%)'}
+                                            {displayBizPercent < 0 ? '补贴 (🪙/栋)' : '奉献比例 (%)'}
                                         </div>
                                         <div className="flex items-center gap-1">
                                             <button
@@ -988,7 +988,7 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
                                                     setDraftMultiplier(null);
                                                 }}
                                                 className="btn-compact flex-shrink-0 w-6 h-6 bg-gray-700 hover:bg-gray-600 border border-gray-500 rounded text-xs font-bold text-gray-300 flex items-center justify-center transition-colors"
-                                                title="切换正负值（税收/补贴）"
+                                                title="切换正负值（奉献/补贴）"
                                             >
                                                 ±
                                             </button>
@@ -1006,13 +1006,13 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
                                                     }
                                                 }}
                                                 className="flex-grow min-w-0 bg-gray-800/70 border border-gray-600 text-sm text-gray-200 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-center"
-                                                placeholder={displayBizPercent < 0 ? "补贴🪙/栋" : "营收税率%"}
+                                                placeholder={displayBizPercent < 0 ? "补贴🪙/栋" : "营收奉献比例%"}
                                             />
                                         </div>
                                         <div className="text-[10px] text-gray-500 mt-1">
                                             {displayBizPercent < 0
-                                                ? `负数=补贴(🪙/栋，无上限)，正数=税率(%)`
-                                                : `正数税率上限${maxBizPercent.toFixed(0)}%，负数=补贴(🪙/栋，无上限)`
+                                                ? `负数=补贴(🪙/栋，无上限)，正数=奉献比例(%)`
+                                                : `正数奉献比例上限${maxBizPercent.toFixed(0)}%，负数=补贴(🪙/栋，无上限)`
                                             }
                                         </div>
                                     </div>
@@ -1020,7 +1020,7 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
                                         {(() => {
                                             const isTax = displayBizPercent > 0;
                                             const isSubsidy = displayBizPercent < 0;
-                                            // 优先使用 buildingFinancialData 实测税额
+                                            // 优先使用 buildingFinancialData 实测奉献额
                                             let displayValue = null;
                                             let isEstimated = false;
                                             if (isSubsidy) {
@@ -1028,7 +1028,7 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
                                             } else if (buildingFinance?.businessTaxPaid != null && count > 0) {
                                                 displayValue = buildingFinance.businessTaxPaid / count;
                                             } else if (isTax && rawRate > 0) {
-                                                // buildingFinancialData 尚未加载时，用 averageBuilding 产出估算单栋税额
+                                                // buildingFinancialData 尚未加载时，用 averageBuilding 产出估算单栋奉献额
                                                 const getPrice = (key) => {
                                                     if (!key || key === 'silver') return 1;
                                                     return market?.prices?.[key] ?? (RESOURCES[key]?.basePrice || 0);
@@ -1044,7 +1044,7 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
                                             return (
                                                 <>
                                                     <div className="text-xs text-gray-400 mb-0.5 leading-none">
-                                                        {isSubsidy ? '设定补贴 (每栋/产出)' : (isEstimated ? '预估税额 (每次产出)' : '实际税额 (每次产出)')}
+                                                        {isSubsidy ? '设定补贴 (每栋/产出)' : (isEstimated ? '预估奉献额 (每次产出)' : '实际奉献额 (每次产出)')}
                                                     </div>
                                                     <div className="bg-gray-800/50 rounded px-2 py-1.5 text-center">
                                                         {displayValue != null ? (
@@ -1148,7 +1148,7 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
                                             </div>
                                             {md.estimatedBusinessTax > 0 && (
                                                 <div className="flex justify-between">
-                                                    <span className="text-gray-400">营业税</span>
+                                                    <span className="text-gray-400">营业奉献</span>
                                                     <span className="text-rose-300 font-mono">-{formatNumberShortCN(md.estimatedBusinessTax)}</span>
                                                 </div>
                                             )}

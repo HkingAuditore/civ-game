@@ -42,7 +42,7 @@ const TREND_CHARTS = [
         title: '财政收支',
         icon: 'Coins',
         series: [
-            { key: 'totalTax', label: '日均税收', color: '#34d399', extract: (r) => r.reportData?.current?.totalTax },
+            { key: 'totalTax', label: '日均奉献', color: '#34d399', extract: (r) => r.reportData?.current?.totalTax },
             { key: 'fiscalNet', label: '财政净收入', color: '#f87171', extract: (r) => r.reportData?.current?.fiscalNetIncome },
         ],
     },
@@ -212,7 +212,7 @@ const ReportDetailView = ({ entry, empireName, onBack, onExport }) => {
                     <DataRow icon="TrendingUp" label="年累计 GDP" value={current?.gdp} change={changes?.economy?.gdp} />
                     <DataRow icon="BarChart" label="年均 CPI" value={current?.cpi} change={changes?.economy?.cpi} />
                     <DataRow icon="Factory" label="年均 PPI" value={current?.ppi} change={changes?.economy?.ppi} />
-                    <DataRow icon="Banknote" label="日均税收" value={current?.totalTax} change={changes?.economy?.totalTax} />
+                    <DataRow icon="Banknote" label="日均奉献" value={current?.totalTax} change={changes?.economy?.totalTax} />
                     <DataRow icon="Wallet" label="日均财政净收入" value={current?.fiscalNetIncome} change={changes?.economy?.fiscalNetIncome} />
                 </Section>
 

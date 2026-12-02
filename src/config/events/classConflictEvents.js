@@ -290,10 +290,10 @@ export const CLASS_CONFLICT_EVENTS = [
   // --- Class Conflict: Rich vs Poor Taxation ---
   {
     id: 'progressive_tax_debate',
-    name: '累进税制之争',
+    name: '分级奉献之争',
     icon: 'Coins',
     image: null,
-    description: '国库空虚，财政大臣提出两套方案：一是向所有人征收统一人头税；二是按财富比例征收累进税。富人们强烈反对后者，声称"这是惩罚成功"；而普通民众则高喊"让富人付出应有的份额！"',
+    description: '国库空虚，财政大臣提出两套方案：一是向所有人征收统一按人奉献；二是按财富比例征收累进奉献。富人们强烈反对后者，声称"这是惩罚成功"；而普通民众则高喊"让富人付出应有的份额！"',
     triggerConditions: {
       minEpoch: 4,
       minPopulation: 100,
@@ -309,7 +309,7 @@ export const CLASS_CONFLICT_EVENTS = [
     options: [
       {
         id: 'progressive_tax',
-        text: '实施累进税制',
+        text: '推行分级奉献',
         description: '富人多缴，穷人少缴。公平但可能导致资本外流。',
         effects: {
           resourcePercent: {
@@ -324,16 +324,16 @@ export const CLASS_CONFLICT_EVENTS = [
             landowner: -15,
           },
           stratumDemandMod: {
-            peasant: 0.1, // 穷人税负减轻，消费增加
+            peasant: 0.1, // 穷人奉献负担减轻，消费增加
             worker: 0.08,
-            capitalist: -0.15, // 富人税负加重，消费减少
+            capitalist: -0.15, // 富人奉献负担加重，消费减少
             landowner: -0.1,
           },
         },
       },
       {
         id: 'poll_tax',
-        text: '实施人头税',
+        text: '推行按人奉献',
         description: '人人平等缴纳。简单粗暴，但对穷人负担更重。',
         effects: {
           resourcePercent: {
@@ -350,8 +350,8 @@ export const CLASS_CONFLICT_EVENTS = [
       },
       {
         id: 'tax_compromise',
-        text: '混合税制',
-        description: '基础人头税加上对高收入者的附加税，试图两边讨好。',
+        text: '混合章程',
+        description: '基础按人奉献加上对高收入者的附增加奉献，试图两边讨好。',
         effects: {
           resourcePercent: {
             silver: 0.045,
@@ -621,7 +621,7 @@ export const CLASS_CONFLICT_EVENTS = [
     name: '茶叶倾倒事件',
     icon: 'Coffee',
     image: null,
-    description: '殖民地商人对新颁布的茶叶垄断令怒不可遏。昨夜，一群化装成原住民的年轻人登上运茶船，将全部茶叶倾倒入海，高喊"无代表不纳税！"。这一行动在各地引发了巨大反响。',
+    description: '殖民地商人对新颁布的茶叶垄断令怒不可遏。昨夜，一群化装成原住民的年轻人登上运茶船，将全部茶叶倾倒入海，高喊"无人商议，不予奉献！"。这一行动在各地引发了巨大反响。',
     triggerConditions: {
       minEpoch: 4,
       classConditions: {
@@ -676,7 +676,7 @@ export const CLASS_CONFLICT_EVENTS = [
       {
         id: 'token_compromise',
         text: '象征性让步',
-        description: '降低茶税但维持垄断，试图敷衍了事。',
+        description: '降低茶项奉献但维持垄断，试图敷衍了事。',
         effects: {
           resourcePercent: {
             silver: -0.012,
@@ -1133,10 +1133,10 @@ export const CLASS_CONFLICT_EVENTS = [
   // --- Historical Neta: Salt March ---
   {
     id: 'salt_tax_protest',
-    name: '盐税抗议',
+    name: '盐务之争',
     icon: 'Users',
     image: null,
-    description: '一位受人尊敬的智者带领数千名追随者徒步走向海边，公开煮海水制盐以抗议盐税。他说："他们可以打断我的骨头，但永远无法打断我的精神。"这场非暴力抗议正在全国蔓延。',
+    description: '一位受人尊敬的智者带领数千名追随者徒步走向海边，公开煮海水制盐以抗议盐奉献。他说："他们可以打断我的骨头，但永远无法打断我的精神。"这场非暴力抗议正在全国蔓延。',
     triggerConditions: {
       minEpoch: 5,
       classConditions: {
@@ -1173,7 +1173,7 @@ export const CLASS_CONFLICT_EVENTS = [
       },
       {
         id: 'abolish_salt_tax',
-        text: '废除盐税',
+        text: '废除盐务专营',
         description: '承认失败，但能平息抗议并赢得民心。',
         effects: {
           resourcePercent: {
@@ -1661,8 +1661,8 @@ export const CLASS_CONFLICT_EVENTS = [
       },
       {
         id: 'legalize_and_tax',
-        text: '合法化并征税',
-        description: '既然禁不住，不如管起来收税。但这在道德上很难辩护。',
+        text: '合法化并收取奉献',
+        description: '既然禁不住，不如管起来收奉献。但这在道德上很难辩护。',
         effects: {
           resourcePercent: {
             silver: 0.012,
@@ -1742,9 +1742,9 @@ export const CLASS_CONFLICT_EVENTS = [
             capitalist: 20,
           },
           stratumDemandMod: {
-            peasant: -0.12, // 穷人税负加重，消费减少
+            peasant: -0.12, // 穷人奉献负担加重，消费减少
             worker: -0.1,
-            capitalist: 0.1, // 富人税负减轻，消费增加
+            capitalist: 0.1, // 富人奉献负担减轻，消费增加
           },
         },
       },
@@ -2179,7 +2179,7 @@ export const CLASS_CONFLICT_EVENTS = [
     name: '贵族的宪章',
     icon: 'Scroll',
     image: null,
-    description: '联合起来的贵族们带着武装随从来到王宫，递上一份文件——他们称之为"自由宪章"。上面列举了对王权的种种限制：未经贵族同意不得加税、不得任意逮捕贵族、必须保障贵族审判权...不签字，他们就不离开。',
+    description: '联合起来的贵族们带着武装随从来到王宫，递上一份文件——他们称之为"自由宪章"。上面列举了对王权的种种限制：未经贵族同意不得增加奉献、不得任意逮捕贵族、必须保障贵族审判权...不签字，他们就不离开。',
     triggerConditions: {
       minEpoch: 3,
       classConditions: {
@@ -2377,7 +2377,7 @@ export const CLASS_CONFLICT_EVENTS = [
       },
       {
         id: 'raise_taxes',
-        text: '老实加税',
+        text: '照实增加奉献',
         description: '痛苦但诚实的解决方案。',
         effects: {
           resourcePercent: {
@@ -2497,7 +2497,7 @@ export const CLASS_CONFLICT_EVENTS = [
     name: '教会与贵族联盟',
     icon: 'Handshake',
     image: null,
-    description: '主教大人与大贵族们秘密会面后，联合向你施压：他们要求维护教会的免税特权和贵族的土地权利，威胁说如果改革继续，他们将联合"保卫传统秩序"。',
+    description: '主教大人与大贵族们秘密会面后，联合向你施压：他们要求维护教会的免奉献特权和贵族的土地权利，威胁说如果改革继续，他们将联合"保卫传统秩序"。',
     triggerConditions: {
       minEpoch: 3,
       classConditions: {
@@ -3124,10 +3124,10 @@ export const CLASS_CONFLICT_EVENTS = [
   // --- Class Conflict: Tax Farmer Abuse ---
   {
     id: 'tax_farmer_abuse',
-    name: '包税人之祸',
+    name: '承办人之祸',
     icon: 'Coins',
     image: null,
-    description: '你将征税权外包给了富商——他们预付税款，然后自己去向百姓收取更多以牟利。现在民间怨声载道：包税人勒索、殴打、甚至关押交不起税的农民。有人开始武力抗税。',
+    description: '你将收取奉献权外包给了富商——他们预付奉献款，然后自己去向百姓收取更多以牟利。现在民间怨声载道：承办人勒索、殴打、甚至关押交不起奉献的农民。有人开始武力拒缴奉献。',
     triggerConditions: {
       minEpoch: 3,
       classConditions: {
@@ -3142,8 +3142,8 @@ export const CLASS_CONFLICT_EVENTS = [
     options: [
       {
         id: 'abolish_tax_farming',
-        text: '废除包税制',
-        description: '收回征税权，建立国家税务机构。',
+        text: '废除承办制',
+        description: '收回征纳之权，设立专门管事机构。',
         effects: {
           resourcePercent: {
             silver: -0.02,
@@ -3159,7 +3159,7 @@ export const CLASS_CONFLICT_EVENTS = [
       },
       {
         id: 'regulate_tax_farmers',
-        text: '限制包税人权力',
+        text: '限制承办人权力',
         description: '设立规则限制其收取的金额，但保留制度。',
         effects: {
           resourcePercent: {
@@ -3175,8 +3175,8 @@ export const CLASS_CONFLICT_EVENTS = [
       },
       {
         id: 'crack_down_resisters',
-        text: '镇压抗税者',
-        description: '杀一儆百，确保税收不受影响。',
+        text: '弹压拒缴者',
+        description: '杀一儆百，确保奉献不受影响。',
         effects: {
           populationPercent: -0.01,
           stability: -10,

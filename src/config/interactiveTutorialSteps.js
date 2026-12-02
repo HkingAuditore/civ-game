@@ -94,7 +94,7 @@ export const INTERACTIVE_TUTORIAL_STEPS = [
         trigger: 'any-click',
         content: {
             title: '💵 国库银币',
-            description: '这是你真正拥有的东西——国库中的银币。你需要通过税收来增加国库收入。',
+            description: '这是你真正拥有的东西——国库中的银币。你需要通过奉献来增加国库收入。',
             hint: '点击继续',
         },
         targetSelector: '[data-tutorial="treasury"]',
@@ -167,7 +167,7 @@ export const INTERACTIVE_TUTORIAL_STEPS = [
         targetSelector: null,
     },
 
-    // ========== 阶段4: 税收系统 ==========
+    // ========== 阶段4: 奉献系统 ==========
     {
         id: 'go_to_politics_tab',
         phase: 'taxation',
@@ -175,7 +175,7 @@ export const INTERACTIVE_TUTORIAL_STEPS = [
         trigger: 'state-change', // 通过监听标签切换来推进
         content: {
             title: '⚖️ 进入政令面板',
-            description: '接下来学习如何通过税收赚钱。点击"政令"标签。',
+            description: '接下来学习如何通过奉献赚钱。点击"政令"标签。',
             hint: '点击政令标签',
         },
         targetSelector: '[data-tutorial="tab-politics"]',
@@ -192,8 +192,8 @@ export const INTERACTIVE_TUTORIAL_STEPS = [
         type: 'highlight',
         trigger: 'any-click',
         content: {
-            title: '💰 税收面板',
-            description: '这里可以调整各种税率。税收是国库收入的主要来源，但过高的税率会让人民不满！',
+            title: '💰 奉献面板',
+            description: '这里可以调整各种奉献比例。奉献是国库收入的主要来源，但过高的奉献比例会让人民不满！',
             hint: '点击继续',
         },
         targetSelector: '[data-tutorial="tax-panel"]',
@@ -206,8 +206,8 @@ export const INTERACTIVE_TUTORIAL_STEPS = [
         type: 'info',
         trigger: 'any-click',
         content: {
-            title: '⚠️ 税收与满意度',
-            description: '每个社会阶层都有满意度。税率过高会降低满意度，导致生产效率下降，甚至引发叛乱！需要在收入和稳定之间找到平衡。',
+            title: '⚠️ 奉献与满意度',
+            description: '每个社会阶层都有满意度。奉献比例过高会降低满意度，导致生产效率下降，甚至引发叛乱！需要在收入和稳定之间找到平衡。',
             hint: '点击继续',
         },
         targetSelector: null,
@@ -221,7 +221,7 @@ export const INTERACTIVE_TUTORIAL_STEPS = [
         trigger: 'any-click',
         content: {
             title: '🎉 教程完成！',
-            description: '你已经学会了游戏的核心概念：\n• 你只拥有银币，资源由人民生产\n• 建造需要从市场购买原材料\n• 食物和布料是人民的必需品\n• 税收是收入来源，但影响满意度',
+            description: '你已经学会了游戏的核心概念：\n• 你只拥有银币，资源由人民生产\n• 建造需要从市场购买原材料\n• 食物和布料是人民的必需品\n• 奉献是收入来源，但影响满意度',
             hint: '点击开始游戏',
         },
         targetSelector: null,
@@ -248,7 +248,7 @@ export const TUTORIAL_PHASES = {
     intro: { name: '核心概念', order: 1 },
     resources: { name: '认识资源', order: 2 },
     building: { name: '建造建筑', order: 3 },
-    taxation: { name: '税收系统', order: 4 },
+    taxation: { name: '奉献系统', order: 4 },
     summary: { name: '总结', order: 5 },
 };
 

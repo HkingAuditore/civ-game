@@ -39,7 +39,7 @@ const STRATUM_NAME_BY_ID = (() => {
  */
 const formatDecreeEffect = (key, value) => {
     const effectLabels = {
-        taxIncome: '税收加成',
+        taxIncome: '奉献加成',
         production: '全局生产',
         industry: '工业产出',
         stability: '稳定度',

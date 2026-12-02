@@ -23,10 +23,10 @@ const LABEL_MAP = {
   salary: '薪水',
   
   // 支出项
-  headTax: '人头税',
-  transactionTax: '交易税',
-  businessTax: '营业税',
-  tariffs: '关税',
+  headTax: '按人奉献',
+  transactionTax: '交易奉献',
+  businessTax: '营业奉献',
+  tariffs: '商路奉献',
   essentialNeeds: '必需品消费',
   luxuryNeeds: '奢侈品消费',
   productionCosts: '生产成本',

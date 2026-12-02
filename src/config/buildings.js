@@ -28,15 +28,15 @@ export const BUILDINGS = [
         epoch: 0,
         cat: 'gather',
         visual: { icon: 'Wheat', color: 'bg-yellow-700', text: 'text-yellow-200' },
-        // 农田的差异化经济配置：农民工资和价格受生活成本、税收影响较小（基础生产，相对稳定）
+        // 农田的差异化经济配置：农民工资和价格受生活成本、奉献影响较小（基础生产，相对稳定）
         marketConfig: {
             price: {
                 livingCostWeight: 0.08,    // 价格受生活成本影响很小（粮食是最基础的必需品）
-                taxCostWeight: 0.15,       // 价格受税收影响较小
+                taxCostWeight: 0.15,       // 价格受奉献影响较小
             },
             wage: {
                 livingCostWeight: 0.08,    // 工资受生活成本影响较小（农民工资相对固定）
-                taxCostWeight: 0.05,       // 工资受税收影响较小
+                taxCostWeight: 0.05,       // 工资受奉献影响较小
             },
         }
     },
@@ -203,15 +203,15 @@ export const BUILDINGS = [
         cat: 'industry',
         requiresTech: 'carpentry',
         visual: { icon: 'Armchair', color: 'bg-amber-800', text: 'text-amber-200' },
-        // 家具工坊的差异化经济配置：奢侈品工艺，工资和价格受生活成本、税收影响更大
+        // 家具工坊的差异化经济配置：奢侈品工艺，工资和价格受生活成本、奉献影响更大
         marketConfig: {
             price: {
                 livingCostWeight: 0.3,     // 价格受生活成本影响更大（奢侈品价格弹性高）
-                taxCostWeight: 0.4,        // 价格受税收影响更大
+                taxCostWeight: 0.4,        // 价格受奉献影响更大
             },
             wage: {
                 livingCostWeight: 0.15,    // 工资受生活成本影响更大（工匠技能要求高）
-                taxCostWeight: 0.15,       // 工资受税收影响更大
+                taxCostWeight: 0.15,       // 工资受奉献影响更大
             },
         }
     },
@@ -230,11 +230,11 @@ export const BUILDINGS = [
         marketConfig: {
             price: {
                 livingCostWeight: 0.12,    // 价格受生活成本影响较小（基础必需品）
-                taxCostWeight: 0.15,       // 价格受税收影响较小
+                taxCostWeight: 0.15,       // 价格受奉献影响较小
             },
             wage: {
                 livingCostWeight: 0.08,    // 工资受生活成本影响较小（工人工资相对固定）
-                taxCostWeight: 0.08,       // 工资受税收影响较小
+                taxCostWeight: 0.08,       // 工资受奉献影响较小
             },
         }
     },
@@ -442,7 +442,7 @@ export const BUILDINGS = [
         desc: "官员办公地，提供官员岗位，需要少量维护。",
         baseCost: { brick: 200, plank: 200, cloth: 20 },
         input: { brick: 0.20, papyrus: 0.02, delicacies: 0.05, fine_clothes: 0.02, culture: 0.03, science: 0.05 },
-        output: { silver: 8, culture: 1 }, // silver 主产（行政税收），culture 副产
+        output: { silver: 8, culture: 1 }, // silver 主产（行政奉献），culture 副产
         jobs: { official: 7 },
         epoch: 3,
         cat: 'civic',
@@ -793,7 +793,7 @@ export const BUILDINGS = [
     {
         id: 'market',
         name: "市场",
-        desc: "自动平衡市场供需：将盈余的滞销资源出口，换取急需的短缺资源。产出少量商业税收。",
+        desc: "自动平衡市场供需：将盈余的滞销资源出口，换取急需的短缺资源。产出少量商业奉献。",
         baseCost: { plank: 100 },
         input: { brick: 0.1 },
         output: { food: 1.0, silver: 4.5 }, // silver 主产，food 副产（贸易换粮）
@@ -808,7 +808,7 @@ export const BUILDINGS = [
     {
         id: 'magistrate_office',
         name: "官署",
-        desc: "早期行政机构，管理青铜时代的税收与民政。提供少量官员岗位。",
+        desc: "早期行政机构，管理青铜时代的奉献与民政。提供少量官员岗位。",
         baseCost: { plank: 80, stone: 60, brick: 40 },
         input: { papyrus: 0.05, brick: 0.03 },
         output: { silver: 0.6 },

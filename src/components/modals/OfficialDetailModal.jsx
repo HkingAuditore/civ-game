@@ -33,7 +33,7 @@ const EFFECT_NAMES = {
     taxEfficiency: '征收效率',
     industryBonus: '工业产出',
     gatherBonus: '采集产出',
-    taxBonus: '税收加成',
+    taxBonus: '奉献加成',
     researchSpeed: '科研产出',
     populationGrowth: '人口增长',
     needsReduction: '全民消耗',
@@ -811,7 +811,7 @@ export const OfficialDetailModal = ({
                                 <span>薪俸 {salary}</span>
                                 <span>产业 {propertyIncome >= 0 ? '+' : ''}{formatCost(propertyIncome)}</span>
                                 <span>消费 -{formatCost(totalExpense)}</span>
-                                <span>税 -{formatCost(headTaxPaid)}</span>
+                                <span>奉献 -{formatCost(headTaxPaid)}</span>
                                 {investmentCost > 0 && <span>投资 -{formatCost(investmentCost)}</span>}
                                 {upgradeCost > 0 && <span>升级 -{formatCost(upgradeCost)}</span>}
                                 {corruptionIncome > 0 && <span className="text-emerald-400">腐败 +{formatCost(corruptionIncome)}</span>}

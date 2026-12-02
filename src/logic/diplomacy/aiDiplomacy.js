@@ -482,10 +482,10 @@ export const processAIPlayerTrade = (visibleNations, tick, resources, market, lo
         const resourceKey = tradeableResources[Math.floor(Math.random() * tradeableResources.length)];
         const resourcePrice = market?.prices?.[resourceKey] || (RESOURCES[resourceKey]?.basePrice || 1);
 
-        // 使用玩家设置的税率和关税率计算有效税率
-        // AI买入 = 玩家出口（使用出口关税），AI卖出 = 玩家进口（使用进口关税）
-        // 关税存储为小数（0=无关税，0.5=50%关税，<0=补贴）
-        // 最终税率 = 交易税 + 关税（加法叠加）
+        // 使用玩家设置的奉献比例和商路奉献率计算有效奉献比例
+        // AI买入 = 玩家出口（使用出境奉献），AI卖出 = 玩家进口（使用入境奉献）
+        // 商路奉献存储为小数（0=免商路奉献，0.5=50%商路奉献，<0=补贴）
+        // 合计奉献比例 = 交易奉献 + 商路奉献（加法叠加）
         const baseTaxRate = taxPolicies?.resourceTaxRates?.[resourceKey] || 0;
         const tariffRate = isBuying
             ? (taxPolicies?.exportTariffMultipliers?.[resourceKey] ?? taxPolicies?.resourceTariffMultipliers?.[resourceKey] ?? 0)
@@ -867,7 +867,7 @@ const processAIEconomicBlocFormation = (visibleNations, tick, logs, diplomacyOrg
                 // 古典/中世纪风格
                 '商人公会', '通商联盟', '互市同盟', '商贾会社', '行商公所',
                 // 近代风格
-                '关税同盟', '通商条约组织', '贸易互惠协会', '商业联合会', '经济互助理事会',
+                '商路同盟', '通商条约组织', '贸易互惠协会', '商业联合会', '经济互助理事会',
                 // 现代风格
                 '自由贸易区', '经济共同体', '共同市场', '经济合作组织', '经济联盟',
                 '贸易发展组织', '经济一体化联盟', '繁荣伙伴关系', '经济论坛',

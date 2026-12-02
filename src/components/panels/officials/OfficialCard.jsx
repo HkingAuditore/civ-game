@@ -18,7 +18,7 @@ const EFFECT_TYPE_NAMES = {
     passivePercent: '被动收益',
     needsReduction: '需求减少',
     maxPop: '人口上限',
-    taxIncome: '税收加成',
+    taxIncome: '奉献加成',
     stability: '稳定度',
     militaryBonus: '军事力量',
     approval: '满意度',
@@ -80,7 +80,7 @@ const EFFECT_NAMES = {
     taxEfficiency: '征收效率',
     industryBonus: '工业产出',
     gatherBonus: '采集产出',
-    taxBonus: '税收加成',
+    taxBonus: '奉献加成',
     researchSpeed: '科研产出',
     populationGrowth: '人口增长',
     needsReduction: '全民消耗', // 正值表示减少消耗

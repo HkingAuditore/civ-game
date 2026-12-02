@@ -711,7 +711,7 @@ export const generateExportText = (reportData, empireName, year, epochIndex) => 
         lines.push(`  📈 年累计GDP: ${fmtNum(current.gdp)}`);
         lines.push(`  📊 年均CPI: ${fmtNum(current.cpi)}`);
         lines.push(`  🏭 年均PPI: ${fmtNum(current.ppi)}`);
-        lines.push(`  💵 日均税收: ${fmtNum(current.totalTax)}`);
+        lines.push(`  💵 日均奉献: ${fmtNum(current.totalTax)}`);
         lines.push(`  👛 日均财政净收入: ${fmtNum(current.fiscalNetIncome)}`);
 
         lines.push('');
@@ -780,7 +780,7 @@ export const generateExportText = (reportData, empireName, year, epochIndex) => 
         lines.push(`  📈 年累计GDP: ${fmtNum(current.gdp)}  ${fmtDelta(changes.economy?.gdp?.delta, changes.economy?.gdp?.percent)}`);
         lines.push(`  📊 年均CPI: ${fmtNum(current.cpi)}  ${fmtDelta(changes.economy?.cpi?.delta, changes.economy?.cpi?.percent)}`);
         lines.push(`  🏭 年均PPI: ${fmtNum(current.ppi)}  ${fmtDelta(changes.economy?.ppi?.delta, changes.economy?.ppi?.percent)}`);
-        lines.push(`  💵 日均税收: ${fmtNum(current.totalTax)}  ${fmtDelta(changes.economy?.totalTax?.delta, changes.economy?.totalTax?.percent)}`);
+        lines.push(`  💵 日均奉献: ${fmtNum(current.totalTax)}  ${fmtDelta(changes.economy?.totalTax?.delta, changes.economy?.totalTax?.percent)}`);
         lines.push(`  👛 日均财政净收入: ${fmtNum(current.fiscalNetIncome)}  ${fmtDelta(changes.economy?.fiscalNetIncome?.delta, changes.economy?.fiscalNetIncome?.percent)}`);
 
         // Population

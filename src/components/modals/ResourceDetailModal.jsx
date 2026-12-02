@@ -1019,8 +1019,8 @@ const ResourceDetailContent = ({
     const [draftExportTariff, setDraftExportTariff] = useState(null);
 
     const currentTaxRate = taxPolicies?.resourceTaxRates?.[resourceKey] ?? 0;
-    // 进口/出口关税（向后兼容旧的resourceTariffMultipliers）
-    // 关税存储为小数（0=无关税，0.5=50%关税，<0=补贴）
+    // 入境/出境奉献（向后兼容旧的resourceTariffMultipliers）
+    // 商路奉献存储为小数（0=免商路奉献，0.5=50%商路奉献，<0=补贴）
     const currentImportTariff = taxPolicies?.importTariffMultipliers?.[resourceKey] ?? taxPolicies?.resourceTariffMultipliers?.[resourceKey] ?? 0;
     const currentExportTariff = taxPolicies?.exportTariffMultipliers?.[resourceKey] ?? taxPolicies?.resourceTariffMultipliers?.[resourceKey] ?? 0;
 
@@ -1718,10 +1718,10 @@ const ResourceDetailContent = ({
                                 )}
                             </div>
 
-                            {/* 交易税调整 */}
+                            {/* 交易奉献调整 */}
                             {!isSilver && onUpdateTaxPolicies && (
                                 <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3">
-                                    <p className="text-xs uppercase tracking-wide text-emerald-300/80 leading-none mb-2">交易税调整</p>
+                                    <p className="text-xs uppercase tracking-wide text-emerald-300/80 leading-none mb-2">交易奉献调整</p>
                                     <div className="flex items-center gap-2">
                                         <input
                                             type="text"
@@ -1737,14 +1737,14 @@ const ResourceDetailContent = ({
                                                 }
                                             }}
                                             className="w-24 bg-gray-800/70 border border-gray-600 text-sm text-gray-200 rounded px-2 py-1 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 text-center"
-                                            placeholder="税率%"
+                                            placeholder="奉献比例%"
                                         />
                                         <div className="flex-1">
                                             <p className="text-sm font-semibold text-emerald-200">
-                                                当前税率: {(currentTaxRate * 100).toFixed(0)}%
+                                                当前奉献比例: {(currentTaxRate * 100).toFixed(0)}%
                                             </p>
                                             <p className="text-xs text-gray-400">
-                                                对市场交易额征税。负数为补贴。
+                                                对市场交易额收取奉献。负数为补贴。
                                             </p>
                                         </div>
                                     </div>
@@ -1867,10 +1867,10 @@ const ResourceDetailContent = ({
                                     </div>
                                 )}
 
-                                {/* 交易税调整 - 非银币资源 */}
+                                {/* 交易奉献调整 - 非银币资源 */}
                                 {!isSilver && onUpdateTaxPolicies && (
                                     <div className="rounded-xl lg:rounded-xl border border-emerald-500/30 bg-emerald-950/40 p-2.5 lg:p-4">
-                                        <p className="text-xs lg:text-xs uppercase tracking-wide text-gray-500 mb-1.5 lg:mb-2">交易税调整</p>
+                                        <p className="text-xs lg:text-xs uppercase tracking-wide text-gray-500 mb-1.5 lg:mb-2">交易奉献调整</p>
                                         <div className="flex items-center gap-2 lg:gap-4">
                                             <div className="flex items-center gap-1">
                                                 <button
@@ -1883,7 +1883,7 @@ const ResourceDetailContent = ({
                                                         setTimeout(() => commitTaxDraft(), 0);
                                                     }}
                                                     className="btn-compact flex-shrink-0 w-7 h-7 bg-gray-700 hover:bg-gray-600 border border-gray-500 rounded-lg text-xs font-bold text-gray-300 flex items-center justify-center transition-colors"
-                                                    title="切换正负值（税收/补贴）"
+                                                    title="切换正负值（奉献/补贴）"
                                                 >
                                                     ±
                                                 </button>
@@ -1905,18 +1905,18 @@ const ResourceDetailContent = ({
                                             </div>
                                             <div className="text-right flex-1">
                                                 <p className={`text-base lg:text-lg font-bold ${currentTaxRate > 0 ? 'text-yellow-300' : currentTaxRate < 0 ? 'text-green-300' : 'text-gray-400'}`}>
-                                                    {currentTaxRate > 0 ? '征税' : currentTaxRate < 0 ? '补贴' : '无'}
+                                                    {currentTaxRate > 0 ? '收取奉献' : currentTaxRate < 0 ? '补贴' : '无'}
                                                 </p>
                                                 <p className="text-xs lg:text-xs text-gray-400">当前状态</p>
                                             </div>
                                         </div>
-                                        <p className="text-xs lg:text-xs text-gray-400 mt-1.5 lg:mt-2">对该资源的国内市场交易额征税。负数代表政府进行补贴。</p>
+                                        <p className="text-xs lg:text-xs text-gray-400 mt-1.5 lg:mt-2">对该资源的国内市场交易额收取奉献。负数代表政府进行补贴。</p>
                                         <div className="mt-2 lg:mt-3 space-y-3">
-                                            {/* 进口关税 */}
+                                            {/* 入境奉献 */}
                                             <div>
                                                 <p className="text-xs lg:text-xs uppercase tracking-wide text-gray-500 mb-1 flex items-center gap-1">
                                                     <Icon name="ArrowDownLeft" size={12} className="text-blue-400" />
-                                                    进口关税
+                                                    入境奉献
                                                 </p>
                                                 <div className="flex items-center gap-2 lg:gap-3">
                                                     <input
@@ -1933,19 +1933,19 @@ const ResourceDetailContent = ({
                                                             }
                                                         }}
                                                         className="w-20 lg:w-28 bg-gray-800/70 border border-gray-600 text-base lg:text-lg font-mono text-gray-200 rounded-lg px-1.5 lg:px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-center"
-                                                        placeholder="关税%"
+                                                        placeholder="商路奉献%"
                                                     />
                                                     <div className="text-right flex-1">
                                                         <p className="text-sm lg:text-base font-semibold text-blue-200">{(currentImportTariff * 100).toFixed(0)}%</p>
-                                                        <p className="text-xs lg:text-xs text-gray-400">当前税率</p>
+                                                        <p className="text-xs lg:text-xs text-gray-400">当前奉献比例</p>
                                                     </div>
                                                 </div>
                                             </div>
-                                            {/* 出口关税 */}
+                                            {/* 出境奉献 */}
                                             <div>
                                                 <p className="text-xs lg:text-xs uppercase tracking-wide text-gray-500 mb-1 flex items-center gap-1">
                                                     <Icon name="ArrowUpRight" size={12} className="text-green-400" />
-                                                    出口关税
+                                                    出境奉献
                                                 </p>
                                                 <div className="flex items-center gap-2 lg:gap-3">
                                                     <input
@@ -1962,15 +1962,15 @@ const ResourceDetailContent = ({
                                                             }
                                                         }}
                                                         className="w-20 lg:w-28 bg-gray-800/70 border border-gray-600 text-base lg:text-lg font-mono text-gray-200 rounded-lg px-1.5 lg:px-2 py-1 focus:ring-1 focus:ring-green-500 focus:border-green-500 text-center"
-                                                        placeholder="关税%"
+                                                        placeholder="商路奉献%"
                                                     />
                                                     <div className="text-right flex-1">
                                                         <p className="text-sm lg:text-base font-semibold text-green-200">{(currentExportTariff * 100).toFixed(0)}%</p>
-                                                        <p className="text-xs lg:text-xs text-gray-400">当前税率</p>
+                                                        <p className="text-xs lg:text-xs text-gray-400">当前奉献比例</p>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <p className="text-xs lg:text-xs text-gray-400">关税与交易税独立计算，最终税率 = 交易税率 + 关税率（加法叠加）。负数为补贴。</p>
+                                            <p className="text-xs lg:text-xs text-gray-400">商路奉献与交易奉献独立计算，合计奉献比例 = 交易奉献率 + 商路奉献率（加法叠加）。负数为补贴。</p>
                                         </div>
                                     </div>
                                 )}

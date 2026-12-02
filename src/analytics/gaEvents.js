@@ -83,7 +83,7 @@ export const GA_EVENTS = {
     OFFICIAL_MINISTER: 'Official:Minister',
     COALITION_CHANGE: 'Coalition:Change',
 
-    // ── 税收与政策 ──
+    // ── 奉献与政策 ──
     TAX_CHANGE: 'Tax:Change',
     POLICY_PRICE_CONTROL: 'Policy:PriceControl',
 

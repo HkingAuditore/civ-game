@@ -222,12 +222,12 @@ export const STATIC_DIPLOMATIC_EVENTS = [
     id: 'trade_war',
     name: '贸易战',
     icon: 'Scale',
-    description: '邻国突然提高关税，对我国商品设置贸易壁垒。我方商人损失惨重。',
+    description: '邻国突然提高商路奉献，对我国商品设置贸易壁垒。我方商人损失惨重。',
     triggerConditions: { minPopulation: 200, minEpoch: 3, maxEpoch: 6 },
     options: [
       {
         id: 'retaliate',
-        text: '以牙还牙，提高关税',
+        text: '以牙还牙，提高商路奉献',
         effects: {
           approval: { merchant: 5, official: 10 },
           nationRelation: { random: -20 },

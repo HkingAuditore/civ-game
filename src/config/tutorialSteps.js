@@ -256,7 +256,7 @@ export const TUTORIAL_STEPS = [
                 icon: 'AlertCircle',
                 iconColor: 'text-yellow-400',
                 title: '联盟的代价',
-                text: '联盟阶层期望更高：更低的税收容忍、更高的收入预期、对物资短缺更敏感，更容易不满。',
+                text: '联盟阶层期望更高：更低的奉献容忍、更高的收入预期、对物资短缺更敏感，更容易不满。',
             },
         ],
         callouts: [
@@ -270,31 +270,31 @@ export const TUTORIAL_STEPS = [
     },
     {
         id: 'taxation',
-        title: '税收与财政',
+        title: '奉献与财务',
         icon: 'Coins',
         iconColor: 'text-yellow-400',
         lead: '取之于民，用之于民',
         paragraphs: [
-            '税收是国家财政的基础，但过度征税会损害经济活力。合理的税收政策是繁荣的关键。',
+            '奉献是国家财政的基础，但过度收取奉献会损害经济活力。合理的奉献章程是繁荣的关键。',
         ],
         cards: [
             {
                 icon: 'User',
                 iconColor: 'text-blue-400',
-                title: '人头税',
-                text: '按阶层日均收入的百分比征收。输入的数字就是实际税率百分比。收入越高税额越高，但过高会降低阶层满意度。',
+                title: '按人奉献',
+                text: '按阶层日均收入的百分比征收。输入的数字就是实际奉献比例百分比。收入越高奉献额越高，但过高会降低阶层满意度。',
             },
             {
                 icon: 'Building',
                 iconColor: 'text-emerald-400',
-                title: '营业税',
-                text: '按建筑营收（产值）的百分比征收，由业主支付。输入的数字就是实际税率百分比。可对不同建筑设置不同税率。',
+                title: '营业奉献',
+                text: '按建筑营收（产值）的百分比征收，由业主支付。输入的数字就是实际奉献比例百分比。可对不同建筑设置不同奉献比例。',
             },
             {
                 icon: 'Gift',
                 iconColor: 'text-purple-400',
                 title: '补贴机制',
-                text: '将税率设为负数可发放补贴。人头税补贴提升阶层好感，营业税补贴降低企业成本。',
+                text: '将奉献比例设为负数可发放补贴。按人奉献补贴提升阶层好感，营业奉献补贴降低企业成本。',
             },
         ],
         callouts: [
@@ -302,7 +302,7 @@ export const TUTORIAL_STEPS = [
                 tone: 'info',
                 icon: 'Lightbulb',
                 title: '征收效率',
-                text: '税收实际收入 = 应收税款 × 权威效率。权威越高，征收效率越高（最高100%）。',
+                text: '奉献实际收入 = 应收奉献款 × 权威效率。权威越高，征收效率越高（最高100%）。',
             },
         ],
     },

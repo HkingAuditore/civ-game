@@ -310,7 +310,7 @@ export const AnnualReportModal = ({
                             <DataRow icon="TrendingUp" label="年累计 GDP" value={current?.gdp} change={changes?.economy?.gdp} isFirstYear={isFirstYear} />
                             <DataRow icon="BarChart" label="年均消费价格（CPI）" value={current?.cpi} change={changes?.economy?.cpi} isFirstYear={isFirstYear} />
                             <DataRow icon="Factory" label="年均生产价格（PPI）" value={current?.ppi} change={changes?.economy?.ppi} isFirstYear={isFirstYear} />
-                            <DataRow icon="Banknote" label="日均税收" value={current?.totalTax} change={changes?.economy?.totalTax} isFirstYear={isFirstYear} />
+                            <DataRow icon="Banknote" label="日均奉献" value={current?.totalTax} change={changes?.economy?.totalTax} isFirstYear={isFirstYear} />
                             <DataRow icon="Wallet" label="日均财政净收入" value={current?.fiscalNetIncome} change={changes?.economy?.fiscalNetIncome} isFirstYear={isFirstYear} />
                         </ReportSection>
 

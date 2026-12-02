@@ -183,7 +183,7 @@ export const InvestmentRow = memo(({ group, expandedCard, setExpandedCard, playe
                         </div>
                     </div>
 
-                    {/* 税收/汇回展示 */}
+                    {/* 奉献/汇回展示 */}
                     {(() => {
                         const profit = group.investments.reduce((s, i) => s + (i.operatingData?.profit || 0), 0);
                         const tax = group.investments.reduce((s, i) => s + (i.operatingData?.retainedProfit || 0), 0);
@@ -201,13 +201,13 @@ export const InvestmentRow = memo(({ group, expandedCard, setExpandedCard, playe
 
                         return (
                             <div className="flex justify-between items-center text-xs bg-gray-900/30 border border-gray-700/30 rounded p-2">
-                                <div className="text-gray-400">外资利润税 / 汇回税</div>
+                                <div className="text-gray-400">外资利润奉献 / 汇回奉献</div>
                                 <div className="text-right">
                                     <div>
-                                        <span className="text-gray-500">税率</span>{' '}
+                                        <span className="text-gray-500">奉献比例</span>{' '}
                                         <span className="text-amber-300 font-mono">{(rate * 100).toFixed(1)}%</span>{' '}
                                         <span className="text-gray-600 mx-1">|</span>{' '}
-                                        <span className="text-gray-500">日税额</span>{' '}
+                                        <span className="text-gray-500">日奉献额</span>{' '}
                                         <span className="text-red-300 font-mono">-{tax.toFixed(1)}</span>
                                     </div>
                                     <div className="text-xs text-gray-500 mt-0.5">净汇回: <span className="text-green-300 font-mono">{repatriated.toFixed(1)}/日</span></div>

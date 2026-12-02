@@ -16,7 +16,7 @@ function getResourceName(resourceKey) {
 
 // 诉求类型枚举
 export const DEMAND_TYPE = {
-    TAX_RELIEF: 'tax_relief',       // 减税诉求
+    TAX_RELIEF: 'tax_relief',       // 减少奉献诉求
     SUBSIDY: 'subsidy',             // 补贴诉求
     RESOURCE: 'resource',           // 物资诉求
     POLITICAL: 'political',         // 群体诉求
@@ -34,16 +34,16 @@ export const PASSIVE_DEMAND_TYPES = {
 // 诉求配置
 export const DEMAND_CONFIG = {
     [DEMAND_TYPE.TAX_RELIEF]: {
-        name: '减税请愿',
+        name: '请愿减少奉献',
         icon: 'Percent',
         color: 'text-yellow-400',
         bgColor: 'bg-yellow-900/20',
         borderColor: 'border-yellow-500/30',
-        description: '民众请求降低税负',
-        requirement: '将税率系数降至100%以下，并保持10天',
+        description: '民众请求降低奉献',
+        requirement: '将奉献比例系数降至100%以下，并保持10天',
         failurePenalty: {
             organization: 15,
-            effect: '该阶层开始抗税',
+            effect: '该群体开始拒缴奉献',
             description: '组织度 +15%，征收效率降低',
         },
         duration: 30, // 默认持续30天
@@ -94,15 +94,15 @@ export const DEMAND_CONFIG = {
         duration: 45,
     },
     [PASSIVE_DEMAND_TYPES.TAX_PRESSURE]: {
-        name: '税负抗议',
+        name: '奉献过重抗议',
         icon: 'Percent',
         color: 'text-amber-300',
         bgColor: 'bg-amber-900/30',
         borderColor: 'border-amber-500/30',
-        description: '阶层认为综合税负已不可承受',
-        requirement: '将综合税负降至合理水平，否则组织度将持续攀升',
+        description: '群体认为总体奉献已不可承受',
+        requirement: '将总体奉献降至合理水平，否则组织度将持续攀升',
         failurePenalty: {
-            description: '若持续无视，该阶层会组织抗税行动并提升组织度',
+            description: '若持续无视，该阶层会组织拒缴奉献行动并提升组织度',
         },
         duration: 60,
     },
@@ -113,7 +113,7 @@ export const DEMAND_CONFIG = {
         bgColor: 'bg-red-900/20',
         borderColor: 'border-red-500/30',
         description: '必需品缺货或买不起，民众要求政府干预',
-        requirement: '补足必需品供应或降低其价格税负',
+        requirement: '补足必需品供应或降低其价格负担',
         failurePenalty: {
             description: '持续短缺会极大提升组织度，甚至触发叛乱',
         },
@@ -190,7 +190,7 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
     const incomeTotalPerDay = (context.classIncome?.[stratumKey] || 0) / safeDayScale;
     const count = context.popStructure?.[stratumKey] || 1;
     let incomePerCapita = incomeTotalPerDay / Math.max(count, 1);
-    // 失业者没有工作收入，用全社会加权平均工资作为人头税课税基数估算
+    // 失业者没有工作收入，用全社会加权平均工资作为按人奉献课奉献基数估算
     if (incomePerCapita <= 0 && stratumKey === 'unemployed') {
         const avgWage = calculateWeightedAverageWage(
             context.popStructure || {},
@@ -201,9 +201,9 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
         }
     }
 
-    // ========== 正确计算税负 ==========
-    // 1. 人头税（数值）= 基础人头税 × 人头税倍率 × 征收效率修正（与 economy/taxes.js 保持一致）
-    // 注意：实际征收还会受到“该阶层财富不足”的上限影响（无法从负资产里继续征税）
+    // ========== 正确计算奉献负担 ==========
+    // 1. 按人奉献（数值）= 基础按人奉献 × 按人奉献倍率 × 征收效率修正（与 economy/taxes.js 保持一致）
+    // 注意：实际征收还会受到“该阶层财富不足”的上限影响（无法从负资产里继续收取奉献）
     const headTaxMultiplier = context.taxPolicies?.headTaxRates?.[stratumKey] ?? 0.05;
     const effectiveTaxModifier = context.effectiveTaxModifier ?? 1;
     // [FIX] 使用实际人均收入而非 market.wages（岗位工资信号），与 simulation.js 保持一致
@@ -228,7 +228,7 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
         ? Math.min(plannedHeadTaxPerCapita, maxPerCapitaTax)
         : plannedHeadTaxPerCapita;
 
-    // 2. 交易税（估算）= 消费资源 × 资源价格 × 交易税率
+    // 2. 交易奉献（估算）= 消费资源 × 资源价格 × 交易奉献率
     let tradeTaxPerCapita = 0;
     const resourceTaxRates = context.taxPolicies?.resourceTaxRates || {};
     const market = context.market || {};
@@ -241,7 +241,7 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
         }
     }
 
-    // 2b. [NEW] 产业税（业主阶层）和关税（商人阶层）
+    // 2b. [NEW] 产业奉献（业主阶层）和商路奉献（商人阶层）
     // Read actual paid amounts from classFinancialData (provided by Ledger)
     const finData = context.classFinancialData?.[stratumKey];
     const businessTaxTotal = finData?.expense?.businessTax || 0;
@@ -249,38 +249,38 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
     const tariffTotal = finData?.expense?.tariffs || 0;
     const tariffPerCapita = tariffTotal / Math.max(1, count) / safeDayScale;
 
-    // 3. 总税负 = 人头税 + 交易税 + 产业税 + 关税
+    // 3. 总奉献负担 = 按人奉献 + 交易奉献 + 产业奉献 + 商路奉献
     const totalTaxPerCapita = headTaxPerCapita + tradeTaxPerCapita + businessTaxPerCapita + tariffPerCapita;
 
-    // 4. 税负占收入的比例
+    // 4. 奉献负担占收入的比例
     const taxBurdenRatio = incomePerCapita > 0 ? totalTaxPerCapita / incomePerCapita : 0;
 
     // 分析短缺原因
     const unaffordableItems = shortages.filter(s => s.reason === 'unaffordable');
     const outOfStockItems = shortages.filter(s => s.reason === 'outOfStock');
 
-    // 税负过重判断：税负占收入超过50%
+    // 奉献负担过重判断：奉献负担占收入超过50%
     const isTaxBurdenHigh = taxBurdenRatio > 0.5;
 
     if (isTaxBurdenHigh) {
         const contribution = Math.min(2, taxBurdenRatio * 3);
         // Build detail text with all tax components
-        const taxParts = [`人头税: ${headTaxPerCapita.toFixed(1)}`, `交易税: ${tradeTaxPerCapita.toFixed(1)}`];
-        if (businessTaxPerCapita > 0.01) taxParts.push(`产业税: ${businessTaxPerCapita.toFixed(1)}`);
-        if (tariffPerCapita > 0.01) taxParts.push(`关税: ${tariffPerCapita.toFixed(1)}`);
-        const detailText = `税负占收入 ${Math.round(taxBurdenRatio * 100)}%（${taxParts.join('，')}）`;
+        const taxParts = [`按人奉献: ${headTaxPerCapita.toFixed(1)}`, `交易奉献: ${tradeTaxPerCapita.toFixed(1)}`];
+        if (businessTaxPerCapita > 0.01) taxParts.push(`产业奉献: ${businessTaxPerCapita.toFixed(1)}`);
+        if (tariffPerCapita > 0.01) taxParts.push(`商路奉献: ${tariffPerCapita.toFixed(1)}`);
+        const detailText = `奉献负担占收入 ${Math.round(taxBurdenRatio * 100)}%（${taxParts.join('，')}）`;
         sources.push({
             type: 'tax',
             icon: 'Percent',
-            label: '税负过重',
+            label: '奉献负担过重',
             detail: detailText,
             contribution,
             severity: taxBurdenRatio > 0.75 ? 'danger' : 'warning',
         });
     }
 
-    // [REMOVED] 剥削性税率的独立检测已删除
-    // 原因：与 simulation.js 的税收冲击计算逻辑不同步（simulation 使用 taxToWealthRatio 比例）
+    // [REMOVED] 剥削性奉献比例的独立检测已删除
+    // 原因：与 simulation.js 的奉献冲击计算逻辑不同步（simulation 使用 taxToWealthRatio 比例）
     // 改为在 approvalBreakdown 处理部分使用 simulation 已计算的 taxShockPenalty
 
 
@@ -369,23 +369,23 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
         });
     }
 
-    // 税收冲击（来自 simulation.js 的累积冲击机制）
-    // 即使当前税率已降低，累积冲击也会在一段时间内持续压低满意度
+    // 奉献冲击（来自 simulation.js 的累积冲击机制）
+    // 即使当前奉献比例已降低，累积冲击也会在一段时间内持续压低满意度
     const taxShockPenalty = context.taxShock?.[stratumKey] || 0;
     if (taxShockPenalty > 1) {
         const contribution = Math.min(2, taxShockPenalty / 8); // 约 16 点冲击≈满贡献
         sources.push({
             type: 'taxShock',
             icon: 'Zap',
-            label: '税收冲击（记仇）',
-            detail: `近期税负冲击：-${taxShockPenalty.toFixed(1)} 满意度（会逐渐衰减）`,
+            label: '奉献冲击（记仇）',
+            detail: `近期奉献负担冲击：-${taxShockPenalty.toFixed(1)} 满意度（会逐渐衰减）`,
             contribution,
             severity: taxShockPenalty > 10 ? 'danger' : 'warning',
         });
     }
 
     // 临时事件效果（来自 useGameLoop -> processTimedEventEffects -> approvalModifiers）
-    // 这部分是“短期波动”，不属于结构性短缺/税负/生活水平
+    // 这部分是“短期波动”，不属于结构性短缺/奉献负担/生活水平
     const eventBonus = context.eventApprovalModifiers?.[stratumKey] || 0;
     if (eventBonus) {
         const contribution = Math.min(1.5, Math.abs(eventBonus) / 10);
@@ -563,7 +563,7 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
             sources.push({
                 type: 'taxShockApplied',
                 icon: 'Zap',
-                label: '税收冲击（当前扣减）',
+                label: '奉献冲击（当前扣减）',
                 detail: `${val.toFixed(1)}（直接作用于当前满意度）`,
                 contribution: Math.min(1.6, Math.abs(val) / 10),
                 severity: val <= -10 ? 'danger' : 'warning',
@@ -616,8 +616,8 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
             sources.push({
                 type: 'shockCap',
                 icon: 'Zap',
-                label: '税收冲击上限',
-                detail: `满意度被限制在 ${Number(approvalBill.shockCapApplied).toFixed(0)}%（因高税收冲击）`,
+                label: '奉献冲击上限',
+                detail: `满意度被限制在 ${Number(approvalBill.shockCapApplied).toFixed(0)}%（因高奉献冲击）`,
                 contribution: 1.5,
                 severity: 'danger',
             });
@@ -688,7 +688,7 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
             type: 'unknown_low_approval',
             icon: 'HelpCircle',
             label: '满意度过低（来源未被分类）',
-            detail: '当前系统未在"短缺/税负/生活水平/事件/政令/权威/税收冲击"中识别到直接原因。满意度可能来自长期惯性、财富趋势、失业惩罚、或其它事件链的间接影响。',
+            detail: '当前系统未在"短缺/奉献负担/生活水平/事件/政令/权威/奉献冲击"中识别到直接原因。满意度可能来自长期惯性、财富趋势、失业惩罚、或其它事件链的间接影响。',
             contribution: Math.min(2, (25 - approval) / 10),
             severity: approval < 10 ? 'danger' : 'warning',
         });
@@ -721,7 +721,7 @@ export function generateDemands(stratumKey, context) {
     const existingDemands = context.activeDemands?.[stratumKey] || [];
     const hasDemandType = (type) => existingDemands.some(d => d.type === type);
 
-    // 税率过高导致买不起 -> 减税诉求
+    // 奉献比例过高导致买不起 -> 减少奉献诉求
     const unaffordableCount = shortages.filter(s => s.reason === 'unaffordable').length;
     if (unaffordableCount > 0 && taxMultiplier > 1 && !hasDemandType(DEMAND_TYPE.TAX_RELIEF)) {
         const config = DEMAND_CONFIG[DEMAND_TYPE.TAX_RELIEF];
@@ -755,7 +755,7 @@ export function generateDemands(stratumKey, context) {
         });
     }
 
-    // 零税率仍买不起生存物资 -> 补贴诉求
+    // 零奉献比例仍买不起生存物资 -> 补贴诉求
     if (unaffordableCount > 0 && taxMultiplier <= 1 && !hasDemandType(DEMAND_TYPE.SUBSIDY)) {
         const config = DEMAND_CONFIG[DEMAND_TYPE.SUBSIDY];
         demands.push({

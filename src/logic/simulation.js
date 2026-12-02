@@ -505,7 +505,7 @@ const _reusableRoleLaborIncome = {};
 const _reusableRoleExpense = {};
 const _reusableRoleHeadTaxPaid = {};
 const _reusableRoleBusinessTaxPaid = {};
-const _reusableRoleTaxableIncome = {}; // [FIX] 应税收入追踪（工资+业主收入+军饷，不含补贴）
+const _reusableRoleTaxableIncome = {}; // [FIX] 应计奉献追踪（工资+业主收入+军饷，不含补贴）
 
 /** Clear all own keys from a plain object (reuse without allocation) */
 function _clearObj(obj) {
@@ -551,7 +551,7 @@ export const simulateTick = ({
     livingStandardStreaks = {},
     buildingUpgrades = {}, // 建筑升级状?
     rulingCoalition = [], // 联盟成员阶层
-    previousLegitimacy = 0, // 上一tick的权威值，用于计算税收修正
+    previousLegitimacy = 0, // 上一tick的权威值，用于计算奉献修正
     migrationCooldowns = {}, // 阶层迁移冷却状?
 
     difficulty, // 游戏难度设置
@@ -566,7 +566,7 @@ export const simulateTick = ({
     expansionSettings = {}, // [NEW] Expansion settings for Right Dominance
     cabinetStatus = {}, // [NEW] Cabinet status for synergy/dominance
     priceControls = null, // [NEW] 政府价格管制设置
-    previousTaxShock = {}, // [NEW] 上一tick各阶层的累积税收冲击值，用于防止"快速抬税后降税"的漏?
+    previousTaxShock = {}, // [NEW] 上一tick各阶层的累积奉献冲击值，用于防止"快速抬扣除奉献后降奉献"的漏?
     eventEffectSettings = {}, // [NEW] Event effect settings including log visibility
     foreignInvestments = [], // [NEW] Foreign investments for profit calculation
     overseasInvestments = [], // [NEW] Overseas investments for processing
@@ -719,7 +719,7 @@ export const simulateTick = ({
         applyResourceChange('silver', amount, reason);
     };
 
-    // [FIX] 贸易系统已在 simulateMerchantTrade 中直接结算资源、国家库存与关税。
+    // [FIX] 贸易系统已在 simulateMerchantTrade 中直接结算资源、国家库存与商路奉献。
     // 旧的 tradeRouteSummary / calculatedTradeRouteTax 链路已被移除，避免残留引用和重复结算。
     const tradeRouteTax = 0;
 
@@ -885,7 +885,7 @@ export const simulateTick = ({
 
     const getResourceTaxRate = (resource) => {
         const rate = resourceTaxRates[resource];
-        if (typeof rate === 'number') return rate; // 允许负税?
+        if (typeof rate === 'number') return rate; // 允许负奉献?
         return 0;
     };
     const getBusinessTaxRate = (buildingId) => {
@@ -1132,11 +1132,11 @@ export const simulateTick = ({
     if (activeOfficialEffects.researchSpeed) {
         bonuses.scienceBonus = (bonuses.scienceBonus || 0) + activeOfficialEffects.researchSpeed;
     }
-    // 征收效率 ?存储供税收计算使?
+    // 征收效率 ?存储供奉献计算使?
     bonuses.taxEfficiencyBonus = activeOfficialEffects.taxEfficiency || 0;
-    // 腐败 存储供税收计算使用(负面效果)
+    // 腐败 存储供奉献计算使用(负面效果)
     bonuses.corruption = activeOfficialEffects.corruption || 0;
-    // 税收加成 存储供财政计算使用 [MIGRATED] 原 incomePercentBonus → taxBonus
+    // 奉献加成 存储供财政计算使用 [MIGRATED] 原 incomePercentBonus → taxBonus
     if (activeOfficialEffects.taxBonus) {
         bonuses.taxBonus = (bonuses.taxBonus || 0) + activeOfficialEffects.taxBonus;
     }
@@ -1542,7 +1542,7 @@ export const simulateTick = ({
         bonuses.ideoOfficialBonusMod = ideologyRuleMods.official_bonus?._global || 0;
         // official_capacity: 理念加官员上限（整数加成）
         bonuses.ideoOfficialCapacityBonus = Math.floor(ideologyRuleMods.official_capacity?._global || 0);
-        // tax_modifier: 作用于整体征税倍率，和 taxIncome 区分开
+        // tax_modifier: 作用于整体收取奉献倍率，和 taxIncome 区分开
         bonuses.ideoTaxModifier = ideologyRuleMods.tax_modifier?._global || 0;
         // cooldown_mod: 供外交/军事/策略行动统一读取
         bonuses.ideoCooldownMod = ideologyRuleMods.cooldown_mod?._global || 0;
@@ -1618,7 +1618,7 @@ export const simulateTick = ({
         // 特殊处理银币产出：直接作为所有者收入，不进入国库，不交?
         if (resource === 'silver' && amount > 0) {
             roleWagePayout[ownerKey] = (roleWagePayout[ownerKey] || 0) + amount;
-            roleTaxableIncome[ownerKey] = (roleTaxableIncome[ownerKey] || 0) + amount; // 业主银币产出应税
+            roleTaxableIncome[ownerKey] = (roleTaxableIncome[ownerKey] || 0) + amount; // 业主银币产出应奉献
             // 使用 Ledger 记录收入
             ledger.transfer('void', ownerKey, amount, TRANSACTION_CATEGORIES.INCOME.OWNER_REVENUE, TRANSACTION_CATEGORIES.INCOME.OWNER_REVENUE, { buildingId: currentBuildingId });
             if (currentBuildingId && buildingFinancialData[currentBuildingId]) {
@@ -1632,7 +1632,7 @@ export const simulateTick = ({
             supply[resource] = (supply[resource] || 0) + amount;
             const marketPrice = getPrice(resource);
 
-            // [NEW] 价格管制检查（出售侧）：政府保底收购或收超额利润税
+            // [NEW] 价格管制检查（出售侧）：政府保底收购或收超额利润奉献
             // 只有普惠班底主导且启用时才生?
             const leftFactionDominant = cabinetStatus?.dominance?.panelType === 'plannedEconomy';
             const priceControlActive = leftFactionDominant && priceControls?.enabled && priceControls.governmentBuyPrices?.[resource] !== undefined;
@@ -1658,7 +1658,7 @@ export const simulateTick = ({
 
             // 记录owner的净销售收?(本地追踪)
             roleWagePayout[ownerKey] = (roleWagePayout[ownerKey] || 0) + netIncome;
-            roleTaxableIncome[ownerKey] = (roleTaxableIncome[ownerKey] || 0) + netIncome; // 业主销售收入应税
+            roleTaxableIncome[ownerKey] = (roleTaxableIncome[ownerKey] || 0) + netIncome; // 业主销售收入应奉献
 
             // 使用 Ledger 记录收入
             ledger.transfer('void', ownerKey, netIncome, TRANSACTION_CATEGORIES.INCOME.OWNER_REVENUE, TRANSACTION_CATEGORIES.INCOME.OWNER_REVENUE, { buildingId: currentBuildingId });
@@ -1744,8 +1744,8 @@ export const simulateTick = ({
         roleLivingExpense[role] = 0;
     });
 
-    // [FIX] 应税收入追踪：只包含工资、业主收入、军饷等应税项目，补贴不计入
-    // 用于人头税课税基数计算，替代包含补贴的 roleWagePayout
+    // [FIX] 应计奉献追踪：只包含工资、业主收入、军饷等应奉献项目，补贴不计入
+    // 用于按人奉献课奉献基数计算，替代包含补贴的 roleWagePayout
     _clearObj(_reusableRoleTaxableIncome);
     const roleTaxableIncome = _reusableRoleTaxableIncome;
     ROLE_PRIORITY.forEach(role => {
@@ -2143,11 +2143,11 @@ export const simulateTick = ({
     // 联盟权威计算（初步，待影响力计算后会精确计算）
     // 此处使用上一tick的数据估算，避免循环依赖
     let coalitionLegitimacy = 0;
-    // 使用上一tick的权威计算税收修正（避免循环依赖?
+    // 使用上一tick的权威计算奉献修正（避免循环依赖?
     let legitimacyTaxModifier = getLegitimacyTaxModifier(previousLegitimacy);
 
-    // 税收征收效率：基础效率 = taxModifier × legitimacyTaxModifier（范围 [0.3, 1.0]）
-    // taxBonus/ideoTaxModifier 用于恢复效率损耗（如官员加成减少腐败），而非凭空增加税收
+    // 奉献征收效率：基础效率 = taxModifier × legitimacyTaxModifier（范围 [0.3, 1.0]）
+    // taxBonus/ideoTaxModifier 用于恢复效率损耗（如官员加成减少腐败），而非凭空增增加奉献收
     // 公式：effectiveTaxModifier = base + (1 - base) × bonusRecovery，结果永远 ≤ 1.0
     const baseTaxEfficiency = taxModifier * legitimacyTaxModifier; // [0.3, 1.0]
     const bonusRecovery = Math.max(0, Math.min(1, (bonuses.taxBonus || 0) + (bonuses.ideoTaxModifier || 0)));
@@ -2255,8 +2255,8 @@ export const simulateTick = ({
                 let estimatedWage = avgPaidWage;
                 const baseExpected = getExpectedWage(role);
 
-                // 【需求 2.1 / 2.5】业务税补贴 → 雇员吸引力传导
-                // 当所属建筑 businessTaxRate < 0（享受业务税补贴）时，
+                // 【需求 2.1 / 2.5】业务奉献补贴 → 雇员吸引力传导
+                // 当所属建筑 businessTaxRate < 0（享受业务奉献补贴）时，
                 // 将到账补贴金额按"利润分润 40%"加入雇员合理工资预估，
                 // 与 taxes.js / 业主分支口径一致（不放大、不绕过 effectiveTaxModifier）。
                 const buildingBusinessTaxRate = getBusinessTaxRateFromModule(building.id, policies?.businessTaxRates || {});
@@ -2265,7 +2265,7 @@ export const simulateTick = ({
                     businessTaxSubsidyAmount = Math.abs(buildingBusinessTaxRate) * effectiveEfficiency;
                 }
 
-                // 触发条件：(a) 历史工资明显偏低（冷启动） OR (b) 该建筑享受业务税补贴
+                // 触发条件：(a) 历史工资明显偏低（冷启动） OR (b) 该建筑享受业务奉献补贴
                 const shouldEstimateFromProfit = (avgPaidWage < baseExpected * 0.5) || businessTaxSubsidyAmount > 0;
                 if (shouldEstimateFromProfit) {
                     let buildingOutputValue = 0;
@@ -2283,7 +2283,7 @@ export const simulateTick = ({
                             buildingInputCost += amount * price;
                         });
                     }
-                    // 把业务税补贴金额并入建筑利润口径，使补贴像额外利润一样
+                    // 把业务奉献补贴金额并入建筑利润口径，使补贴像额外利润一样
                     // 通过"利润分润 0.4"路径抬升雇员的合理工资预期
                     const buildingProfit = buildingOutputValue - buildingInputCost + businessTaxSubsidyAmount;
 
@@ -2319,8 +2319,8 @@ export const simulateTick = ({
         const averageIncome = totalIncome / totalSlots;
         const baseEstimate = Math.max(getExpectedWage(role), averageIncome * VACANT_BONUS);
 
-        // 【需求 1.4 / 2.3】人头税补贴预估注入：
-        // 当该角色 headRate < 0（享受人头税补贴）时，将人均到账补贴金额追加进入预估收入，
+        // 【需求 1.4 / 2.3】按人奉献补贴预估注入：
+        // 当该角色 headRate < 0（享受按人奉献补贴）时，将人均到账补贴金额追加进入预估收入，
         // 使从未有人涉足的岗位（pop === 0 路径主要消费者）也能因补贴变得有吸引力。
         // 与 taxes.js collectHeadTax 的负 headRate 分支口径一致：due = count * headRate * effectiveTaxModifier，
         // 因此人均补贴 = |headRate| * effectiveTaxModifier。
@@ -2890,8 +2890,8 @@ export const simulateTick = ({
                 producesTradableOutput = true;
                 const perMultiplierAmount = totalAmount;
                 const grossValue = perMultiplierAmount * getPrice(resKey);
-                // 修正：生产者只获得商品的基础市场价值，消费税或补贴发生在消费端
-                // 之前的逻辑错误地认为生产者获得补贴，或承担税?
+                // 修正：生产者只获得商品的基础市场价值，消费奉献或补贴发生在消费端
+                // 之前的逻辑错误地认为生产者获得补贴，或承担奉献?
                 const netValue = grossValue;
                 outputValuePerMultiplier += netValue;
             }
@@ -2923,7 +2923,7 @@ export const simulateTick = ({
         const wageCostPerMultiplier = baseWageCostPerMultiplier * wagePressure;
         const estimatedWageCost = wageCostPerMultiplier * simTargetMultiplier;
 
-        // 营业税（按实际营收比例征收）
+        // 营业奉献（按实际营收比例征收）
         const isHousingBuilding = b.cat === 'civic' && !b.owner && b.output?.maxPop > 0;
         const isMilitaryBuilding = b.cat === 'military';
         const businessTaxMultiplier = (isHousingBuilding || isMilitaryBuilding) ? 0 : getBusinessTaxRate(b.id);
@@ -2957,14 +2957,14 @@ export const simulateTick = ({
 
             // [FIX] 使用边际成本分析而非总成本分?
             // 工资是固定成本（已经承诺支付），不应影响产量决策
-            // 只有可变成本（原?税费）应该影响产量决?
+            // 只有可变成本（原?奉献费）应该影响产量决?
             // 
             // 经济学原理：
-            // - 如果边际收益（产?- 原料 - 税费? 0，应该生?
+            // - 如果边际收益（产?- 原料 - 奉献费? 0，应该生?
             // - 即使总成本（含工资）> 总收入，只要边际收益 > 0，生产可以减少亏?
             // - 只有当边际收?< 0 时，才应该停?
 
-            // 可变成本 = 原料成本（营业税是利润分配，不影响生产决策）
+            // 可变成本 = 原料成本（营业奉献是利润分配，不影响生产决策）
             const variableCost = estimatedInputCost;
             // 补贴视为保底收入：政府给钱让你生产，不受市场价格影响
             const subsidyIncome = estimatedBusinessTax < 0 ? Math.abs(estimatedBusinessTax) : 0;
@@ -3533,7 +3533,7 @@ export const simulateTick = ({
 
                 roleWagePayout[plan.role] = (roleWagePayout[plan.role] || 0) + payout;
                 roleLaborIncome[plan.role] = (roleLaborIncome[plan.role] || 0) + payout; // Wages are labor income
-                roleTaxableIncome[plan.role] = (roleTaxableIncome[plan.role] || 0) + payout; // 劳动工资应税
+                roleTaxableIncome[plan.role] = (roleTaxableIncome[plan.role] || 0) + payout; // 劳动工资应奉献
             }
         });
 
@@ -3658,7 +3658,7 @@ export const simulateTick = ({
             }
 
             if (totalBusinessTax > 0) {
-                // 正值：?owner 比例收税
+                // 正值：?owner 比例收奉献
                 Object.entries(ownerLevelGroups).forEach(([oKey, group]) => {
                     const proportion = group.totalCount / count;
                     const ownerTax = totalBusinessTax * proportion;
@@ -3669,7 +3669,7 @@ export const simulateTick = ({
                         roleExpense[oKey] = (roleExpense[oKey] || 0) + ownerTax;
                         buildingFinancialData[b.id].businessTaxPaid += ownerTax;
                     } else if (tick % 30 === 0 && ownerWealth < ownerTax * 0.5) {
-                        recordAggregatedLog(`⚠️ ${STRATA[oKey]?.name || oKey} 无力支付 ${b.name} 的营业税，政府放弃征收。`);
+                        recordAggregatedLog(`⚠️ ${STRATA[oKey]?.name || oKey} 无力支付 ${b.name} 的营业奉献，政府放弃征收。`);
                     }
                 });
                 // taxBreakdown ?Ledger 自动更新
@@ -3682,7 +3682,7 @@ export const simulateTick = ({
                 const treasury = res.silver || 0;
 
                 // 计算实际发放金额（考虑征收效率?
-                // 使用与税收相同的效率计算逻辑
+                // 使用与奉献相同的效率计算逻辑
                 const estimatedStabilityFactor = Math.min(1.5, Math.max(0.5, 1 + (currentStability - 50) / 100));
                 const estimatedEfficiency = estimatedStabilityFactor;
                 const rawEfficiency = estimatedEfficiency * (1 + (bonuses.taxEfficiencyBonus || 0) - (bonuses.corruption || 0));
@@ -3742,16 +3742,16 @@ export const simulateTick = ({
         buildingJobFill['_military'] = { soldier: soldierFilled };
     }
 
-    // ========== 人头税收取（移到 productionLoop 之后，保证基于本 tick 实际收入） ==========
-    // [FIX] 保存税前存款快照，用于后续 TaxShock 计算
+    // ========== 按人奉献收取（移到 productionLoop 之后，保证基于本 tick 实际收入） ==========
+    // [FIX] 保存奉献前存款快照，用于后续 TaxShock 计算
     const preTaxWealth = {};
     Object.keys(STRATA).forEach(key => {
         preTaxWealth[key] = wealth[key] || 0;
     });
 
     perfStart('headTax');
-    // [FIX] 商人贸易收入在人头税之后才结算（trading.js），导致贸易收入未被征税。
-    // 使用上一 tick 的贸易收入作为本 tick 的征税基数（类似军人使用 previousWages 的方案）。
+    // [FIX] 商人贸易收入在按人奉献之后才结算（trading.js），导致贸易收入未被收取奉献。
+    // 使用上一 tick 的贸易收入作为本 tick 的收取奉献基数（类似军人使用 previousWages 的方案）。
     const previousMerchantTradeRevenue = merchantState?.tradeRevenueThisTick || 0;
     if (previousMerchantTradeRevenue > 0) {
         roleTaxableIncome.merchant = (roleTaxableIncome.merchant || 0) + previousMerchantTradeRevenue;
@@ -3765,23 +3765,23 @@ export const simulateTick = ({
             wealth[key] = def.startingWealth || 0;
         }
         const headRate = getHeadTaxRate(key);
-        // [FIX] 使用本 tick 应税收入（roleTaxableIncome）计算课税基数。
+        // [FIX] 使用本 tick 应计奉献（roleTaxableIncome）计算课奉献基数。
         // roleTaxableIncome 仅包含工资 + 业主收入，不含任何补贴类收入。
-        // 补贴（资源补贴、营业税补贴、消费补贴、人头税补贴）全部免税。
+        // 补贴（资源补贴、营业奉献补贴、消费补贴、按人奉献补贴）全部免奉献。
         let actualPerCapitaTaxableIncome = count > 0 ? (roleTaxableIncome[key] || 0) / count : 0;
         // [FIX] Save taxable income to classFinancialData so UI can display the actual tax base
         if (classFinancialData[key]) {
             classFinancialData[key].income.taxableIncome = roleTaxableIncome[key] || 0;
         }
-        // 军人收入（军饷）在人头税之后才发放，此时 roleTaxableIncome.soldier 为 0；
-        // 用上一 tick 的工资信号（对军人来说就是人均军饷）作为课税基数
+        // 军人收入（军饷）在按人奉献之后才发放，此时 roleTaxableIncome.soldier 为 0；
+        // 用上一 tick 的工资信号（对军人来说就是人均军饷）作为课奉献基数
         if (actualPerCapitaTaxableIncome <= 0 && key === 'soldier') {
             const prevSoldierWage = previousWages[key];
             if (Number.isFinite(prevSoldierWage) && prevSoldierWage > 0) {
                 actualPerCapitaTaxableIncome = prevSoldierWage;
             }
         }
-        // 失业者没有工作收入，用全社会加权平均工资作为人头税课税基数
+        // 失业者没有工作收入，用全社会加权平均工资作为按人奉献课奉献基数
         if (actualPerCapitaTaxableIncome <= 0 && key === 'unemployed') {
             if (Number.isFinite(defaultWageEstimate) && defaultWageEstimate > 0) {
                 actualPerCapitaTaxableIncome = defaultWageEstimate;
@@ -4000,7 +4000,7 @@ export const simulateTick = ({
                 rates.silver = (rates.silver || 0) - totalArmyCost;
                 roleWagePayout.soldier = (roleWagePayout.soldier || 0) + totalArmyCost;
                 roleLaborIncome.soldier = (roleLaborIncome.soldier || 0) + totalArmyCost; // Army pay is labor income
-                roleTaxableIncome.soldier = (roleTaxableIncome.soldier || 0) + totalArmyCost; // 军饷应税
+                roleTaxableIncome.soldier = (roleTaxableIncome.soldier || 0) + totalArmyCost; // 军饷应奉献
                 // [FIX] 同步?classFinancialData 以保持概览和财务面板数据一?
                 if (classFinancialData.soldier) {
                     classFinancialData.soldier.income.militaryPay = (classFinancialData.soldier.income.militaryPay || 0) + totalArmyCost;
@@ -4024,7 +4024,7 @@ export const simulateTick = ({
 
                     rates.silver = (rates.silver || 0) - partialPay;
                     roleWagePayout.soldier = (roleWagePayout.soldier || 0) + partialPay;
-                    roleTaxableIncome.soldier = (roleTaxableIncome.soldier || 0) + partialPay; // 军饷部分支付应税
+                    roleTaxableIncome.soldier = (roleTaxableIncome.soldier || 0) + partialPay; // 军饷部分支付应奉献
                     // [FIX] 同步?classFinancialData 以保持概览和财务面板数据一?
                     if (classFinancialData.soldier) {
                         classFinancialData.soldier.income.militaryPay = (classFinancialData.soldier.income.militaryPay || 0) + partialPay;
@@ -4578,7 +4578,7 @@ export const simulateTick = ({
             expansionSettings,
             newBuildingsCount,
             marketForExpansion,
-            taxPolicies,  // [NEW] 传递税收政策用于营业税计算
+            taxPolicies,  // [NEW] 传递奉献章程用于营业奉献计算
             buildingStaffingRatios,
             { taxEfficiency: _taxEfficiency }
         );
@@ -4643,7 +4643,7 @@ export const simulateTick = ({
     // [OPTIMIZATION REMOVED] 移除批处理机制，所有官员每个Tick都进行完整计?
     // 原因?
     // 1. 建筑生产、工资发放、盈利都是每个Tick更新?
-    // 2. 官员的收入（薪水、产业收益）和支出（消费、税收）应该实时计算
+    // 2. 官员的收入（薪水、产业收益）和支出（消费、奉献）应该实时计算
     // 3. 投资决策已有内置冷却时间（INVESTMENT_COOLDOWN=90, UPGRADE_COOLDOWN=60），不会造成性能问题
     updatedOfficials = officialCount === 0 ? [] : officialList.map((official, index) => {
         if (!official) return official;
@@ -4712,7 +4712,7 @@ export const simulateTick = ({
             // console.log(`[OFFICIAL DEBUG] ${normalizedOfficial.name}: NO SALARY! officialsPaid=${officialsPaid}, salary=${normalizedOfficial.salary}, wealth=${currentWealth}`);
         }
 
-        // 支出：官员独立购买商品，更新市场供需与税?
+        // 支出：官员独立购买商品，更新市场供需与奉献?
         const expenseBreakdown = {};
         // Soft cap: limit luxury spending per tick to reduce extreme wealth swings.
         const LUXURY_SPEND_CAP_RATIO = 0.05;
@@ -4853,11 +4853,11 @@ export const simulateTick = ({
             });
         }
 
-        // [DEBUG] 追踪财富变化 - 商品消费后（人头税之前）
+        // [DEBUG] 追踪财富变化 - 商品消费后（按人奉献之前）
         const debugAfterGoodsConsumption = currentWealth;
 
-        // 人头税：官员拥有独立财富，因此在此单独结算
-        // [FIX] 税基 = 本 tick 薪俸 + 上一 tick 产业收入（与商人贸易收入同理，产业收入在人头税之后才结算）
+        // 按人奉献：官员拥有独立财富，因此在此单独结算
+        // [FIX] 奉献基 = 本 tick 薪俸 + 上一 tick 产业收入（与商人贸易收入同理，产业收入在按人奉献之后才结算）
         const headRate = getHeadTaxRate('official');
         const taxRatioOff = TAX_BASE_RATES?.HEAD_TAX_INCOME_RATIO || 1.0;
         const previousPropertyIncome = normalizedOfficial.lastDayPropertyIncome || 0;
@@ -4896,7 +4896,7 @@ export const simulateTick = ({
             }
         }
 
-        // [FIX] 记录官员应税收入到 classFinancialData，供 UI 显示正确的税基
+        // [FIX] 记录官员应计奉献到 classFinancialData，供 UI 显示正确的奉献基
         if (classFinancialData.official) {
             classFinancialData.official.income.taxableIncome = (classFinancialData.official.income.taxableIncome || 0) + officialTotalTaxableIncome;
         }
@@ -4905,7 +4905,7 @@ export const simulateTick = ({
         // dailyExpense 已在 consumeOfficialResource 中实时从 currentWealth 扣除（第2948行）
         // 这里不应该再扣一次，否则会导致官员财富被双重扣减，存款无法积?
 
-        // [DEBUG] 追踪财富变化 - 人头税后
+        // [DEBUG] 追踪财富变化 - 按人奉献后
         const debugAfterConsumption = currentWealth;
         const debugPlannedHeadTax = plannedPerCapitaTax;
 
@@ -4918,7 +4918,7 @@ export const simulateTick = ({
         let totalPropertyIncome = 0;
         let totalOfficialProductionCosts = 0; // 官员建筑的生产成?
         let totalOfficialWages = 0; // 官员建筑的工资支?
-        let totalOfficialBusinessTax = 0; // 官员建筑的营业税
+        let totalOfficialBusinessTax = 0; // 官员建筑的营业奉献
         let totalOfficialOwnerRevenue = 0; // 官员建筑的业主收?
         const actualProfitCache = {};
         const getActualProfitPerBuilding = (buildingId) => {
@@ -5485,8 +5485,8 @@ export const simulateTick = ({
     const updatedLivingStandardStreaks = livingStandardsResult.livingStandardStreaks;
     perfEnd('livingStandards');
 
-    // [NEW] 累积税收冲击值：用于防止"快速抬税后降税"的漏?
-    // 当税率降低后，累积冲击会缓慢衰减，而非立即消失
+    // [NEW] 累积奉献冲击值：用于防止"快速抬扣除奉献后降奉献"的漏?
+    // 当奉献比例降低后，累积冲击会缓慢衰减，而非立即消失
     perfStart('approvalCalc');
     const updatedTaxShock = {};
 
@@ -5544,16 +5544,16 @@ export const simulateTick = ({
             targetApproval += 5; // Tax relief bonus (only if ALL tax types are low)
         }
 
-        // 税收冲击：当综合税负占存款比例过高时，产生反感
-        // [FIX] 使用税前存款计算税收冲击，避免"榨干后无惩罚"的漏洞
-        // [ENHANCED] 纳入产业税（业主）和关税（商人），不再只看人头税
+        // 奉献冲击：当总体奉献占存款比例过高时，产生反感
+        // [FIX] 使用奉献前存款计算奉献冲击，避免"榨干后无惩罚"的漏洞
+        // [ENHANCED] 纳入产业奉献（业主）和商路奉献（商人），不再只看按人奉献
         const headTaxPaidPerCapita = (roleHeadTaxPaid[key] || 0) / Math.max(1, count);
         const totalTaxPaidPerCapita = headTaxPaidPerCapita + businessTaxPerCapitaBurden + tariffPerCapitaBurden;
-        // 税前人均存款用于TaxShock计算
+        // 奉献前人均存款用于TaxShock计算
         const preTaxWealthPerCapita = (preTaxWealth[key] || 0) / Math.max(1, count);
-        // 综合税收占存款的比例（每天总税负 / 税前人均存款）
+        // 综合奉献占存款的比例（每天总奉献负担 / 奉献前人均存款）
         const taxToWealthRatio = preTaxWealthPerCapita > 0.01 ? totalTaxPaidPerCapita / preTaxWealthPerCapita : 0;
-        // 当税收超过存款的5%时开始产生冲击，超过20%时达到最大惩?
+        // 当奉献超过存款的5%时开始产生冲击，超过20%时达到最大惩?
         // [ENHANCED] 最大惩罚从25提升?0，更严厉惩罚压榨行为
         // 5%以下无惩罚，5%-20%线性增长到25?0%-100%继续增长?0
         const taxShockThreshold = 0.05; // 5%阈?
@@ -5570,8 +5570,8 @@ export const simulateTick = ({
             }
         }
 
-        // [NEW] 累积税收冲击机制：防?快速抬税后降税"的漏?
-        // 原理：民众对负担过重的记忆不会因税率降低而立即消退
+        // [NEW] 累积奉献冲击机制：防?快速抬扣除奉献后降奉献"的漏?
+        // 原理：民众对负担过重的记忆不会因奉献比例降低而立即消退
         // - 当前冲击会累加到历史累积?
         // - 历史累积值每tick衰减一定比例（模拟愤怒逐渐平息?
         // - 最终惩罚取当前冲击和累积冲击的较大?
@@ -5587,8 +5587,8 @@ export const simulateTick = ({
 
         // 最终惩罚：取即时冲击和累积冲击的较大?
         // 这确保了?
-        // 1. 高税期间：即时冲击占主导
-        // 2. 降税后：累积冲击继续生效，逐渐衰减
+        // 1. 高奉献期间：即时冲击占主导
+        // 2. 降扣除奉献后：累积冲击继续生效，逐渐衰减
         const taxShockPenalty = Math.max(instantTaxShock, newAccumulatedShock);
 
         // Resource Shortage Logic - 区分基础需求和奢侈需求短?
@@ -5875,7 +5875,7 @@ export const simulateTick = ({
 
     // 富裕性挥霍 / Wealth Decay 机制已废弃：
     // 历史上此处会按生活水平对高净值阶层施加 0.1%~0.5% 的每日财富蒸发，
-    // 对应 UI 中的“富裕性挥霍”。该设计已被取消，阶层财富只通过消费、税收、
+    // 对应 UI 中的“富裕性挥霍”。该设计已被取消，阶层财富只通过消费、奉献、
     // 投资等真实资金流动变化，不再凭空销毁。
 
     perfStart('influenceCalc');
@@ -7495,7 +7495,7 @@ export const simulateTick = ({
 
         });
         const demandPopulation = Math.max(0, nextPopulation ?? population ?? 0);
-        // 战争税收debuff已在税收征收环节按百分比扣减（方案A），此处不再直接扣减银币
+        // 战争奉献debuff已在奉献征收环节按百分比扣减（方案A），此处不再直接扣减银币
 
         // 战争经济：贸易中断惩罚（减少所有供给的一部分，模拟贸易路线中断）
         if (warTradeDisruption > 0) {
@@ -7631,7 +7631,7 @@ export const simulateTick = ({
                         buildingWageWeights
                     );
 
-                    // 计算原材料成本（含税? 使用升级后的 input
+                    // 计算原材料成本（含奉献? 使用升级后的 input
                     let inputCost = 0;
                     if (config.input) {
                         Object.entries(config.input).forEach(([inputKey, amount]) => {
@@ -7639,8 +7639,8 @@ export const simulateTick = ({
                             const inputPrice = priceMap[inputKey] || getBasePrice(inputKey);
                             const inputTaxRate = getResourceTaxRate(inputKey);
 
-                            // 原材料成?= 价格 × 数量 × (1 + 税率)
-                            // 如果税率为负（补贴），则成本降低
+                            // 原材料成?= 价格 × 数量 × (1 + 奉献比例)
+                            // 如果奉献比例为负（补贴），则成本降低
                             const baseCost = amount * inputPrice;
                             const taxCost = baseCost * inputTaxRate;
                             inputCost += baseCost + taxCost;
@@ -7662,7 +7662,7 @@ export const simulateTick = ({
                         });
                     }
 
-                    // 计算营业税成本（正值=按营收比例，负值=每栋固定补贴直存）
+                    // 计算营业奉献成本（正值=按营收比例，负值=每栋固定补贴直存）
                     const businessTaxMultiplier = getBusinessTaxRateFromModule(building.id, policies?.businessTaxRates || {});
                     const estimatedRevenue = outputAmount * (priceMap[resource] || getBasePrice(resource));
                     const rawBusinessTaxCost = businessTaxMultiplier < 0
@@ -7676,13 +7676,13 @@ export const simulateTick = ({
                         ownerLivingCost = ownerLivingCostBase * (effectiveJobs[ownerKey] || 0);
                     }
 
-                    // 限制营业税对成本价的贡献不超过非税成本的 30%，打断价格-税收正反馈螺旋
+                    // 限制营业奉献对成本价的贡献不超过非奉献成本的 30%，打断价格-奉献正反馈螺旋
                     const nonTaxCost = inputCost + laborCost + ownerLivingCost;
                     const cappedBusinessTaxCost = Math.min(rawBusinessTaxCost, nonTaxCost * 0.3);
 
-                    // 成本价 = (原材料成本含税 + 工资成本 + 营业税成本(capped) + 业主生活需求成本) / 产出数量
+                    // 成本价 = (原材料成本含奉献 + 工资成本 + 营业奉献成本(capped) + 业主生活需求成本) / 产出数量
                     const totalCost = nonTaxCost + cappedBusinessTaxCost;
-                    // 负营业税（补贴）可能使 totalCost 为负，成本价保底为0，避免扰乱价格模型
+                    // 负营业奉献（补贴）可能使 totalCost 为负，成本价保底为0，避免扰乱价格模型
                     const costPrice = Math.max(0, totalCost / outputAmount);
 
                     // === 三层价格模型 ===
@@ -7988,7 +7988,7 @@ export const simulateTick = ({
 
     // 【修复】在转职评估前先执行商人交易，确保商人收入被正确计算
     const previousMerchantWealth = classWealthResult.merchant || 0;
-    // [FIX] 记录贸易前的应税收入，用于计算本 tick 贸易收入增量
+    // [FIX] 记录贸易前的应计奉献，用于计算本 tick 贸易收入增量
     const merchantTaxableIncomeBeforeTrade = roleTaxableIncome.merchant || 0;
     // DEBUG: 调试商人贸易调用
     debugLog('simulation', '[SIMULATION DEBUG] Calling simulateMerchantTrade, policies:', {
@@ -8010,7 +8010,7 @@ export const simulateTick = ({
         getLocalPrice: getPrice,
         roleExpense,
         roleWagePayout,
-        roleTaxableIncome, // [FIX] 传入应税收入追踪
+        roleTaxableIncome, // [FIX] 传入应计奉献追踪
         pendingTrades: merchantState.pendingTrades || [],
         lastTradeTime: merchantState.lastTradeTime || 0,
         gameSpeed,
@@ -8040,14 +8040,14 @@ export const simulateTick = ({
     });
     const merchantLockedCapital = Math.max(0, updatedMerchantState.lockedCapital ?? sumLockedCapital(updatedMerchantState.pendingTrades));
     updatedMerchantState.lockedCapital = merchantLockedCapital;
-    // [FIX] 记录本 tick 商人贸易收入，供下一 tick 人头税征收使用
+    // [FIX] 记录本 tick 商人贸易收入，供下一 tick 按人奉献征收使用
     updatedMerchantState.tradeRevenueThisTick = Math.max(0, (roleTaxableIncome.merchant || 0) - merchantTaxableIncomeBeforeTrade);
-    // [FIX] 同步更新 UI 显示的应税收入：
-    // 人头税时刻（L3504）写入的 taxableIncome = 建筑产出 + 上一tick贸易收入(previousMerchantTradeRevenue)
+    // [FIX] 同步更新 UI 显示的应计奉献：
+    // 按人奉献时刻（L3504）写入的 taxableIncome = 建筑产出 + 上一tick贸易收入(previousMerchantTradeRevenue)
     // 但 UI 同时显示本 tick 的 tradeImportRevenue（通过 Ledger 写入），两者时间基准不同会导致用户困惑。
     // 修正：将 taxableIncome 中的"上一tick贸易收入"替换为"本tick贸易收入"，使 UI 显示一致。
     if (classFinancialData.merchant) {
-        const previousTradeInTaxable = previousMerchantTradeRevenue; // 人头税时已加入的上一tick贸易收入
+        const previousTradeInTaxable = previousMerchantTradeRevenue; // 按人奉献时已加入的上一tick贸易收入
         const currentTradeRevenue = updatedMerchantState.tradeRevenueThisTick; // 本tick实际贸易收入
         classFinancialData.merchant.income.taxableIncome =
             (classFinancialData.merchant.income.taxableIncome || 0) - previousTradeInTaxable + currentTradeRevenue;
@@ -8208,7 +8208,7 @@ export const simulateTick = ({
                     wageCost += avgPaidWage * slots;
                 });
 
-                // 计算税费成本（人头税按收入比例 + 营业税按利润比例）
+                // 计算奉献费成本（按人奉献按收入比例 + 营业奉献按利润比例）
                 const roleWageEst = updatedWages?.[role] ?? market?.wages?.[role];
                 const priceEstHeadRate = getHeadTaxRate(role);
                 let headTaxCost;
@@ -8285,7 +8285,7 @@ export const simulateTick = ({
                     }
                 }
 
-                // 计算税后工资（按收入比例）
+                // 计算扣除奉献后工资（按收入比例）
                 const wageForTax = estimatedWage > 0 ? estimatedWage : (previousWages[role] || 0);
                 const empHeadRate = getHeadTaxRate(role);
                 let taxCost;
@@ -8324,22 +8324,22 @@ export const simulateTick = ({
         return result;
     };
 
-    // 【需求 2.1 / 卡点 A 修复】业务税补贴 → owner 阶层 subsidyPerCapita 信号
-    // 背景：业务税补贴（businessTaxRate < 0）的实际银币流口径是
+    // 【需求 2.1 / 卡点 A 修复】业务奉献补贴 → owner 阶层 subsidyPerCapita 信号
+    // 背景：业务奉献补贴（businessTaxRate < 0）的实际银币流口径是
     //   subsidyAmount = |rate| × count（每 tick 固定，与 outputValue 无关）
     //   actualSubsidyAmount = subsidyAmount × effectiveEfficiency
     //   ledger.transfer('state', owner, ...)  + roleWagePayout[owner] += actualSubsidyAmount
     // 因此该补贴已隐式进入 owner 阶层的 netIncomePerCapita（potentialIncome 主项）。
-    // 但下方 subsidyPerCapita 字段过去仅反映人头税补贴，导致 jobs.js 的
+    // 但下方 subsidyPerCapita 字段过去仅反映按人奉献补贴，导致 jobs.js 的
     //   - SUBSIDY_HIGH_ATTRACTIVENESS_RATIO 判定
     //   - SUBSIDY_PULL_MULTIPLIER 加速
     //   - SAME_TIER_MIGRATION_RESISTANCE 削减
-    // 全部认为"无补贴"而失效。此处显式把业务税补贴均摊到该 owner 阶层全体 pop 上，
+    // 全部认为"无补贴"而失效。此处显式把业务奉献补贴均摊到该 owner 阶层全体 pop 上，
     // 与"实际银币也是注入整池 roleWagePayout[owner]"的口径完全一致——只是把已隐式存在
     // 于 incomeSignal 中的补贴金额"显式标注"到 subsidyPerCapita，不重复加到 potentialIncome。
     const businessSubsidyPerCapitaByOwner = {};
     {
-        // 与 simulation.js:3621-3625 业务税补贴分发段使用同一口径计算 effectiveEfficiency
+        // 与 simulation.js:3621-3625 业务奉献补贴分发段使用同一口径计算 effectiveEfficiency
         const rawEfficiency = efficiency * (1 + (bonuses.taxEfficiencyBonus || 0) - (bonuses.corruption || 0));
         const outerEffectiveEfficiency = Math.max(0, Math.min(1, rawEfficiency));
         BUILDINGS.forEach(building => {
@@ -8390,7 +8390,7 @@ export const simulateTick = ({
             ? pop
             : Math.max(0, Math.floor(employedPopByRole[role] || 0));
         // 【修复 D / 自耕农信号】岗位完全空置（如 农田 0/42）时，
-        //   employedPop=0 → 旧逻辑回退到总 pop，业务税补贴会被全阶层失业/其它岗位人口稀释，
+        //   employedPop=0 → 旧逻辑回退到总 pop，业务奉献补贴会被全阶层失业/其它岗位人口稀释，
         //   导致 peasant.netIncomePerCapita 看起来"补贴 ÷ 100 人 = 4 银/人"而非真实"补贴 ÷ 42 个潜在岗位"。
         //   这会让 peasant.potentialIncome 远低于工匠，工匠转 peasant 永远过不了 1.3× 阻力门槛。
         // 三级回退分母：在岗人 → 岗位数（潜在容量）→ 总 pop（最后兜底，防除零）。
@@ -8447,7 +8447,7 @@ export const simulateTick = ({
             // 旧逻辑使用 historicalIncomePerCapita（即财富变化差值），但财富变化会受到
             // 人口迁入带入财富、产出暂存等非收支因素的干扰，导致亏损行业看起来赚钱。
             // netIncomePerCapita = (roleWagePayout - roleExpense) / pop，
-            // 其中 roleExpense 已包含人头税、营业税、生产成本、工资支付等全部支出。
+            // 其中 roleExpense 已包含按人奉献、营业奉献、生产成本、工资支付等全部支出。
             if (netIncomePerCapita !== 0) {
                 incomeSignal = netIncomePerCapita;
             } else if (historicalIncomePerCapita !== 0) {
@@ -8467,13 +8467,13 @@ export const simulateTick = ({
         // 以 1.0 倍直接并入 incomeSignal 主项，使补贴像工资一样对迁移决策产生有效拉力。
         // 对账依据：taxCostPerCapita = sumHeadRate * effectiveTaxModifier（sumHeadRate < 0 分支），
         // 与 taxes.js collectHeadTax 中 due = count * headRate * effectiveTaxModifier 的人均口径一致。
-        // 当 sumHeadRate >= 0（征税或零）时，不进入此分支，避免信号残留（需求 1.5）。
+        // 当 sumHeadRate >= 0（收取奉献或零）时，不进入此分支，避免信号残留（需求 1.5）。
         let subsidySignalBonus = 0;
         if (sumHeadRate < 0 && pop > 0 && Number.isFinite(taxCostPerCapita)) {
             // taxCostPerCapita 为负值（人均补贴到账金额），取绝对值即正向拉力金额
             subsidySignalBonus = Math.abs(taxCostPerCapita);
         }
-        // 保留 SUBSIDY_INCOME_SIGNAL_BONUS 常量的引用语义：用于潜在的征税侧信号缓和（向后兼容）
+        // 保留 SUBSIDY_INCOME_SIGNAL_BONUS 常量的引用语义：用于潜在的收取奉献侧信号缓和（向后兼容）
         // 当前主项采用 1.0× 并入，常量本身在 constants.js 仍以 0.5 为默认值。
         void SUBSIDY_INCOME_SIGNAL_BONUS;
 
@@ -8489,10 +8489,10 @@ export const simulateTick = ({
             vacancy: roleVacancies[role] || 0,
             // 【需求 3.1 / 1.3 / 卡点 A 修复】补贴信号字段：
             // 用于 handleJobMigration 识别"补贴显著候选"并启用补贴拉力加速 / 阻力削减。
-            // 与 taxes.js / 业务税补贴实际到账口径一致：
-            //   - 人头税补贴：sumHeadRate < 0 → |sumHeadRate| × effectiveTaxModifier（人均）
-            //   - 业务税补贴：Σ |buildingRate| × buildingCount × effectiveEfficiency / divisor
-            // 注意：业务税补贴的实际银币已通过 roleWagePayout 进入 netIncomePerCapita，
+            // 与 taxes.js / 业务奉献补贴实际到账口径一致：
+            //   - 按人奉献补贴：sumHeadRate < 0 → |sumHeadRate| × effectiveTaxModifier（人均）
+            //   - 业务奉献补贴：Σ |buildingRate| × buildingCount × effectiveEfficiency / divisor
+            // 注意：业务奉献补贴的实际银币已通过 roleWagePayout 进入 netIncomePerCapita，
             // 因此 potentialIncome 主项不再重复加它；此处仅作为"政策可见性"信号上报，
             // 让迁移决策器能识别补贴候选并启用拉力 / 阻力削减分支。
             // 【修复 D】分母与 incomeDivisor 同源，避免 0/42 时补贴被失业总池稀释成 0。
@@ -8861,28 +8861,28 @@ export const simulateTick = ({
     totalWealth = Object.values(classWealthResult).reduce((sum, val) => sum + val, 0);
 
     // 征收效率：在“入库口径”为实际支付的前提下，征收效率应在征收环节就影响“实际入库”?
-    // 目前 Ledger ?taxBreakdown.xxx 代表真实转入国库的税额（实际支付），因此这里不再二次扣除“效率损失”?
+    // 目前 Ledger ?taxBreakdown.xxx 代表真实转入国库的奉献额（实际支付），因此这里不再二次扣除“效率损失”?
     // 依然保留征收效率用于 UI 展示与后续系统（如需要可在征收处注入效率）?
     const rawTaxEfficiency = efficiency * (1 + (bonuses.taxEfficiencyBonus || 0) - (bonuses.corruption || 0));
     const effectiveTaxEfficiency = Math.max(0, Math.min(1, rawTaxEfficiency));
 
     // ============================================================================
-    // 税收汇总与腐败处理（方案B?
+    // 奉献汇总与腐败处理（方案B?
     // ============================================================================
-    // 【税收流程说明?
+    // 【奉献流程说明?
     // 1. 征收阶段（第1760-1830行，?760-2810行）?
-    //    - 阶层支付全额税款（已应用 effectiveTaxModifier，包含所有税收加成）
-    //    - 税款通过 ledger.transfer() 转入国库
+    //    - 阶层支付全额奉献款（已应用 effectiveTaxModifier，包含所有奉献加成）
+    //    - 奉献款通过 ledger.transfer() 转入国库
     //    - taxBreakdown 记录实际入库金额
     //
     // 2. 腐败处理阶段（本段代码）?
-    //    - 计算腐败损失 = 税基 × (理论效率 - 实际效率)
+    //    - 计算腐败损失 = 奉献基 × (理论效率 - 实际效率)
     //    - 从国库扣除腐败损失，分配给贪污官?
     //    - 国库最终收?= 阶层支付 - 腐败损失
     //
     // 3. 结果?
-    //    - 阶层：支?100% 税款（按 effectiveTaxModifier 计算?
-    //    - 国库：收?效率% 的税款（扣除腐败后）
+    //    - 阶层：支?100% 奉献款（按 effectiveTaxModifier 计算?
+    //    - 国库：收?效率% 的奉献款（扣除腐败后）
     //    - 官员：获?(1-效率)% 的贪污收?
     // ============================================================================
 
@@ -8890,9 +8890,9 @@ export const simulateTick = ({
     let collectedHeadTax = taxBreakdown.headTax;
     let collectedIndustryTax = taxBreakdown.industryTax;
     let collectedBusinessTax = taxBreakdown.businessTax;
-    let collectedTariff = (taxBreakdown.tariff || 0); // 关税收入
+    let collectedTariff = (taxBreakdown.tariff || 0); // 商路奉献收入
 
-    // 方案A：战争征收效率惩??按百分比扣减所有税收，在征收环节就体现
+    // 方案A：战争征收效率惩??按百分比扣减所有奉献，在征收环节就体现
     const warTaxFactor = Math.max(0, 1 - frontlineTaxEfficiencyPenalty);
     if (frontlineTaxEfficiencyPenalty > 0.001) {
         const preLossTotal = collectedHeadTax + collectedIndustryTax + collectedBusinessTax + collectedTariff;
@@ -8919,9 +8919,9 @@ export const simulateTick = ({
     //     officialsCount: updatedOfficials.length
     // });
 
-    // 腐败分配逻辑：将部分税收收入视为被贪污挪走（真实从国库扣除），并按权重分配给官员财富?
-    // 腐败损失 = 税基 × (理论效率 - 实际效率)
-    // 例如：税?000，理论效?00%，实际效?0% ?腐败损失 = 1000 × (1.0 - 0.7) = 300
+    // 腐败分配逻辑：将部分奉献收入视为被贪污挪走（真实从国库扣除），并按权重分配给官员财富?
+    // 腐败损失 = 奉献基 × (理论效率 - 实际效率)
+    // 例如：奉献?000，理论效?00%，实际效?0% ?腐败损失 = 1000 × (1.0 - 0.7) = 300
     const corruptionLoss = Math.max(0, taxBaseForCorruption * (efficiencyNoCorruption - effectiveTaxEfficiency));
     if (corruptionLoss > 0 && updatedOfficials.length > 0) {
         const paidMultiplier = officialsPaid ? 1 : 0.5;
@@ -8970,7 +8970,7 @@ export const simulateTick = ({
         }
     }
 
-    const tariffSubsidy = taxBreakdown.tariffSubsidy || 0; // 关税补贴支出
+    const tariffSubsidy = taxBreakdown.tariffSubsidy || 0; // 商路奉献补贴支出
     const totalCollectedTax = collectedHeadTax + collectedIndustryTax + collectedBusinessTax + collectedTariff;
 
     // NEW: Apply income percentage bonus (from tech/decree effects)
@@ -8980,7 +8980,7 @@ export const simulateTick = ({
     const clampedIncomePercentBonus = Math.max(-0.5, Math.min(MAX_INCOME_BONUS, rawIncomePercentBonus));
     const incomePercentMultiplier = Math.max(0, 1 + clampedIncomePercentBonus);
 
-    // [DEBUG] 税收汇总调?- 增强?
+    // [DEBUG] 奉献汇总调?- 增强?
     // if (Math.abs(rawIncomePercentBonus) > 0.01 || incomePercentMultiplier > 1.5) {
     //     console.log('[TAX INCOME BONUS DEBUG]', {
     //         'tick': tick,
@@ -9002,21 +9002,21 @@ export const simulateTick = ({
     //     'finalHeadTax（最终显示）': (collectedHeadTax * incomePercentMultiplier).toFixed(2)
     // });
 
-    // 将税收与战争赔款一并视为财政收?
+    // 将奉献与战争赔款一并视为财政收?
     const baseFiscalIncome = totalCollectedTax + warIndemnityIncome;
 
-    // 税收处理
-    // 注意：Ledger 已将税收 (taxBreakdown.xxx) 添加到国库并记录日志
+    // 奉献处理
+    // 注意：Ledger 已将奉献 (taxBreakdown.xxx) 添加到国库并记录日志
     // 征收效率损失已通过腐败分配给官员（?6082-6105 行）
     // 这里只需要处理收入倍率加成（如?incomePercentMultiplier > 1?
 
     // [FIX] 方案B：征收效率只影响国库收入，不凭空增加银币
-    // 阶层已支付全额税款（在征收环节），国库收到的是扣除腐败后的金?
+    // 阶层已支付全额奉献款（在征收环节），国库收到的是扣除腐败后的金?
     // incomePercentMultiplier 不应该凭空增加银币，而应该在征收时就体现?effectiveTaxModifier ?
 
-    // 计算最终税额（用于 rates 显示?
+    // 计算最终奉献额（用于 rates 显示?
     // 注意：这里不再乘?incomePercentMultiplier，因为：
-    // 1. 阶层已经按照 effectiveTaxModifier（包含所有加成）支付了税?
+    // 1. 阶层已经按照 effectiveTaxModifier（包含所有加成）支付了奉献?
     // 2. 国库收到的是扣除腐败后的金额（已经通过 corruptionLoss 处理?
     // 3. 不应该凭空增加银?
     const finalHeadTax = collectedHeadTax;
@@ -9070,7 +9070,7 @@ export const simulateTick = ({
     taxBreakdown.virtualTaxIncome = virtualTaxIncome;
 
     // [FIX] totalFiscalIncome 不应该乘?incomePercentMultiplier
-    // 因为税收和战争赔款都已经是实际入库金?
+    // 因为奉献和战争赔款都已经是实际入库金?
     const totalFiscalIncome = totalCollectedTax + warIndemnityIncome;
 
     const priceControlIncome = taxBreakdown.priceControlIncome || 0;
@@ -9084,7 +9084,7 @@ export const simulateTick = ({
 
     const netTax = totalCollectedTax
         - taxBreakdown.subsidy
-        - tariffSubsidy // 关税补贴支出
+        - tariffSubsidy // 商路奉献补贴支出
         + warIndemnityIncome
         + decreeSilverIncome
         - decreeSilverExpense
@@ -9097,8 +9097,8 @@ export const simulateTick = ({
             headTax: collectedHeadTax,
             industryTax: collectedIndustryTax,
             businessTax: collectedBusinessTax,
-            tariff: collectedTariff, // 新增：关税收?
-            tariffSubsidy, // 新增：关税补贴支?
+            tariff: collectedTariff, // 新增：商路奉献收?
+            tariffSubsidy, // 新增：商路奉献补贴支?
             subsidy: taxBreakdown.subsidy,
             warIndemnity: warIndemnityIncome,
             policyIncome: decreeSilverIncome,
@@ -9109,7 +9109,7 @@ export const simulateTick = ({
             baseFiscalIncome,
             totalFiscalIncome,
             incomePercentMultiplier,
-            // DEBUG: 调试关税策略
+            // DEBUG: 调试商路奉献策略
             _debug_tariffPolicies: {
                 hasExport: !!policies.exportTariffMultipliers,
                 hasImport: !!policies.importTariffMultipliers,
@@ -9192,11 +9192,11 @@ export const simulateTick = ({
             });
         }
 
-        // 处理税率政策对外交关系的影响
+        // 处理奉献比例政策对外交关系的影响
         if (fiResult.relationChanges && fiResult.relationChanges.length > 0) {
             const policyLabel = {
-                preferential: '优惠税率', normal: '正常税率',
-                increased_tax: '加税', heavy_tax: '重税'
+                preferential: '优惠奉献比例', normal: '常规奉献比例',
+                increased_tax: '增加奉献', heavy_tax: '重额奉献'
             }[fiResult.currentPolicy] || fiResult.currentPolicy;
 
             fiResult.relationChanges.forEach(({ nationId, change }) => {
@@ -9635,8 +9635,8 @@ export const simulateTick = ({
         activeDebuffs: newActiveDebuffs,
         stability: stabilityValue,
         legitimacy: coalitionLegitimacy, // 联盟合法?
-        legitimacyTaxModifier, // 税收修正系数
-        effectiveTaxModifier, // 最终税收修正（含权威、政策和额外加成）
+        legitimacyTaxModifier, // 奉献修正系数
+        effectiveTaxModifier, // 最终奉献修正（含权威、政策和额外加成）
         logs,
         vassalDiplomacyRequests,
         market: {
@@ -9673,7 +9673,7 @@ export const simulateTick = ({
         migrationCooldowns: updatedMigrationCooldowns, // 阶层迁移冷却状?
         migrationCooldowns: updatedMigrationCooldowns, // 阶层迁移冷却状?
         diplomacyOrganizations: _mergedDiplomacyOrgs,
-        taxShock: updatedTaxShock, // [NEW] 各阶层累积税收冲击?
+        taxShock: updatedTaxShock, // [NEW] 各阶层累积奉献冲击?
         // 加成修饰符数据，供UI显示"谁吃到了buff"
         modifiers: {
             // 需求修饰符（已预计算，避免 spread + Object.fromEntries 链式调用）

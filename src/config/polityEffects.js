@@ -23,7 +23,7 @@ import { STRATA } from './strata';
  * - buildingProductionMod: 特定建筑产出修正 { farm: 0.15 }
  * - production: 全局生产效率
  * - industry: 工业产出
- * - taxIncome: 税收收入
+ * - taxIncome: 奉献收入
  * - scienceBonus, cultureBonus, militaryBonus: 科研/文化/军事修正
  * - stability: 稳定度
  * - maxPop: 人口上限
@@ -1095,7 +1095,7 @@ export const formatPolityEffects = (effects) => {
     if (effects.taxIncome !== undefined) {
         const percent = (effects.taxIncome * 100).toFixed(0);
         const sign = effects.taxIncome >= 0 ? '+' : '';
-        details.push({ text: `税收收入 ${sign}${percent}%`, positive: effects.taxIncome >= 0 });
+        details.push({ text: `奉献收入 ${sign}${percent}%`, positive: effects.taxIncome >= 0 });
     }
 
     if (effects.scienceBonus !== undefined) {

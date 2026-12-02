@@ -434,7 +434,7 @@ export const PlannedEconomyPanel = ({
                         {/* 说明 */}
                         <p className="text-xs text-gray-500 mb-2">
                             设置政府收购价和出售价。收购价影响卖家收入，出售价影响买家支出。
-                            差价由国库收支。交易税基于管制价格计算。
+                            差价由国库收支。交易奉献基于管制价格计算。
                         </p>
 
                         {/* 价格列表 */}

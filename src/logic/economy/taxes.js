@@ -32,11 +32,11 @@ export const initializeTaxBreakdown = () => ({
     industryTax: 0,
     businessTax: 0,
     tariff: 0,
-    tariffSubsidy: 0, // 关税补贴（负关税产生的支出）
+    tariffSubsidy: 0, // 商路奉献补贴（负商路奉献产生的支出）
     subsidy: 0,
     policyIncome: 0,
     policyExpense: 0,
-    priceControlIncome: 0,   // 价格管制收入（买家溢价 + 卖家超额利润税）
+    priceControlIncome: 0,   // 价格管制收入（买家溢价 + 卖家超额利润奉献）
     priceControlExpense: 0,  // 价格管制支出（买家补贴 + 卖家保底补贴）
 });
 
@@ -49,9 +49,9 @@ export const initializeTaxBreakdown = () => ({
 export const getHeadTaxRate = (key, headTaxRates = {}) => {
     let rate = headTaxRates[key];
     if (typeof rate !== 'number') {
-        rate = 0.05; // 默认 5% 税率（直接比率）
+        rate = 0.05; // 默认 5% 奉献比例（直接比率）
     }
-    // 人头税不设上限，直接返回税率
+    // 按人奉献不设上限，直接返回奉献比例
     return rate;
 };
 
@@ -113,7 +113,7 @@ export const collectHeadTax = ({
 
         const headRate = getHeadTaxRate(key, headTaxRates);
         let prevWage = previousWages[key];
-        // 失业者没有工作收入，用全社会加权平均工资作为人头税课税基数
+        // 失业者没有工作收入，用全社会加权平均工资作为按人奉献课奉献基数
         if ((!Number.isFinite(prevWage) || prevWage <= 0) && key === 'unemployed') {
             if (Number.isFinite(defaultWageEstimate) && defaultWageEstimate > 0) {
                 prevWage = defaultWageEstimate;
@@ -169,7 +169,7 @@ export const collectHeadTax = ({
 /**
  * Calculate final tax collection with efficiency
  * @deprecated 当前未被 simulation.js 调用，腐败/效率逻辑已内联到 simulation.js 中。
- * 保留备用，如需重构税收系统可复用此函数。
+ * 保留备用，如需重构奉献系统可复用此函数。
  * @param {Object} taxBreakdown - Tax breakdown
  * @param {number} efficiency - Tax collection efficiency (0-1)
  * @param {number} warIndemnityIncome - War indemnity income
@@ -185,14 +185,14 @@ export const calculateFinalTaxes = (
     const collectedIndustryTax = taxBreakdown.industryTax * clampedEfficiency;
     const collectedBusinessTax = taxBreakdown.businessTax * clampedEfficiency;
     const collectedTariff = (taxBreakdown.tariff || 0) * clampedEfficiency;
-    const tariffSubsidy = taxBreakdown.tariffSubsidy || 0; // 关税补贴支出
+    const tariffSubsidy = taxBreakdown.tariffSubsidy || 0; // 商路奉献补贴支出
     const priceControlIncome = taxBreakdown.priceControlIncome || 0;   // 价格管制收入
     const priceControlExpense = taxBreakdown.priceControlExpense || 0; // 价格管制支出
     const totalCollectedTax = collectedHeadTax + collectedIndustryTax + collectedBusinessTax + collectedTariff;
 
     const netTax = totalCollectedTax
         - taxBreakdown.subsidy
-        - tariffSubsidy // 扣除关税补贴支出
+        - tariffSubsidy // 扣除商路奉献补贴支出
         + warIndemnityIncome
         + taxBreakdown.policyIncome
         - taxBreakdown.policyExpense
@@ -207,7 +207,7 @@ export const calculateFinalTaxes = (
             industryTax: collectedIndustryTax,
             businessTax: collectedBusinessTax,
             tariff: collectedTariff,
-            tariffSubsidy, // 返回关税补贴金额
+            tariffSubsidy, // 返回商路奉献补贴金额
             subsidy: taxBreakdown.subsidy,
             warIndemnity: warIndemnityIncome,
             policyIncome: taxBreakdown.policyIncome,

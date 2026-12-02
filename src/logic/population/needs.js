@@ -159,7 +159,7 @@ export const processNeedsConsumption = ({
                     tentativePrice = priceControls.governmentSellPrices[resKey];
                 }
 
-                // 税收需求弹性抑制：税率通过弹性机制自然压低需求意愿量
+                // 奉献需求弹性抑制：奉献比例通过弹性机制自然压低需求意愿量
                 // 考虑三个维度：资源弹性、阶层人均存款充裕度、是否为奢侈性需求
                 const taxRate = getResourceTaxRate(resKey);
                 if (taxRate > 0) {
@@ -167,11 +167,11 @@ export const processNeedsConsumption = ({
                     const defaultElasticity = ECONOMIC_INFLUENCE?.market?.demandElasticity || 0.5;
                     const demandElasticity = resourceInfo.marketConfig?.demandElasticity ?? defaultElasticity;
 
-                    // 阶层人均存款充裕度：存款越充裕对税收越不敏感（富人不在乎税）
+                    // 阶层人均存款充裕度：存款越充裕对奉献越不敏感（富人不在乎奉献）
                     // wealthPerCapita / startingWealth：比值越高越不敏感，上限约3倍（超过3倍基本免疫）
                     const wealthSensitivity = 1 / (1 + Math.min(3, wealthPerCapita / (def.startingWealth || 100)));
 
-                    // 奢侈性需求放大系数：奢侈需求（luxuryNeeds 中定义的）对税收更敏感
+                    // 奢侈性需求放大系数：奢侈需求（luxuryNeeds 中定义的）对奉献更敏感
                     const isLuxuryNeed = !baseNeeds.hasOwnProperty(resKey);
                     const luxuryFactor = isLuxuryNeed ? 1.5 : 1.0;
 

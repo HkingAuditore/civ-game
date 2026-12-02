@@ -136,7 +136,7 @@ const CONDITION_TYPES = {
         text: (params) => `稳定度 < ${params.threshold}%`,
     },
 
-    // 税率
+    // 奉献比例
     avg_tax_above: {
         generate: () => ({ threshold: 8 + Math.floor(Math.random() * 15) }), // 8-23%
         check: (params, gs) => {
@@ -144,7 +144,7 @@ const CONDITION_TYPES = {
             const avg = rates.length > 0 ? rates.reduce((a, b) => a + b, 0) / rates.length : 0.1;
             return avg * 100 >= params.threshold;
         },
-        text: (params) => `平均税率 ≥ ${params.threshold}%`,
+        text: (params) => `平均奉献比例 ≥ ${params.threshold}%`,
     },
     avg_tax_below: {
         generate: () => ({ threshold: 5 + Math.floor(Math.random() * 10) }), // 5-15%
@@ -153,7 +153,7 @@ const CONDITION_TYPES = {
             const avg = rates.length > 0 ? rates.reduce((a, b) => a + b, 0) / rates.length : 0.1;
             return avg * 100 < params.threshold;
         },
-        text: (params) => `平均税率 < ${params.threshold}%`,
+        text: (params) => `平均奉献比例 < ${params.threshold}%`,
     },
 
     // 联盟

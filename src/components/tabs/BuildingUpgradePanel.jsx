@@ -136,7 +136,7 @@ const getMarketWage = (role, market = {}) => {
 /**
  * 计算每个角色的真实收入
  * 雇员收入 = 市场工资 × wagePressure（基于建筑利润空间）
- * 业主收入 = (产出价值 - 投入成本 - 营业税 - 其他雇员工资) / 业主岗位数
+ * 业主收入 = (产出价值 - 投入成本 - 营业奉献 - 其他雇员工资) / 业主岗位数
  */
 const getRoleIncomesForConfig = (config, building, market, taxPolicies = {}) => {
     // 使用升级后的 owner（如果有），否则使用基础建筑的 owner
@@ -157,7 +157,7 @@ const getRoleIncomesForConfig = (config, building, market, taxPolicies = {}) => 
         (sum, [res, val]) => sum + getResourcePrice(res) * val, 0
     );
 
-    // 营业税 WYSIWYG：正值=直接税率，负值=每栋固定补贴
+    // 营业奉献 WYSIWYG：正值=直接奉献比例，负值=每栋固定补贴
     const businessTaxRate = taxPolicies?.businessTaxRates?.[building.id] ?? (TAX_BASE_RATES?.BUSINESS_TAX_REVENUE_RATIO || 0.03);
     const businessTax = businessTaxRate < 0
         ? businessTaxRate
@@ -198,7 +198,7 @@ const getRoleIncomesForConfig = (config, building, market, taxPolicies = {}) => 
         actualNonOwnerWageCost += wage * slots;
     });
 
-    // 业主每座建筑的利润 = 产出 - 投入 - 营业税 - 实际雇员工资
+    // 业主每座建筑的利润 = 产出 - 投入 - 营业奉献 - 实际雇员工资
     const ownerProfitPerBuilding = outputValue - inputValue - businessTax - actualNonOwnerWageCost;
     const ownerSlots = config.jobs?.[ownerKey] || 0;
     const ownerIncomePerSlot = ownerSlots > 0 ? ownerProfitPerBuilding / ownerSlots : 0;

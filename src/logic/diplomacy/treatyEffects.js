@@ -9,13 +9,13 @@
  * 设计原则：
  * - 贸易协定 (trade_agreement): 初级贸易协议，降低贸易门槛，适合关系一般的国家
  * - 开放市场 (open_market): 完全开放市场准入，与战争强制开放市场效果一致，侧重于市场准入权
- * - 自由贸易 (free_trade): 最高级经济一体化，关税归零+价格联动，适合长期盟友
+ * - 自由贸易 (free_trade): 最高级经济一体化，商路奉献归零+价格联动，适合长期盟友
  */
 export const TREATY_EFFECT_CONFIGS = {
     trade_agreement: {
         name: '贸易协定',
         // 初级贸易协议：降低贸易门槛，但不涉及市场准入
-        tariffMultiplier: 0.85,       // 关税减免15%
+        tariffMultiplier: 0.85,       // 商路奉献减免15%
         extraMerchantSlotsPercent: 0.20,  // 商人槽位+20%
         tradeEfficiencyBonus: 0.08,   // 贸易利润+8%
         relationDecayReduction: 0.1,  // 关系衰减减少10%
@@ -23,7 +23,7 @@ export const TREATY_EFFECT_CONFIGS = {
     open_market: {
         name: '开放市场',
         // 对齐战争求和的强制开放市场效果：完全开放市场准入
-        tariffMultiplier: 0.90,        // 关税减免10%（主要不是关税优惠）
+        tariffMultiplier: 0.90,        // 商路奉献减免10%（主要不是商路奉献优惠）
         extraMerchantSlots: Infinity,  // 无限商人槽位（核心效果！）
         tradeEfficiencyBonus: 0,       // 无贸易利润加成
         allowForceTrade: true,         // 允许强制贸易（倾销/抢购）
@@ -31,21 +31,21 @@ export const TREATY_EFFECT_CONFIGS = {
     },
     free_trade: {
         name: '自由贸易协定',
-        // 高级贸易协议：关税归零，深化经济合作
-        tariffMultiplier: 0,           // 关税归零
+        // 高级贸易协议：商路奉献归零，深化经济合作
+        tariffMultiplier: 0,           // 商路奉献归零
         extraMerchantSlotsPercent: 0.50,  // 商人槽位+50%
         relationDecayReduction: 0.3,   // 关系衰减减少30%
     },
     investment_pact: {
         name: '投资协议',
-        tariffMultiplier: 0.90,       // 关税减免10%
+        tariffMultiplier: 0.90,       // 商路奉献减免10%
         extraMerchantSlots: 1,
         overseasBuildingAccess: true, // 解锁海外建筑
         profitRepatriationRate: 1.0,  // 利润100%可汇回
     },
     non_aggression: {
         name: '互不侵犯条约',
-        tariffMultiplier: 1.0,        // 无关税效果
+        tariffMultiplier: 1.0,        // 免商路奉献效果
         extraMerchantSlots: 0,
         relationDecayReduction: 0.5,  // 关系衰减速度-50%
     },
@@ -62,20 +62,20 @@ export const TREATY_EFFECT_CONFIGS = {
     },
     defensive_pact: {
         name: '共同防御',
-        tariffMultiplier: 0.90,       // 关税减免10%
+        tariffMultiplier: 0.90,       // 商路奉献减免10%
         extraMerchantSlots: 1,
         mutualDefense: true,
     },
     military_alliance: {
         name: '军事同盟',
-        tariffMultiplier: 0.85,       // 关税减免15%
+        tariffMultiplier: 0.85,       // 商路奉献减免15%
         extraMerchantSlots: 2,
         mutualDefense: true,
         relationDecayReduction: 0.8,  // 关系衰减速度-80%
     },
     economic_bloc: {
         name: '经济共同体',
-        tariffMultiplier: 0.60,       // 关税减免40%
+        tariffMultiplier: 0.60,       // 商路奉献减免40%
         extraMerchantSlots: 5,
         tradeEfficiencyBonus: 0.40,   // 贸易利润+40%
         overseasBuildingAccess: true,
@@ -110,7 +110,7 @@ export const getTreatyEffects = (nation, daysElapsed) => {
     
     // 默认效果（无条约）
     const effects = {
-        tariffMultiplier: 1.0,          // 关税系数（1.0=无变化，0=免税）
+        tariffMultiplier: 1.0,          // 商路奉献系数（1.0=无变化，0=免奉献）
         extraMerchantSlots: 0,           // 额外商人槽位（固定值）
         extraMerchantSlotsPercent: 0,    // 额外商人槽位（百分比）
         tradeEfficiencyBonus: 0,         // 贸易效率加成
@@ -134,7 +134,7 @@ export const getTreatyEffects = (nation, daysElapsed) => {
         const config = TREATY_EFFECT_CONFIGS[treaty.type];
         if (!config) continue;
         
-        // 关税取最低值（最大减免）
+        // 商路奉献取最低值（最大减免）
         if (config.tariffMultiplier !== undefined) {
             effects.tariffMultiplier = Math.min(effects.tariffMultiplier, config.tariffMultiplier);
         }
@@ -180,11 +180,11 @@ export const getTreatyEffects = (nation, daysElapsed) => {
 };
 
 /**
- * 计算与某国家的有效关税率
- * @param {number} baseTariffRate - 基础关税率
+ * 计算与某国家的有效商路奉献率
+ * @param {number} baseTariffRate - 基础商路奉献率
  * @param {Object} nation - 国家对象
  * @param {number} daysElapsed - 当前游戏天数
- * @returns {number} 有效关税率
+ * @returns {number} 有效商路奉献率
  */
 export const getEffectiveTariffRate = (baseTariffRate, nation, daysElapsed) => {
     const effects = getTreatyEffects(nation, daysElapsed);
@@ -216,10 +216,10 @@ export const getTreatyEffectDescriptions = (nation, daysElapsed) => {
     
     if (effects.tariffMultiplier < 1) {
         const discount = Math.round((1 - effects.tariffMultiplier) * 100);
-        descriptions.push(`关税减免 ${discount}%`);
+        descriptions.push(`商路奉献减免 ${discount}%`);
     }
     if (effects.tariffMultiplier === 0) {
-        descriptions.push('关税免除');
+        descriptions.push('商路奉献免除');
     }
     if (effects.extraMerchantSlots === Infinity) {
         descriptions.push('商人槽位无限制');
@@ -270,13 +270,13 @@ export const getTreatyEffectDescriptionsByType = (treatyType) => {
         descriptions.push(`商人槽位 +${Math.round(config.extraMerchantSlotsPercent * 100)}%`);
     }
     
-    // 关税效果
+    // 商路奉献效果
     if (config.tariffMultiplier !== undefined) {
         if (config.tariffMultiplier === 0) {
-            descriptions.push('关税免除');
+            descriptions.push('商路奉献免除');
         } else if (config.tariffMultiplier < 1) {
             const discount = Math.round((1 - config.tariffMultiplier) * 100);
-            descriptions.push(`关税 -${discount}%`);
+            descriptions.push(`商路奉献 -${discount}%`);
         }
     }
     

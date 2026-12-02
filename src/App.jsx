@@ -1182,7 +1182,7 @@ function GameApp({ gameState }) {
 
     const currentMilitaryPower = estimateMilitaryPower();
 
-    // 计算税收和军队相关数据
+    // 计算奉献和军队相关数据
     const taxes = gameState.taxes || { total: 0, breakdown: { headTax: 0, industryTax: 0, subsidy: 0 }, efficiency: 1 };
     const dayScale = 1; // 收入计算已不受gameSpeed影响，固定为1
     // [FIX] Merge loose army + corps units for unified food/expense calculations
@@ -2137,9 +2137,9 @@ function GameApp({ gameState }) {
                                     <Icon name="ChevronDown" size={12} className="transform group-open:rotate-180 transition-transform" />
                                 </summary>
                                 <div className="px-3 pb-3 text-xs text-gray-300 space-y-1.5">
-                                    <p>• <span className="text-white">市场是经济核心</span>：供需关系决定价格，影响税收。</p>
+                                    <p>• <span className="text-white">市场是经济核心</span>：供需关系决定价格，影响奉献。</p>
                                     <p>• <span className="text-white">国库与库存</span>：银币是命脉，资源不足会自动购买。</p>
-                                    <p>• <span className="text-white">三大税收</span>：人头税、交易税、营业税各有作用。</p>
+                                    <p>• <span className="text-white">三项奉献</span>：按人奉献、交易奉献、营业奉献各有作用。</p>
                                 </div>
                             </details>
 
@@ -2153,8 +2153,8 @@ function GameApp({ gameState }) {
                                 </summary>
                                 <div className="px-3 pb-3 text-xs text-gray-200 space-y-1.5">
                                     <p><span className="text-white font-semibold">1.</span> 确保银币正增长</p>
-                                    <p><span className="text-white font-semibold">2.</span> 在政令面板调整税率</p>
-                                    <p><span className="text-white font-semibold">3.</span> 建设工业赚取税收</p>
+                                    <p><span className="text-white font-semibold">2.</span> 在章程面板调整奉献比例</p>
+                                    <p><span className="text-white font-semibold">3.</span> 建设工坊赚取奉献</p>
                                     <p><span className="text-white font-semibold">4.</span> 满足阶层消费需求</p>
                                 </div>
                             </details>

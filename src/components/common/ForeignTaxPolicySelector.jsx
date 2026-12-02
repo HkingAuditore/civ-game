@@ -10,7 +10,7 @@ import { FOREIGN_INVESTMENT_POLICIES } from '../../logic/diplomacy/overseasInves
  *  - currentOverride: string|null — current override policy key, or null/undefined for "follow global"
  *  - globalPolicy: string — current global policy key (default 'normal')
  *  - onChange: (nationId, policyKey|null) => void — callback; null means "follow global"
- *  - label: string — optional label prefix (default '税率:')
+ *  - label: string — optional label prefix (default '奉献比例:')
  */
 const COLOR_MAP = {
     green: 'border-green-600 bg-green-900/40 text-green-400',
@@ -19,7 +19,7 @@ const COLOR_MAP = {
     red: 'border-red-600 bg-red-900/40 text-red-400',
 };
 
-const ForeignTaxPolicySelector = ({ nationId, currentOverride, globalPolicy = 'normal', onChange, label = '税率:' }) => {
+const ForeignTaxPolicySelector = ({ nationId, currentOverride, globalPolicy = 'normal', onChange, label = '奉献比例:' }) => {
     const globalPolicyConfig = FOREIGN_INVESTMENT_POLICIES[globalPolicy] || FOREIGN_INVESTMENT_POLICIES.normal;
 
     const options = [

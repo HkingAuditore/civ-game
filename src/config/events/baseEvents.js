@@ -113,8 +113,8 @@ export const BASE_EVENTS = [
             },
             {
                 id: 'tax',
-                text: '征收关税',
-                description: '允许他们交易，但要收取高额税金',
+                text: '收取商路奉献',
+                description: '允许他们交易，但要收取高额奉献',
                 effects: {
                     resourcePercent: {
                         silver: 0.012,
@@ -657,7 +657,7 @@ export const BASE_EVENTS = [
             },
             {
                 id: 'tax_merchant',
-                text: '适度征收商路税',
+                text: '适度收取商路奉献',
                 description: '从商贸繁荣中为国库抽取一份。',
                 effects: {
                     resourcePercent: {
@@ -674,11 +674,11 @@ export const BASE_EVENTS = [
                         delicacies: 0.03,  // 奢侈品需求略微增加
                     },
                     stratumDemandMod: {
-                        merchant: -0.08,   // 商人活动减少（因税收）
+                        merchant: -0.08,   // 商人活动减少（因奉献）
                         peasant: 0.05,     // 农民活动略微增加
                     },
                     buildingProductionMod: {
-                        market: 0.05,      // 市场活动略微增加（税收不阻碍贸易）
+                        market: 0.05,      // 市场活动略微增加（奉献不阻碍贸易）
                     },
                 },
             },
@@ -780,7 +780,7 @@ export const BASE_EVENTS = [
             {
                 id: 'limit_discussion',
                 text: '限制敏感议题',
-                description: '命令学者避谈税制和贵族特权。',
+                description: '命令学者避谈奉献章程和世家特权。',
                 effects: {
                     stability: 3,
                     approval: {
@@ -1061,7 +1061,7 @@ export const BASE_EVENTS = [
             },
             {
                 id: 'tax_church',
-                text: '对教会资产征收特别税',
+                text: '对教会资产收取特别奉献',
                 description: '以维护信仰纯洁为名，收取"圣洁贡金"。',
                 effects: {
                     resourcePercent: {
@@ -1073,13 +1073,13 @@ export const BASE_EVENTS = [
                         peasant: 5,
                     },
                     resourceDemandMod: {
-                        silver: 0.08,        // 白银流通增加（教会缴税）
+                        silver: 0.08,        // 白银流通增加（教会缴奉献）
                         delicacies: -0.05,   // 奢侈品需求减少（教会开支减少）
                     },
                     stratumDemandMod: {
                         cleric: -0.12,       // 神职人员活动减少
                         peasant: 0.08,       // 农民活动略微增加
-                        official: 0.06,      // 官员活动增加（征税）
+                        official: 0.06,      // 官员活动增加（收取奉献）
                     },
                     buildingProductionMod: {
                         church: -0.1,     // 修道院活动减少
@@ -1164,8 +1164,8 @@ export const BASE_EVENTS = [
             },
             {
                 id: 'raise_tariff',
-                text: '提高远洋进口关税',
-                description: '以高税率换取财政盈余。',
+                text: '提高远洋入境奉献',
+                description: '以高奉献比例换取财务盈余。',
                 effects: {
                     resourcePercent: {
                         silver: 0.035,
@@ -1175,7 +1175,7 @@ export const BASE_EVENTS = [
                         merchant: -10,
                     },
                     resourceDemandMod: {
-                        spice: -0.1,        // 香料需求减少（关税太高）
+                        spice: -0.1,        // 香料需求减少（商路奉献太高）
                         cloth: -0.08,       // 布料需求减少
                         delicacies: -0.06,  // 珍馐需求减少
                     },
@@ -1195,7 +1195,7 @@ export const BASE_EVENTS = [
         name: '殖民地骚动',
         icon: 'Globe2',
         image: null,
-        description: '海外矿区传来工人罢工的消息，他们抱怨高税与危险的工作环境。',
+        description: '海外矿区传来工人罢工的消息，他们抱怨高奉献与危险的工作环境。',
         triggerConditions: {
             minEpoch: 4,
             classConditions: {
@@ -1265,7 +1265,7 @@ export const BASE_EVENTS = [
             },
             {
                 id: 'cut_tax',
-                text: '降低海外矿区税率',
+                text: '降低海外矿区奉献比例',
                 description: '让殖民地保留更多利润。',
                 effects: {
                     resourcePercent: {
@@ -1437,8 +1437,8 @@ export const BASE_EVENTS = [
             },
             {
                 id: 'tax_coffee',
-                text: '对咖啡征收奢侈税',
-                description: '借新潮饮品获取额外税收。',
+                text: '对咖啡收取额外奉献',
+                description: '借新潮饮品获取额外奉献。',
                 effects: {
                     resourcePercent: {
                         silver: 0.02,
@@ -1547,7 +1547,7 @@ export const BASE_EVENTS = [
             {
                 id: 'encourage_investment',
                 text: '鼓励他们继续投资工厂',
-                description: '通过减税与荣誉头衔引导资本投向生产。',
+                description: '通过减少奉献与荣誉头衔引导资本投向生产。',
                 effects: {
                     resourcePercent: {
                         science: 0.06,
@@ -1579,8 +1579,8 @@ export const BASE_EVENTS = [
             },
             {
                 id: 'tax_windfall',
-                text: '征收暴利税',
-                description: '对近期暴涨的利润额外征税，以缓解贫富差距。',
+                text: '收取额外奉献',
+                description: '对近期暴涨的利润额外收取奉献，以缓解贫富差距。',
                 effects: {
                     resourcePercent: {
                         silver: 0.045,

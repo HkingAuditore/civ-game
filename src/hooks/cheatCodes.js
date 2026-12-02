@@ -1556,7 +1556,7 @@ export const initCheatCodes = (gameState, addLog, setters = {}) => {
                     [key]: r,
                 },
             }));
-            addLog(`💸 作弊码：${key} 人头税率设为 ${r}`);
+            addLog(`💸 作弊码：${key} 按人奉献率设为 ${r}`);
             console.log(`✅ Head tax for "${key}" set to ${r}`);
         },
 
@@ -1573,7 +1573,7 @@ export const initCheatCodes = (gameState, addLog, setters = {}) => {
                 ...prev,
                 headTaxRates: map,
             }));
-            addLog(`💸 作弊码：所有阶层人头税率统一为 ${r}`);
+            addLog(`💸 作弊码：所有阶层按人奉献率统一为 ${r}`);
             console.log(`✅ All head tax rates set to ${r}`);
         },
 
@@ -1594,7 +1594,7 @@ export const initCheatCodes = (gameState, addLog, setters = {}) => {
                     [key]: r,
                 },
             }));
-            addLog(`💱 作弊码：资源 ${key} 交易税率设为 ${r}`);
+            addLog(`💱 作弊码：资源 ${key} 交易奉献率设为 ${r}`);
             console.log(`✅ Resource tax for "${key}" set to ${r}`);
         },
 
@@ -1613,7 +1613,7 @@ export const initCheatCodes = (gameState, addLog, setters = {}) => {
                 ...prev,
                 resourceTaxRates: map,
             }));
-            addLog(`💱 作弊码：所有可交易资源税率统一为 ${r}`);
+            addLog(`💱 作弊码：所有可交易资源奉献率统一为 ${r}`);
             console.log(`✅ All tradable resource taxes set to ${r}`);
         },
 

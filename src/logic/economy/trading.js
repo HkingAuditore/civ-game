@@ -597,7 +597,7 @@ export const simulateMerchantTrade = ({
     getLocalPrice,
     roleExpense,
     roleWagePayout,
-    roleTaxableIncome, // [FIX] 应税收入追踪（商人贸易收入应税）
+    roleTaxableIncome, // [FIX] 应计奉献追踪（商人贸易收入应奉献）
     pendingTrades = [],
     lastTradeTime = 0,
     gameSpeed = 1,
@@ -678,7 +678,7 @@ export const simulateMerchantTrade = ({
             }
             // Keep roleWagePayout for other stats
             roleWagePayout.merchant = (roleWagePayout.merchant || 0) + trade.revenue;
-            // [FIX] 商人贸易收入（买卖收入）应税
+            // [FIX] 商人贸易收入（买卖收入）应奉献
             if (roleTaxableIncome) {
                 roleTaxableIncome.merchant = (roleTaxableIncome.merchant || 0) + trade.revenue;
             }
@@ -1017,16 +1017,16 @@ export const simulateMerchantTrade = ({
             continue;
         }
 
-        // 获取与该贸易伙伴的条约效果，应用关税减免
+        // 获取与该贸易伙伴的条约效果，应用商路奉献减免
         const treatyEffects = getTreatyEffects(partner, tick);
         const treatyTariffMult = treatyEffects.tariffMultiplier; // 0~1, 低于1表示减免
 
         const tradeEfficiencyMultiplier = 1 + Math.max(0, treatyEffects.tradeEfficiencyBonus || 0);
 
-        // 创建基于条约的关税率计算函数
+        // 创建基于条约的商路奉献率计算函数
         const getPartnerImportTaxRate = (resource) => {
             const baseRate = getImportTaxRate(resource);
-            // 条约减免只作用于关税部分，不影响基础交易税
+            // 条约减免只作用于商路奉献部分，不影响基础交易奉献
             const tariffPart = (importTariffMultipliers[resource] ?? 0);
             const discountedTariff = tariffPart * treatyTariffMult;
             return (resourceTaxRates[resource] || 0) + discountedTariff;
@@ -2018,7 +2018,7 @@ const executeExportTrade = ({
             // Tariff rate is now used directly as percentage (1 = 100% tariff)
             const baseTaxPaid = cost * baseRate * batchMultiplier;
             const tariffPaid = appliedTariff * batchMultiplier;
-            // [DEBUG] 调试关税 (commented for performance - was leaking memory via console retention)
+            // [DEBUG] 调试商路奉献 (commented for performance - was leaking memory via console retention)
             // console.log('[EXPORT TRADE DEBUG]', resourceKey, {
             //     tariffRate,
             //     tariffPaid,
@@ -2027,7 +2027,7 @@ const executeExportTrade = ({
             //     'taxPolicies?.exportTariffMultipliers': taxPolicies?.exportTariffMultipliers,
             // });
 
-            // 记录关税（无论总税收正负，关税都要独立记录）
+            // 记录商路奉献（无论总奉献正负，商路奉献都要独立记录）
             if (tariffPaid > 0) {
                 taxBreakdown.tariff = (taxBreakdown.tariff || 0) + tariffPaid;
             } else if (tariffPaid < 0) {
@@ -2039,14 +2039,14 @@ const executeExportTrade = ({
                 }
             }
 
-            // 记录基础交易税和补贴
+            // 记录基础交易奉献和补贴
             if (totalAppliedTax < 0) {
-                // 总税为负 = 补贴大于税收，从国库支付补贴
+                // 总奉献为负 = 补贴大于奉献，从国库支付补贴
                 const subsidy = Math.abs(totalAppliedTax);
                 applyTreasuryChange(res, -subsidy, 'expense_export_trade_subsidy', onTreasuryChange);
                 taxBreakdown.subsidy += subsidy;
             } else {
-                // 总税为正，记录基础交易税到industryTax
+                // 总奉献为正，记录基础交易奉献到industryTax
                 if (baseTaxPaid > 0) {
                     taxBreakdown.industryTax += baseTaxPaid;
                 }
@@ -2192,7 +2192,7 @@ const executeImportTrade = ({
             const baseTaxPaid = grossRevenue * baseRate * batchMultiplier;
             const tariffPaid = appliedTariff * batchMultiplier;
 
-            // 记录关税（无论总税收正负，关税都要独立记录）
+            // 记录商路奉献（无论总奉献正负，商路奉献都要独立记录）
             if (tariffPaid > 0) {
                 taxBreakdown.tariff = (taxBreakdown.tariff || 0) + tariffPaid;
             } else if (tariffPaid < 0) {
@@ -2204,14 +2204,14 @@ const executeImportTrade = ({
                 }
             }
 
-            // 记录基础交易税和补贴
+            // 记录基础交易奉献和补贴
             if (totalAppliedTax < 0) {
-                // 总税为负 = 补贴大于税收，从国库支付补贴
+                // 总奉献为负 = 补贴大于奉献，从国库支付补贴
                 const subsidy = Math.abs(totalAppliedTax);
                 applyTreasuryChange(res, -subsidy, 'expense_import_trade_subsidy', onTreasuryChange);
                 taxBreakdown.subsidy += subsidy;
             } else {
-                // 总税为正，记录基础交易税到industryTax
+                // 总奉献为正，记录基础交易奉献到industryTax
                 if (baseTaxPaid > 0) {
                     taxBreakdown.industryTax += baseTaxPaid;
                 }

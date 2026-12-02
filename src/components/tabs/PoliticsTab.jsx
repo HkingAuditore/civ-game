@@ -1,6 +1,6 @@
 
 // 政令标签页组件 -> 改名为政务标签页 (由于不再只包含政令)
-// 显示政府、税收及官员管理
+// 显示政府、奉献及官员管理
 
 import React, { memo } from 'react';
 import { createPortal } from 'react-dom';
@@ -49,10 +49,10 @@ const RESOURCE_GROUPS = {
 };
 const ALL_GROUPED_RESOURCES = new Set(Object.values(RESOURCE_GROUPS).flatMap(g => g.keys));
 
-// ==================== 税收批量设置面板 ====================
+// ==================== 奉献批量设置面板 ====================
 /**
- * 税收批量设置底部面板
- * 允许一键统一设置所有阶层/资源/建筑的税率
+ * 奉献批量设置底部面板
+ * 允许一键统一设置所有阶层/资源/建筑的奉献比例
  */
 const TaxBatchSheet = memo(({
     isOpen,
@@ -87,9 +87,9 @@ const TaxBatchSheet = memo(({
         onClose();
     };
 
-    // 批量应用人头税
-    // 正值：税率%（通过 headPercentToMultiplier 转换为倍率）
-    // 负值：固定补贴（直接存储负数，单位与单项税收一致）
+    // 批量应用按人奉献
+    // 正值：奉献比例%（通过 headPercentToMultiplier 转换为倍率）
+    // 负值：固定补贴（直接存储负数，单位与单项奉献一致）
     const applyHeadTax = () => {
         const parsed = parseFloat(headPct);
         if (isNaN(parsed)) { showFeedback('❌ 请输入有效数值'); return; }
@@ -100,10 +100,10 @@ const TaxBatchSheet = memo(({
             return { ...prev, headTaxRates: updated };
         });
         const label = parsed < 0 ? `固定补贴 ${Math.abs(parsed).toFixed(1)}` : `${parsed.toFixed(1)}%`;
-        showFeedback(`✅ 已将 ${strataToDisplay.length} 个阶层人头税统一设为 ${label}`);
+        showFeedback(`✅ 已将 ${strataToDisplay.length} 个阶层按人奉献统一设为 ${label}`);
     };
 
-    // 批量应用交易税
+    // 批量应用交易奉献
     const applyResourceTax = () => {
         const parsed = parseFloat(resourcePct);
         if (isNaN(parsed)) { showFeedback('❌ 请输入有效数值'); return; }
@@ -114,10 +114,10 @@ const TaxBatchSheet = memo(({
             taxableResourceKeys.forEach(key => { updated[key] = rateValue; });
             return { ...prev, resourceTaxRates: updated };
         });
-        showFeedback(`✅ 已将 ${taxableResourceKeys.length} 种资源交易税统一设为 ${parsed.toFixed(1)}%`);
+        showFeedback(`✅ 已将 ${taxableResourceKeys.length} 种资源交易奉献统一设为 ${parsed.toFixed(1)}%`);
     };
 
-    // 批量应用营业税
+    // 批量应用营业奉献
     const applyBizTax = () => {
         const parsed = parseFloat(bizPct);
         if (isNaN(parsed)) { showFeedback('❌ 请输入有效数值'); return; }
@@ -129,10 +129,10 @@ const TaxBatchSheet = memo(({
             builtBuildingIds.forEach(id => { updated[id] = clamped; });
             return { ...prev, businessTaxRates: updated };
         });
-        showFeedback(`✅ 已将 ${builtBuildingIds.length} 类建筑营业税统一设为 ${parsed.toFixed(1)}`);
+        showFeedback(`✅ 已将 ${builtBuildingIds.length} 类建筑营业奉献统一设为 ${parsed.toFixed(1)}`);
     };
 
-    // 批量应用进口关税
+    // 批量应用入境奉献
     const applyImportTariff = () => {
         const parsed = parseFloat(importTariffPct);
         if (isNaN(parsed)) { showFeedback('❌ 请输入有效数值'); return; }
@@ -142,10 +142,10 @@ const TaxBatchSheet = memo(({
             taxableResourceKeys.forEach(key => { updated[key] = rateValue; });
             return { ...prev, importTariffMultipliers: updated };
         });
-        showFeedback(`✅ 已将所有资源进口关税统一设为 ${parsed.toFixed(1)}%`);
+        showFeedback(`✅ 已将所有资源入境奉献统一设为 ${parsed.toFixed(1)}%`);
     };
 
-    // 批量应用出口关税
+    // 批量应用出境奉献
     const applyExportTariff = () => {
         const parsed = parseFloat(exportTariffPct);
         if (isNaN(parsed)) { showFeedback('❌ 请输入有效数值'); return; }
@@ -155,7 +155,7 @@ const TaxBatchSheet = memo(({
             taxableResourceKeys.forEach(key => { updated[key] = rateValue; });
             return { ...prev, exportTariffMultipliers: updated };
         });
-        showFeedback(`✅ 已将所有资源出口关税统一设为 ${parsed.toFixed(1)}%`);
+        showFeedback(`✅ 已将所有资源出境奉献统一设为 ${parsed.toFixed(1)}%`);
     };
 
     // 全部重置为默认
@@ -181,14 +181,14 @@ const TaxBatchSheet = memo(({
                 exportTariffMultipliers: exportUpdated,
             };
         });
-        showFeedback('✅ 已重置所有税收至默认值');
+        showFeedback('✅ 已重置所有奉献至默认值');
     };
 
     const inputCls = 'flex-grow min-w-0 bg-gray-900/70 border border-gray-600 text-sm text-gray-200 rounded-lg px-3 py-2 focus:ring-1 focus:ring-yellow-500 focus:border-yellow-500 text-center';
     const applyBtnCls = 'flex-shrink-0 px-4 py-2 bg-yellow-700/60 hover:bg-yellow-600/70 border border-yellow-600/50 text-yellow-100 text-sm rounded-lg font-semibold transition-colors active:scale-95';
 
     return (
-        <BottomSheet isOpen={isOpen} onClose={handleClose} title="⚡ 税收批量设置">
+        <BottomSheet isOpen={isOpen} onClose={handleClose} title="⚡ 奉献批量设置">
             <div className="space-y-4 p-1">
                 {/* 反馈提示 */}
                 {feedback && (
@@ -201,70 +201,70 @@ const TaxBatchSheet = memo(({
                     批量统一设置，输入值后点击对应"应用"。<span className="text-yellow-300">负值 = 补贴</span>。不影响未填写的项目。
                 </p>
 
-                {/* 人头税 */}
+                {/* 按人奉献 */}
                 <div className="bg-yellow-900/20 border border-yellow-700/30 rounded-xl p-3 space-y-2">
                     <div className="flex items-center gap-2 mb-1">
                         <Icon name="Users" size={14} className="text-yellow-400" />
-                        <span className="text-sm font-bold text-yellow-300">人头税倍率</span>
+                        <span className="text-sm font-bold text-yellow-300">按人奉献倍率</span>
                         <span className="text-xs text-gray-500 ml-auto">{strataToDisplay.length} 个阶层</span>
                     </div>
                     <p className="text-xs text-gray-500">输入收入百分比。例如：5 = 征收收入的5%；100 = 全额征收；<span className="text-yellow-300">负值 = 固定补贴</span></p>
                     <div className="flex gap-2">
-                        <input type="number" value={headPct} onChange={e => setHeadPct(e.target.value)} className={inputCls} placeholder="税率% (如 100) 或 -补贴" />
+                        <input type="number" value={headPct} onChange={e => setHeadPct(e.target.value)} className={inputCls} placeholder="奉献比例% (如 100) 或 -补贴" />
                         <button onClick={applyHeadTax} className={applyBtnCls}>应用</button>
                     </div>
                 </div>
 
-                {/* 交易税 */}
+                {/* 交易奉献 */}
                 <div className="bg-blue-900/20 border border-blue-700/30 rounded-xl p-3 space-y-2">
                     <div className="flex items-center gap-2 mb-1">
                         <Icon name="Package" size={14} className="text-blue-400" />
-                        <span className="text-sm font-bold text-blue-300">资源交易税</span>
+                        <span className="text-sm font-bold text-blue-300">资源交易奉献</span>
                         <span className="text-xs text-gray-500 ml-auto">{taxableResourceKeys.length} 种资源</span>
                     </div>
-                    <p className="text-xs text-gray-500">输入百分比，正值征税，负值补贴。例如：10 = 10% 交易税</p>
+                    <p className="text-xs text-gray-500">输入百分比，正值收取奉献，负值补贴。例如：10 = 10% 交易奉献</p>
                     <div className="flex gap-2">
-                        <input type="number" value={resourcePct} onChange={e => setResourcePct(e.target.value)} className={inputCls} placeholder="税率% (如 10)" />
+                        <input type="number" value={resourcePct} onChange={e => setResourcePct(e.target.value)} className={inputCls} placeholder="奉献比例% (如 10)" />
                         <button onClick={applyResourceTax} className={applyBtnCls.replace('yellow', 'blue')}>应用</button>
                     </div>
                 </div>
 
-                {/* 营业税 */}
+                {/* 营业奉献 */}
                 <div className="bg-green-900/20 border border-green-700/30 rounded-xl p-3 space-y-2">
                     <div className="flex items-center gap-2 mb-1">
                         <Icon name="Building" size={14} className="text-green-400" />
-                        <span className="text-sm font-bold text-green-300">建筑营业税</span>
+                        <span className="text-sm font-bold text-green-300">建筑营业奉献</span>
                         <span className="text-xs text-gray-500 ml-auto">{builtBuildingIds.length} 类建筑</span>
                     </div>
-                    <p className="text-xs text-gray-500">正值=税率%（50=收产值50%），负值=每栋固定补贴🪙</p>
+                    <p className="text-xs text-gray-500">正值=奉献比例%（50=收产值50%），负值=每栋固定补贴🪙</p>
                     <div className="flex gap-2">
-                        <input type="number" value={bizPct} onChange={e => setBizPct(e.target.value)} className={inputCls} placeholder="税率% 或 -补贴额" />
+                        <input type="number" value={bizPct} onChange={e => setBizPct(e.target.value)} className={inputCls} placeholder="奉献比例% 或 -补贴额" />
                         <button onClick={applyBizTax} className={applyBtnCls.replace('yellow', 'green')}>应用</button>
                     </div>
                 </div>
 
-                {/* 进口关税 */}
+                {/* 入境奉献 */}
                 <div className="bg-purple-900/20 border border-purple-700/30 rounded-xl p-3 space-y-2">
                     <div className="flex items-center gap-2 mb-1">
                         <Icon name="ArrowDownLeft" size={14} className="text-purple-400" />
-                        <span className="text-sm font-bold text-purple-300">进口关税</span>
+                        <span className="text-sm font-bold text-purple-300">入境奉献</span>
                     </div>
-                    <p className="text-xs text-gray-500">正值征税，负值补贴进口商。例如：20 = 20% 进口关税</p>
+                    <p className="text-xs text-gray-500">正值收取奉献，负值补贴进口商。例如：20 = 20% 入境奉献</p>
                     <div className="flex gap-2">
-                        <input type="number" value={importTariffPct} onChange={e => setImportTariffPct(e.target.value)} className={inputCls} placeholder="关税% (如 20) 或 -补贴%" />
+                        <input type="number" value={importTariffPct} onChange={e => setImportTariffPct(e.target.value)} className={inputCls} placeholder="商路奉献% (如 20) 或 -补贴%" />
                         <button onClick={applyImportTariff} className={applyBtnCls.replace('yellow', 'purple')}>应用</button>
                     </div>
                 </div>
 
-                {/* 出口关税 */}
+                {/* 出境奉献 */}
                 <div className="bg-indigo-900/20 border border-indigo-700/30 rounded-xl p-3 space-y-2">
                     <div className="flex items-center gap-2 mb-1">
                         <Icon name="ArrowUpRight" size={14} className="text-indigo-400" />
-                        <span className="text-sm font-bold text-indigo-300">出口关税</span>
+                        <span className="text-sm font-bold text-indigo-300">出境奉献</span>
                     </div>
-                    <p className="text-xs text-gray-500">正值征税，负值补贴出口商。例如：10 = 10% 出口关税</p>
+                    <p className="text-xs text-gray-500">正值收取奉献，负值补贴出口商。例如：10 = 10% 出境奉献</p>
                     <div className="flex gap-2">
-                        <input type="number" value={exportTariffPct} onChange={e => setExportTariffPct(e.target.value)} className={inputCls} placeholder="关税% (如 10) 或 -补贴%" />
+                        <input type="number" value={exportTariffPct} onChange={e => setExportTariffPct(e.target.value)} className={inputCls} placeholder="商路奉献% (如 10) 或 -补贴%" />
                         <button onClick={applyExportTariff} className={applyBtnCls.replace('yellow', 'indigo')}>应用</button>
                     </div>
                 </div>
@@ -283,7 +283,7 @@ const TaxBatchSheet = memo(({
 });
 TaxBatchSheet.displayName = 'TaxBatchSheet';
 
-// 紧凑型资源税卡片
+// 紧凑型资源奉献卡片
 const ResourceTaxCard = ({
     resourceKey,
     info,
@@ -303,7 +303,7 @@ const ResourceTaxCard = ({
     onImportTariffToggleSign,
     onExportTariffToggleSign,
 }) => {
-    // 当税率为负时，作为"交易补贴"运作
+    // 当奉献比例为负时，作为"交易补贴"运作
     const currentRate = rate ?? 0;
     const isSubsidy = currentRate < 0;
     const displayValue = Math.abs(currentRate * 100).toFixed(0);
@@ -323,7 +323,7 @@ const ResourceTaxCard = ({
                     <span className="font-semibold text-gray-300 text-xs flex-grow whitespace-nowrap overflow-hidden text-ellipsis">{info.name}</span>
                     {!hasSupply && <div className="w-2 h-2 rounded-full bg-red-500 flex-shrink-0" title="当前无市场供应"></div>}
                 </div>
-                {/* 状态栏：当前税率/补贴 */}
+                {/* 状态栏：当前奉献比例/补贴 */}
                 <div className="text-center my-0.5">
                     <span className={`${valueColor} text-lg`}>
                         {isSubsidy ? `补贴 ${displayValue}` : `${displayValue}`}<span className="text-xs">%</span>
@@ -341,7 +341,7 @@ const ResourceTaxCard = ({
                         setTimeout(() => onCommit(resourceKey), 0);
                     }}
                     className="btn-compact flex-shrink-0 w-5 h-5 bg-gray-700 hover:bg-gray-600 border border-gray-500 rounded text-xs font-bold text-gray-300 flex items-center justify-center transition-colors"
-                    title="切换正负值（税收/补贴）"
+                    title="切换正负值（奉献/补贴）"
                 >
                     ±
                 </button>
@@ -359,16 +359,16 @@ const ResourceTaxCard = ({
                         }
                     }}
                     className="flex-grow min-w-0 bg-gray-900/70 border border-gray-600 text-xs text-gray-200 rounded px-1.5 py-0.5 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-center"
-                    placeholder="税率%"
+                    placeholder="奉献比例%"
                 />
             </div>
             <div className="mt-1.5 border-t border-gray-800/70 pt-1.5 space-y-1.5">
-                {/* 进口关税 */}
+                {/* 入境奉献 */}
                 <div>
                     <div className="flex items-center justify-between text-xs text-gray-400 mb-0.5">
                         <span className="flex items-center gap-0.5">
                             <Icon name="ArrowDownLeft" size={10} className="text-blue-400" />
-                            进口关税
+                            入境奉献
                         </span>
                         <span className={`font-mono text-xs ${currentImportTariff < 0 ? 'text-green-300' : 'text-gray-200'}`}>
                             {currentImportTariff < 0 ? '补贴 ' : ''}{(currentImportTariff * 100).toFixed(0)}%
@@ -379,7 +379,7 @@ const ResourceTaxCard = ({
                             type="button"
                             onClick={() => onImportTariffToggleSign && onImportTariffToggleSign(resourceKey, draftImportTariff ?? currentImportTariff)}
                             className="btn-compact flex-shrink-0 w-5 h-5 bg-gray-700 hover:bg-gray-600 border border-gray-500 rounded text-xs font-bold text-gray-300 flex items-center justify-center transition-colors"
-                            title="切换正负值（关税/补贴）"
+                            title="切换正负值（商路奉献/补贴）"
                         >
                             ±
                         </button>
@@ -397,16 +397,16 @@ const ResourceTaxCard = ({
                                 }
                             }}
                             className="flex-grow min-w-0 bg-gray-900/70 border border-gray-600 text-xs text-gray-200 rounded px-1.5 py-0.5 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-center"
-                            placeholder="进口关税%"
+                            placeholder="入境奉献%"
                         />
                     </div>
                 </div>
-                {/* 出口关税 */}
+                {/* 出境奉献 */}
                 <div>
                     <div className="flex items-center justify-between text-xs text-gray-400 mb-0.5">
                         <span className="flex items-center gap-0.5">
                             <Icon name="ArrowUpRight" size={10} className="text-green-400" />
-                            出口关税
+                            出境奉献
                         </span>
                         <span className={`font-mono text-xs ${currentExportTariff < 0 ? 'text-green-300' : 'text-gray-200'}`}>
                             {currentExportTariff < 0 ? '补贴 ' : ''}{(currentExportTariff * 100).toFixed(0)}%
@@ -417,7 +417,7 @@ const ResourceTaxCard = ({
                             type="button"
                             onClick={() => onExportTariffToggleSign && onExportTariffToggleSign(resourceKey, draftExportTariff ?? currentExportTariff)}
                             className="btn-compact flex-shrink-0 w-5 h-5 bg-gray-700 hover:bg-gray-600 border border-gray-500 rounded text-xs font-bold text-gray-300 flex items-center justify-center transition-colors"
-                            title="切换正负值（关税/补贴）"
+                            title="切换正负值（商路奉献/补贴）"
                         >
                             ±
                         </button>
@@ -435,11 +435,11 @@ const ResourceTaxCard = ({
                                 }
                             }}
                             className="flex-grow min-w-0 bg-gray-900/70 border border-gray-600 text-xs text-gray-200 rounded px-1.5 py-0.5 focus:ring-1 focus:ring-green-500 focus:border-green-500 text-center"
-                            placeholder="出口关税%"
+                            placeholder="出境奉献%"
                         />
                     </div>
                 </div>
-                <p className="text-xs text-gray-500 mt-1">最终税率 = 交易税 + 关税（加法叠加）</p>
+                <p className="text-xs text-gray-500 mt-1">合计奉献比例 = 交易奉献 + 商路奉献（加法叠加）</p>
             </div>
         </div>
     );
@@ -487,9 +487,9 @@ const BusinessTaxCard = ({ building, displayPercent, buildingCount, draftPercent
                             </span>
                         </div>
                     ) : (
-                        <span className="text-gray-500 text-sm">无税收</span>
+                        <span className="text-gray-500 text-sm">无奉献</span>
                     )}
-                    <div className="text-xs text-gray-500 mt-0">{isSubsidy ? '每栋补贴金额' : '营收税率'}</div>
+                    <div className="text-xs text-gray-500 mt-0">{isSubsidy ? '每栋补贴金额' : '营收奉献比例'}</div>
                 </div>
             </div>
 
@@ -498,7 +498,7 @@ const BusinessTaxCard = ({ building, displayPercent, buildingCount, draftPercent
                     type="button"
                     onClick={() => onToggleSign && onToggleSign(building.id, draftPercent ?? showPercent)}
                     className="btn-compact flex-shrink-0 w-5 h-5 bg-gray-700 hover:bg-gray-600 border border-gray-500 rounded text-xs font-bold text-gray-300 flex items-center justify-center transition-colors"
-                    title="切换正负值（税收/补贴）"
+                    title="切换正负值（奉献/补贴）"
                 >
                     ±
                 </button>
@@ -516,7 +516,7 @@ const BusinessTaxCard = ({ building, displayPercent, buildingCount, draftPercent
                         }
                     }}
                     className="flex-grow min-w-0 bg-gray-900/70 border border-gray-600 text-xs text-gray-200 rounded px-1.5 py-0 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-center"
-                    placeholder={isSubsidy ? "🪙/栋" : "税率%"}
+                    placeholder={isSubsidy ? "🪙/栋" : "奉献比例%"}
                 />
             </div>
         </div>
@@ -525,7 +525,7 @@ const BusinessTaxCard = ({ building, displayPercent, buildingCount, draftPercent
 
 /**
  * 政务标签页组件 (PoliticsTab)
- * 管理政府、税收和官员
+ * 管理政府、奉献和官员
  */
 const PoliticsTabComponent = ({
     // Shared Props
@@ -609,7 +609,7 @@ const PoliticsTabComponent = ({
 
     const [activeTaxTab, setActiveTaxTab] = React.useState('head'); // 'head', 'resource', 'business'
     const [activeSection, setActiveSection] = React.useState('government'); // 'government', 'tax', 'officials'
-    const [showTaxBatch, setShowTaxBatch] = React.useState(false); // 税收批量设置面板
+    const [showTaxBatch, setShowTaxBatch] = React.useState(false); // 奉献批量设置面板
 
     const headRates = taxPolicies?.headTaxRates || {};
     const resourceRates = taxPolicies?.resourceTaxRates || {};
@@ -636,7 +636,7 @@ const PoliticsTabComponent = ({
         });
     }, [epoch, techsUnlocked]);
 
-    // 筛选出有岗位提供或有人口的阶层（用于人头税面板显示）
+    // 筛选出有岗位提供或有人口的阶层（用于按人奉献面板显示）
     // [FIX] 暂停时 jobsAvailable 可能尚未被 simulation 填充，回退到 popStructure 判断
     const strataToDisplay = React.useMemo(() => {
         return unlockedStrataKeys.filter(key => {
@@ -649,7 +649,7 @@ const PoliticsTabComponent = ({
     }, [unlockedStrataKeys, jobsAvailable, popStructure]);
 
     // Tax Draft Handlers (Keeping existing logic)
-    // 人头税：UI 用百分比，存储用系数
+    // 按人奉献：UI 用百分比，存储用系数
     const headBaseRate = TAX_BASE_RATES?.HEAD_TAX_INCOME_RATIO || 1.0;
     const headMultiplierToPercent = (m) => (m ?? 0.05) * headBaseRate * 100;
     const headPercentToMultiplier = (pct) => pct / (headBaseRate * 100);
@@ -668,7 +668,7 @@ const PoliticsTabComponent = ({
         } else if (isCurrentSubsidy) {
             storeValue = -(Math.max(0, Math.abs(parsed)));
         } else {
-            // 人头税不设上限，仅保证非负
+            // 按人奉献不设上限，仅保证非负
             const validPct = Math.max(0, parsed);
             storeValue = headPercentToMultiplier(validPct);
         }
@@ -708,7 +708,7 @@ const PoliticsTabComponent = ({
         setExportTariffDrafts(prev => { const next = { ...prev }; delete next[key]; return next; });
     };
 
-    // 营业税 WYSIWYG：正值=税率%(输入50→存0.5)，负值=每栋补贴🪙(输入-500→存-500)
+    // 营业奉献 WYSIWYG：正值=奉献比例%(输入50→存0.5)，负值=每栋补贴🪙(输入-500→存-500)
     const bizDefaultRate = TAX_BASE_RATES?.BUSINESS_TAX_REVENUE_RATIO || 0.03;
     const bizRateToDisplay = (r) => {
         const v = r ?? bizDefaultRate;
@@ -768,7 +768,7 @@ const PoliticsTabComponent = ({
                 if (isCurrentSubsidy) {
                     headUpdates[key] = -(Math.max(0, Math.abs(parsed)));
                 } else {
-                    // 人头税不设上限，仅保证非负
+                    // 按人奉献不设上限，仅保证非负
                     const validPct = Math.max(0, parsed);
                     headUpdates[key] = fn.headPercentToMultiplier(validPct);
                 }
@@ -896,15 +896,15 @@ const PoliticsTabComponent = ({
                         <><Icon name="TrendingDown" size={12} className="text-green-400" /><span className="font-mono text-green-300 whitespace-nowrap text-xs">补贴 {displaySubsidy.toFixed(2)} ₴/人/日</span></>
                     ) : isTax ? (
                         <><Icon name="TrendingUp" size={12} className="text-yellow-400" /><span className="font-mono text-yellow-300 whitespace-nowrap text-xs">收入 {showValue}%</span></>
-                    ) : (<span className="font-mono text-gray-500 whitespace-nowrap text-xs">无税收</span>)}
+                    ) : (<span className="font-mono text-gray-500 whitespace-nowrap text-xs">无奉献</span>)}
                 </div>
                 <div className="flex items-center gap-1">
                     <button type="button" onClick={() => {
                         const newValue = isSubsidy ? headPercentToMultiplier(5) : -0.05;
                         onUpdateTaxPolicies(prev => ({ ...prev, headTaxRates: { ...(prev?.headTaxRates || {}), [key]: newValue } }));
                         setHeadDrafts(prev => { const next = { ...prev }; delete next[key]; return next; });
-                    }} className={`btn-compact flex-shrink-0 w-5 h-5 border rounded text-xs font-bold flex items-center justify-center transition-colors ${isSubsidy ? 'bg-green-900/50 hover:bg-green-800/50 border-green-600 text-green-300' : 'bg-gray-700 hover:bg-gray-600 border-gray-500 text-gray-300'}`}>{isSubsidy ? '补' : '税'}</button>
-                    <input type="text" inputMode="decimal" step={isSubsidy ? '0.01' : '1'} value={headDrafts[key] ?? showValue} onChange={(e) => handleHeadDraftChange(key, e.target.value)} onBlur={() => commitHeadDraft(key)} onKeyDown={(e) => { if (e.key === 'Enter') { commitHeadDraft(key); e.target.blur(); } }} className="flex-grow min-w-0 bg-gray-900/70 border border-gray-600 text-xs text-gray-200 rounded px-1 py-0 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-center" placeholder={isSubsidy ? '银币/人/日' : '税率%'} />
+                    }} className={`btn-compact flex-shrink-0 w-5 h-5 border rounded text-xs font-bold flex items-center justify-center transition-colors ${isSubsidy ? 'bg-green-900/50 hover:bg-green-800/50 border-green-600 text-green-300' : 'bg-gray-700 hover:bg-gray-600 border-gray-500 text-gray-300'}`}>{isSubsidy ? '补' : '奉'}</button>
+                    <input type="text" inputMode="decimal" step={isSubsidy ? '0.01' : '1'} value={headDrafts[key] ?? showValue} onChange={(e) => handleHeadDraftChange(key, e.target.value)} onBlur={() => commitHeadDraft(key)} onKeyDown={(e) => { if (e.key === 'Enter') { commitHeadDraft(key); e.target.blur(); } }} className="flex-grow min-w-0 bg-gray-900/70 border border-gray-600 text-xs text-gray-200 rounded px-1 py-0 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-center" placeholder={isSubsidy ? '银币/人/日' : '奉献比例%'} />
                 </div>
             </div>
         );
@@ -970,7 +970,7 @@ const PoliticsTabComponent = ({
                 >
                     <span className="flex items-center justify-center gap-1.5 font-bold">
                         <Icon name="DollarSign" size={14} />
-                        税收
+                        奉献
                     </span>
                 </button>
                 <button
@@ -1006,27 +1006,27 @@ const PoliticsTabComponent = ({
                 <div className="glass-ancient p-3 rounded-lg border border-ancient-gold/30">
                     <h3 className="text-xs font-bold mb-2 flex items-center gap-1.5 text-gray-300 font-decorative">
                         <Icon name="DollarSign" size={14} className="text-yellow-400" />
-                        税收政策调节
+                        奉献额度调节
                         <button
                             onClick={() => setShowTaxBatch(true)}
                             className="ml-auto flex items-center gap-1 px-2 py-1 bg-yellow-800/40 hover:bg-yellow-700/50 border border-yellow-600/40 text-yellow-300 text-xs rounded-lg font-semibold transition-colors active:scale-95"
-                            title="批量统一设置所有税率"
+                            title="批量统一设置所有奉献比例"
                         >
                             <Icon name="Zap" size={11} />
                             批量设置
                         </button>
                     </h3>
                     <div className="flex flex-nowrap gap-1.5 mb-3 border-b border-gray-700 overflow-x-auto scrollbar-thin">
-                        <button onClick={() => { trackSubTabSwitch('politics', 'tax_head'); setActiveTaxTab('head'); }} className={`flex-1 min-w-[80px] px-3 py-1.5 text-xs font-semibold transition-all ${activeTaxTab === 'head' ? 'text-yellow-300 border-b-2 border-yellow-400' : 'text-gray-400 hover:text-gray-300'}`}><div className="flex items-center gap-1.5"><Icon name="Users" size={12} />人头税</div></button>
-                        <button onClick={() => { trackSubTabSwitch('politics', 'tax_resource'); setActiveTaxTab('resource'); }} className={`flex-1 min-w-[80px] px-3 py-1.5 text-xs font-semibold transition-all ${activeTaxTab === 'resource' ? 'text-blue-300 border-b-2 border-blue-400' : 'text-gray-400 hover:text-gray-300'}`}><div className="flex items-center gap-1.5"><Icon name="Package" size={12} />交易税</div></button>
-                        <button onClick={() => { trackSubTabSwitch('politics', 'tax_business'); setActiveTaxTab('business'); }} className={`flex-1 min-w-[80px] px-3 py-1.5 text-xs font-semibold transition-all ${activeTaxTab === 'business' ? 'text-green-300 border-b-2 border-green-400' : 'text-gray-400 hover:text-gray-300'}`}><div className="flex items-center gap-1.5"><Icon name="Building" size={12} />营业税</div></button>
+                        <button onClick={() => { trackSubTabSwitch('politics', 'tax_head'); setActiveTaxTab('head'); }} className={`flex-1 min-w-[80px] px-3 py-1.5 text-xs font-semibold transition-all ${activeTaxTab === 'head' ? 'text-yellow-300 border-b-2 border-yellow-400' : 'text-gray-400 hover:text-gray-300'}`}><div className="flex items-center gap-1.5"><Icon name="Users" size={12} />按人奉献</div></button>
+                        <button onClick={() => { trackSubTabSwitch('politics', 'tax_resource'); setActiveTaxTab('resource'); }} className={`flex-1 min-w-[80px] px-3 py-1.5 text-xs font-semibold transition-all ${activeTaxTab === 'resource' ? 'text-blue-300 border-b-2 border-blue-400' : 'text-gray-400 hover:text-gray-300'}`}><div className="flex items-center gap-1.5"><Icon name="Package" size={12} />交易奉献</div></button>
+                        <button onClick={() => { trackSubTabSwitch('politics', 'tax_business'); setActiveTaxTab('business'); }} className={`flex-1 min-w-[80px] px-3 py-1.5 text-xs font-semibold transition-all ${activeTaxTab === 'business' ? 'text-green-300 border-b-2 border-green-400' : 'text-gray-400 hover:text-gray-300'}`}><div className="flex items-center gap-1.5"><Icon name="Building" size={12} />营业奉献</div></button>
                     </div>
 
                     {activeTaxTab === 'head' && (
                         <div className="space-y-3">
                             <details className="bg-blue-900/20 border border-blue-500/30 p-2 rounded-lg text-xs text-blue-100">
-                                <summary className="flex items-center gap-2 cursor-pointer"><Icon name="Info" size={12} className="text-blue-400" /><span className="font-semibold">人头税说明</span></summary>
-                                <p className="mt-1">按阶层日均收入的比例征收。税额 = 日均收入 × 税率% × 税收修正。税率越高税收越多，但影响满意度。负值为补贴。</p>
+                                <summary className="flex items-center gap-2 cursor-pointer"><Icon name="Info" size={12} className="text-blue-400" /><span className="font-semibold">按人奉献说明</span></summary>
+                                <p className="mt-1">按阶层日均收入的比例征收。奉献额 = 日均收入 × 奉献比例% × 奉献修正。奉献比例越高奉献越多，但影响满意度。负值为补贴。</p>
                             </details>
                             {Object.entries(STRATA_GROUPS).map(([groupKey, groupInfo]) => {
                                 const groupStrata = strataToDisplay.filter(key => groupInfo.keys.includes(key));
@@ -1046,8 +1046,8 @@ const PoliticsTabComponent = ({
                     {activeTaxTab === 'resource' && (
                         <div className="space-y-3">
                             <details className="bg-blue-900/20 border border-blue-500/30 p-2 rounded-lg text-xs text-blue-100">
-                                <summary className="flex items-center gap-2 cursor-pointer"><Icon name="Info" size={12} className="text-blue-400" /><span className="font-semibold">交易税说明</span></summary>
-                                <p className="mt-1">正值征税，负值补贴。仅对有供应的资源生效。</p>
+                                <summary className="flex items-center gap-2 cursor-pointer"><Icon name="Info" size={12} className="text-blue-400" /><span className="font-semibold">交易奉献说明</span></summary>
+                                <p className="mt-1">正值收取奉献，负值补贴。仅对有供应的资源生效。</p>
                             </details>
                             {Object.values(RESOURCE_GROUPS).map(group => renderResourceGroup(group, taxableResources))}
                             {taxableResources.filter(([key]) => !ALL_GROUPED_RESOURCES.has(key)).length > 0 && (
@@ -1085,8 +1085,8 @@ const PoliticsTabComponent = ({
                     {activeTaxTab === 'business' && (
                         <div className="space-y-3">
                             <details className="bg-blue-900/20 border border-blue-500/30 p-2 rounded-lg text-xs text-blue-100">
-                                <summary className="flex items-center gap-2 cursor-pointer"><Icon name="Info" size={12} className="text-blue-400" /><span className="font-semibold">营业税说明</span></summary>
-                                <p className="mt-1"><b>正数 = 税率(%)</b>：按建筑营业收入的比例征收。例如 50 = 收取产值的 50%。<br/><b>负数 = 补贴(🪙/栋)</b>：从国库直接给每栋建筑发放固定补贴。例如 -50 = 每栋每次产出补贴 50🪙。</p>
+                                <summary className="flex items-center gap-2 cursor-pointer"><Icon name="Info" size={12} className="text-blue-400" /><span className="font-semibold">营业奉献说明</span></summary>
+                                <p className="mt-1"><b>正数 = 奉献比例(%)</b>：按建筑营业收入的比例征收。例如 50 = 收取产值的 50%。<br/><b>负数 = 补贴(🪙/栋)</b>：从国库直接给每栋建筑发放固定补贴。例如 -50 = 每栋每次产出补贴 50🪙。</p>
                             </details>
                             {Object.entries(buildingsByCategory).map(([catKey, catInfo]) => {
                                 if (catInfo.buildings.length === 0) return null;
@@ -1115,7 +1115,7 @@ const PoliticsTabComponent = ({
                 </div>
             )}
 
-            {/* 税收批量设置底部面板 */}
+            {/* 奉献批量设置底部面板 */}
             <TaxBatchSheet
                 isOpen={showTaxBatch}
                 onClose={() => setShowTaxBatch(false)}
@@ -1167,7 +1167,7 @@ const PoliticsTabComponent = ({
                         stanceContext={stanceContext} // [NEW]
                         prices={market?.prices || {}}  // [NEW] 市场价格用于自由市场面板
                         market={market} // [NEW] 传递完整市场数据（含 wages）
-                        taxPolicies={taxPolicies} // [NEW] 传递税收政策用于盈利计算
+                        taxPolicies={taxPolicies} // [NEW] 传递奉献章程用于盈利计算
                         jobFill={jobFill}
                         buildingFinancialData={buildingFinancialData}
                         // [NEW] 价格管制相关

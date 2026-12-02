@@ -115,7 +115,7 @@ export const BASE_WAGE_REFERENCE = 1;
 // ============== 业主利润保护 ==============
 // 业主在制定工资前，先从建筑毛利（产出价值 − 原料成本）中保留这一比例作为利润，
 // 再用剩余部分决定可发放的工资。等价于赋予业主"压低工资以保住自身利润"的主动权，
-// 避免业主长期把全部毛利都发成工资、连税费/生活成本都覆盖不了而陷入亏损与岗位流失。
+// 避免业主长期把全部毛利都发成工资、连奉献费/生活成本都覆盖不了而陷入亏损与岗位流失。
 // 工人侧仍受生计工资下限（getBuildingLivingCostFloor）与工资压力下限（0.65）保护，不会跌破温饱。
 // 可被单个建筑的 marketConfig.wage.ownerProfitMargin 覆盖。
 export const OWNER_PROFIT_MARGIN = 0.12;
@@ -195,7 +195,7 @@ export const TIER_UPGRADE_ATTRACTIVENESS_BONUS = 0.08;
 // ============== Subsidy Income Signal Constants ==============
 // When a role receives subsidies (negative head tax), boost its potentialIncome signal
 // so that the subsidy policy is more visible to the migration decision system.
-// 补贴收入信号加成：当角色享受补贴（负人头税）时，额外提升其收入信号
+// 补贴收入信号加成：当角色享受补贴（负按人奉献）时，额外提升其收入信号
 // 使补贴政策对人口迁移决策产生更直接的吸引力
 // 说明：自需求 1.1 修复后，补贴金额已按 1.0 倍并入 incomeSignal 主项；
 // 该常量保留用于"非补贴"语义场景（例如对正向 taxCostPerCapita 的信号缓和），向后兼容。
@@ -223,7 +223,7 @@ export const SUBSIDY_HIGH_ATTRACTIVENESS_RATIO = 1.5;
 
 // 危机+紧缺生产+享受补贴 三重叠加时，对该角色的 incomeSignal 额外放大倍率
 // 例如：补贴金额 3 银币 + 倍率 4.0 → 信号增量 12（接近工匠工资数量级）
-// 仅在迁移决策的信号层放大，不影响实际银币流（保持税收结算语义不变）
+// 仅在迁移决策的信号层放大，不影响实际银币流（保持奉献结算语义不变）
 export const CRISIS_SUBSIDY_SIGNAL_MULTIPLIER = 4.0;
 
 // 危机时对紧缺资源生产角色的额外吸引力倍率

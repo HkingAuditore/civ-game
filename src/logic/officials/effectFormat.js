@@ -46,11 +46,11 @@ export const formatEffect = (type, target, value) => {
         case 'buildings': description = `${targetName}产出 ${pct(value)}`; break;
         case 'categories': description = `${targetName}类产出 ${pct(value)}`; break;
 
-        // 贸易/税收
+        // 贸易/奉献
         case 'tradeBonus': description = `贸易利润 ${pct(value)}`; break;
         case 'taxEfficiency': description = `征收效率 ${pct(value)}`; break;
-        case 'taxIncome': description = `税收加成 ${pct(value)}`; break;
-        case 'taxBonus': description = `税收加成 ${pct(value)}`; break;
+        case 'taxIncome': description = `奉献加成 ${pct(value)}`; break;
+        case 'taxBonus': description = `奉献加成 ${pct(value)}`; break;
 
         // 主张产出（采集/工业产出，源自做事主张聚合）
         case 'gatherBonus': description = `采集产出 ${pct(value)}`; break;
@@ -108,7 +108,7 @@ export const formatEffect = (type, target, value) => {
         case 'factionConflict': isGood = value < 0; description = `班底冲突 ${value > 0 ? '-' : '+'}${(Math.abs(value) * 100).toFixed(0)}%稳定`; break;
 
         // 腐败
-        case 'corruption': isGood = value < 0; description = `腐败 ${value > 0 ? '-' : '+'}${(Math.abs(value) * 100).toFixed(0)}%税收`; break;
+        case 'corruption': isGood = value < 0; description = `腐败 ${value > 0 ? '-' : '+'}${(Math.abs(value) * 100).toFixed(0)}%奉献`; break;
 
         // 外交事件
         case 'diplomaticIncident': isGood = value < 0; description = `外交关系衰减 +${value.toFixed(1)}/日`; break;

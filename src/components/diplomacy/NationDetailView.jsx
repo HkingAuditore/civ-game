@@ -555,7 +555,7 @@ const TaxRatesCard = ({ nation, daysElapsed, diplomacyOrganizations, taxPolicies
         <Card className="p-4 bg-ancient-ink/20 border-ancient-gold/10">
             <h3 className="text-xs font-bold text-ancient-gold uppercase tracking-widest mb-3 flex items-center gap-2 opacity-80">
                 <Icon name="Receipt" size={14} />
-                双边税率
+                双边奉献比例
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Outbound: Player -> Nation */}
@@ -566,7 +566,7 @@ const TaxRatesCard = ({ nation, daysElapsed, diplomacyOrganizations, taxPolicies
                     </div>
                     <div className="space-y-2">
                         <div className="flex justify-between items-center">
-                            <span className="text-xs text-ancient-stone">外资利润税</span>
+                            <span className="text-xs text-ancient-stone">外资利润奉献</span>
                             <div className="text-right">
                                 <span className={`text-sm font-mono font-bold ${getRateColor(taxInfo.outboundTax.rate)}`}>
                                     {(taxInfo.outboundTax.rate * 100).toFixed(0)}%
@@ -577,7 +577,7 @@ const TaxRatesCard = ({ nation, daysElapsed, diplomacyOrganizations, taxPolicies
                             </div>
                         </div>
                         <div className="flex justify-between items-center">
-                            <span className="text-xs text-ancient-stone">关税折扣</span>
+                            <span className="text-xs text-ancient-stone">商路奉献折扣</span>
                             <div className="text-right">
                                 <span className={`text-sm font-mono font-bold ${taxInfo.tariffDiscount > 0 ? 'text-green-400' : 'text-ancient-stone'}`}>
                                     {taxInfo.tariffDiscount > 0 ? `-${(taxInfo.tariffDiscount * 100).toFixed(0)}%` : '无'}
@@ -600,7 +600,7 @@ const TaxRatesCard = ({ nation, daysElapsed, diplomacyOrganizations, taxPolicies
                     </div>
                     <div className="space-y-2">
                         <div className="flex justify-between items-center">
-                            <span className="text-xs text-ancient-stone">外资利润税</span>
+                            <span className="text-xs text-ancient-stone">外资利润奉献</span>
                             <div className="text-right">
                                 <span className={`text-sm font-mono font-bold ${getRateColor(taxInfo.inboundTax.rate)}`}>
                                     {(taxInfo.inboundTax.rate * 100).toFixed(0)}%
@@ -611,13 +611,13 @@ const TaxRatesCard = ({ nation, daysElapsed, diplomacyOrganizations, taxPolicies
                             </div>
                         </div>
                         <div className="flex justify-between items-center">
-                            <span className="text-xs text-ancient-stone">我方关税</span>
+                            <span className="text-xs text-ancient-stone">我方商路奉献</span>
                             <div className="text-right">
                                 <div className="flex gap-2 text-sm font-mono">
-                                    <span className="text-blue-300" title="进口关税">
+                                    <span className="text-blue-300" title="入境奉献">
                                         进{taxInfo.rawImportTariff !== 0 ? (taxInfo.rawImportTariff * 100).toFixed(0) : 0}%
                                     </span>
-                                    <span className="text-amber-300" title="出口关税">
+                                    <span className="text-amber-300" title="出境奉献">
                                         出{taxInfo.rawExportTariff !== 0 ? (taxInfo.rawExportTariff * 100).toFixed(0) : 0}%
                                     </span>
                                 </div>
@@ -819,7 +819,7 @@ const ForeignInvestmentFromNation = ({ nation, foreignInvestments = [], foreignI
                     </div>
                     <div className="text-right text-xs text-ancient-stone">
                         <div className="flex gap-3">
-                            <span>税收: <span className="text-green-400 font-mono">+{totals.totalTax.toFixed(1)}</span>/日</span>
+                            <span>奉献: <span className="text-green-400 font-mono">+{totals.totalTax.toFixed(1)}</span>/日</span>
                             <span>利润流出: <span className="text-red-400 font-mono">-{(totals.totalProfit - totals.totalTax).toFixed(1)}</span>/日</span>
                         </div>
                         <div className="text-xs text-ancient-stone/60 mt-0.5">
@@ -862,7 +862,7 @@ const ForeignInvestmentFromNation = ({ nation, foreignInvestments = [], foreignI
                             <div className="text-right">
                                 <div className="text-xs">
                                     <span className="text-green-400 font-mono">
-                                        税: +{(inv.operatingData?.taxPaid || 0).toFixed(1)}
+                                        奉献: +{(inv.operatingData?.taxPaid || 0).toFixed(1)}
                                     </span>
                                 </div>
                                 <div className="text-xs text-ancient-stone/60">

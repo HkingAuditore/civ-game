@@ -19,7 +19,7 @@ triggerConditions: { minPopulation: 60, minEpoch: 1, maxEpoch: 5 },
     options: [
       {
         id: 'encourage_trade',
-        text: '鼓励贸易，减免商税',
+        text: '鼓励贸易，减免商路奉献',
         effects: {
           approval: { merchant: 15, capitalist: 10 },
           resourceDemandMod: { cloth: 0.25, spice: 0.3 }, // Demand increases
@@ -28,7 +28,7 @@ triggerConditions: { minPopulation: 60, minEpoch: 1, maxEpoch: 5 },
       },
       {
         id: 'regulate_trade',
-        text: '规范市场，征收关税',
+        text: '规范市场，收取商路奉献',
         effects: {
           resourcePercent: { silver: 0.05 },
           approval: { merchant: -10, official: 5 },
@@ -220,7 +220,7 @@ triggerConditions: { minPopulation: 70, minEpoch: 1, maxEpoch: 5 },
       },
       {
         id: 'private_mining',
-        text: '允许私人开采，征收矿税',
+        text: '允许私人开采，收取矿务奉献',
         effects: {
           buildingProductionMod: { mine: 0.35, quarry: 0.2 },
           approval: { miner: 15, capitalist: 10 },
@@ -259,7 +259,7 @@ triggerConditions: { minPopulation: 100, minEpoch: 2, maxEpoch: 5 },
       },
       {
         id: 'tax_luxury',
-        text: '对奢侈品征收重税',
+        text: '对奢侈品收取重额奉献',
         effects: {
           resourcePercent: { silver: 0.05 },
           approval: { landowner: -15, peasant: 5 },
@@ -801,7 +801,7 @@ triggerConditions: { minPopulation: 120, minEpoch: 4, maxEpoch: 5 },
       },
       {
         id: 'tax_transactions',
-        text: '对交易征收重税',
+        text: '对交易收取重额奉献',
         effects: {
           resourcePercent: { silver: 0.04 },
           approval: { merchant: -15 },
@@ -991,14 +991,14 @@ triggerConditions: { minPopulation: 150, minEpoch: 4, maxEpoch: 6 },
   // ========== Historical Neta: Salt Tax Rebellion Style ==========
   {
     id: 'salt_tax_rebellion',
-    name: '盐税暴动',
+    name: '盐务风波',
     icon: 'AlertTriangle',
-    description: '为增加财政收入而提高的盐税引发了民间强烈不满。沿海地区出现大规模走私，内陆则爆发了抗税暴动。',
+    description: '为增加财政收入而提高的盐奉献引发了民间强烈不满。沿海地区出现大规模走私，内陆则爆发了拒缴奉献暴动。',
     triggerConditions: { minPopulation: 150, minEpoch: 2, maxEpoch: 5 },
     options: [
       {
         id: 'lower_tax',
-        text: '降低盐税',
+        text: '放宽盐务',
         effects: {
           resourcePercent: { silver: -0.04 },
           approval: { peasant: 20, merchant: 15 },
@@ -1544,7 +1544,7 @@ triggerConditions: { minPopulation: 150, minEpoch: 4, maxEpoch: 6 },
       },
       {
         id: 'tax_luxury',
-        text: '对奢侈品征重税',
+        text: '对奢侈品收取重额奉献',
         effects: {
           resourcePercent: { silver: 0.04 },
           stratumDemandMod: { landowner: -0.15 },

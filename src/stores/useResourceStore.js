@@ -85,7 +85,7 @@ export const useResourceStore = create((set, get) => ({
     rates: {},
     setRates: (v) => set({ rates: typeof v === 'function' ? v(get().rates) : v }),
 
-    // 税收汇总
+    // 奉献汇总
     taxes: {
         total: 0,
         breakdown: { headTax: 0, industryTax: 0, subsidy: 0, policyIncome: 0, policyExpense: 0 },
@@ -93,7 +93,7 @@ export const useResourceStore = create((set, get) => ({
     },
     setTaxes: (v) => set({ taxes: typeof v === 'function' ? v(get().taxes) : v }),
 
-    // 税收政策
+    // 奉献章程
     taxPolicies: {
         headTaxRates: (() => { const r = {}; Object.keys(RESOURCES).forEach(k => { if (!isTradable(k)) return; }); return r; })(),
         resourceTaxRates: {},

@@ -24,7 +24,7 @@ export const EFFECT_LABELS = {
     cultureBonus: '文化产出',
     scienceBonus: '科研产出',
     militaryBonus: '全军战力',
-    taxIncome: '税收加成',
+    taxIncome: '奉献加成',
     maxPop: '人口上限',
     production: '采集/市政产出',
     needsReduction: '需求减免',
@@ -61,7 +61,7 @@ export const RESOURCE_LABELS = {
     coal: '煤',
     tools: '工具',
     cloth: '布匹',
-    head_tax: '人头税',
+    head_tax: '按人奉献',
     all: '全部',
 };
 
@@ -99,7 +99,7 @@ export const BUILDING_ID_LABELS = {
 export const RULE_MOD_LABELS = {
     building_cost_mod: '建筑费用',
     official_bonus: '官员体系效率',
-    tax_modifier: '总体税率',
+    tax_modifier: '总体奉献比例',
     cooldown_mod: '冷却时间',
     price_volatility_mod: '价格波动',
     tech_cost_mod: '科技费用',

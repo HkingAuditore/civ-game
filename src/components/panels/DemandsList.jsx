@@ -167,10 +167,10 @@ export const DemandsList = ({
                                 </div>
                             )}
 
-                            {/* 减税诉求进度 */}
+                            {/* 减少奉献诉求进度 */}
                             {demand.type === 'tax_relief' && demand.daysMet !== undefined && (
                                 <div className="mt-2 text-xs text-gray-400">
-                                    已保持低税率 {demand.daysMet}/{demand.daysRequired || 10} 天
+                                    已保持低奉献比例 {demand.daysMet}/{demand.daysRequired || 10} 天
                                 </div>
                             )}
                         </div>

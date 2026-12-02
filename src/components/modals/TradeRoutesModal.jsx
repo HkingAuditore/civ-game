@@ -408,8 +408,8 @@ const TradeRoutesModal = ({
 
         const TRADE_SPEED = 0.05;
         const taxRate = taxPolicies?.resourceTaxRates?.[resourceKey] || 0;
-        // 关税存储为小数（0=无关税，0.5=50%关税，<0=补贴）
-        // 最终税率 = 交易税 + 关税（加法叠加）
+        // 商路奉献存储为小数（0=免商路奉献，0.5=50%商路奉献，<0=补贴）
+        // 合计奉献比例 = 交易奉献 + 商路奉献（加法叠加）
         const tariffRate = type === 'export'
             ? (taxPolicies?.exportTariffMultipliers?.[resourceKey] ?? taxPolicies?.resourceTariffMultipliers?.[resourceKey] ?? 0)
             : (taxPolicies?.importTariffMultipliers?.[resourceKey] ?? taxPolicies?.resourceTariffMultipliers?.[resourceKey] ?? 0);

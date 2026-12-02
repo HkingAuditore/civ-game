@@ -34,20 +34,20 @@ export const StatusBar = React.memo(({
     const TAX_POPOVER_Z_INDEX = 95;
     const MAX_FISCAL_ITEMS = 10;
     const REASON_LABELS = {
-        '税收收入（含战争赔款）': '税收收入',
-        tax_head: '人头税',
-        tax_industry: '交易税',
-        tax_business: '营业税',
-        tax_tariff: '关税',
+        '奉献收入（含战争赔款）': '奉献收入',
+        tax_head: '按人奉献',
+        tax_industry: '交易奉献',
+        tax_business: '营业奉献',
+        tax_tariff: '商路奉献',
         income_war_indemnity: '战争赔款收入', // legacy - should not appear after fix
         income_war_indemnity_bonus: '战争赔款加成',
         income_policy: '政令收入',
         expense_policy: '政令支出',
         '价格管制收入': '价格管制收入',
         income_price_control: '价格管制收入',
-        '贸易路线税收': '贸易路线税收',
-        income_trade_route: '关税',
-        income_ideology_virtual_tax: '理念税收加成',
+        '商路奉献收入': '商路奉献收入',
+        income_trade_route: '商路奉献',
+        income_ideology_virtual_tax: '理念奉献加成',
         '军队维护支出': '军饷维护',
         '军队维护支出（部分支付）': '军饷维护',
         expense_army_maintenance: '军饷维护',
@@ -59,8 +59,8 @@ export const StatusBar = React.memo(({
         price_control_buy: '价格管制支出',
         price_control_sell: '价格管制支出',
         consumption_subsidy: '消费补贴',
-        head_tax_subsidy: '人头税补贴',
-        ai_trade_tariff: '关税',
+        head_tax_subsidy: '按人奉献补贴',
+        ai_trade_tariff: '商路奉献',
         installment_payment_income: '战争赔款收入',
         vassal_tribute_income: '附庸朝贡',
         vassal_tribute_cash: '附庸朝贡',
@@ -76,7 +76,7 @@ export const StatusBar = React.memo(({
         politics_spend_silver: '政务支出',
         decree_enact_cost: '政令支出',
         strategic_action_cost: '策略行动支出',
-        foreign_investment_tax: '外资税收',
+        foreign_investment_tax: '外资奉献',
         treaty_signing_cost: '条约签约费',
         treaty_negotiate_signing_cost: '条约签约费',
         treaty_negotiate_signing_gift: '条约赠礼',
@@ -84,21 +84,21 @@ export const StatusBar = React.memo(({
         border_incident_compensation: '外交赔偿',
         rebel_reform_payment: '叛军妥协支出',
         auto_replenish_cost: '自动补兵支出',
-        headTax: '人头税',
-        transactionTax: '交易税',
-        businessTax: '营业税',
-        tariffs: '关税',
-        subsidy: '税收补贴',
-        tariff_subsidy: '关税补贴',
-        tradeRouteTax: '贸易路线税收',
-        foreignInvestmentTax: '外资税收',
-        headtax: '人头税',
-        transactiontax: '交易税',
-        businesstax: '营业税',
-        tariff: '关税',
-        tariffsubsidy: '关税补贴',
-        traderoutetax: '贸易路线税收',
-        foreigninvestmenttax: '外资税收',
+        headTax: '按人奉献',
+        transactionTax: '交易奉献',
+        businessTax: '营业奉献',
+        tariffs: '商路奉献',
+        subsidy: '奉献补贴',
+        tariff_subsidy: '商路奉献补贴',
+        tradeRouteTax: '商路奉献收入',
+        foreignInvestmentTax: '外资奉献',
+        headtax: '按人奉献',
+        transactiontax: '交易奉献',
+        businesstax: '营业奉献',
+        tariff: '商路奉献',
+        tariffsubsidy: '商路奉献补贴',
+        traderoutetax: '商路奉献收入',
+        foreigninvestmenttax: '外资奉献',
         salary: '官员薪俸',
         NEGATIVE_SALARY: '议罪银',
         militaryPay: '军饷维护',
@@ -122,7 +122,7 @@ export const StatusBar = React.memo(({
         trade_route_transaction: '贸易结算',
         overseas_investment_return: '海外投资收益',
         state_enterprise_profit: '国有企业利润',
-        tax_efficiency_loss: '战争税收损失',
+        tax_efficiency_loss: '战争奉献损失',
         build_purchase: '购买建筑',
         corruption: '腐败',
     };
@@ -534,7 +534,7 @@ export const StatusBar = React.memo(({
                                 </div>
                             </button>
 
-                            {/* 税收详情弹窗 */}
+                            {/* 奉献详情弹窗 */}
                             {showTaxDetail &&
                                 createPortal(
                                     <div
@@ -604,19 +604,19 @@ export const StatusBar = React.memo(({
                                                         <>
                                                             {/* 收入项 */}
                                                             <div className="stat-item-compact">
-                                                                <span className="text-ancient-stone">人头税</span>
+                                                                <span className="text-ancient-stone">按人奉献</span>
                                                                 <span className="text-green-300 font-mono">+{formatNumberShortCN(Math.abs(adjustedHeadTax), { decimals: 1 })}</span>
                                                             </div>
                                                             <div className="stat-item-compact">
-                                                                <span className="text-ancient-stone">交易税</span>
+                                                                <span className="text-ancient-stone">交易奉献</span>
                                                                 <span className="text-green-300 font-mono">+{formatNumberShortCN(Math.abs(adjustedIndustryTax), { decimals: 1 })}</span>
                                                             </div>
                                                             <div className="stat-item-compact">
-                                                                <span className="text-ancient-stone">营业税</span>
+                                                                <span className="text-ancient-stone">营业奉献</span>
                                                                 <span className="text-green-300 font-mono">+{formatNumberShortCN(Math.abs(adjustedBusinessTax), { decimals: 1 })}</span>
                                                             </div>
                                                             <div className="stat-item-compact">
-                                                                <span className="text-ancient-stone">关税</span>
+                                                                <span className="text-ancient-stone">商路奉献</span>
                                                                 <span className={`${tradeTaxClass} font-mono`}>{tradeTax >= 0 ? '+' : ''}{formatNumberShortCN(Math.abs(tradeTax || 0), { decimals: 1 })}</span>
                                                             </div>
                                                             {policyIncome > 0 && (
@@ -639,7 +639,7 @@ export const StatusBar = React.memo(({
                                                             )}
                                                             {(taxes.breakdown?.foreignInvestmentTax || 0) > 0 && (
                                                                 <div className="stat-item-compact">
-                                                                    <span className="text-ancient-stone">外资税收</span>
+                                                                    <span className="text-ancient-stone">外资奉献</span>
                                                                     <span className="text-green-300 font-mono">+{formatNumberShortCN(taxes.breakdown.foreignInvestmentTax, { decimals: 1 })}</span>
                                                                 </div>
                                                             )}
@@ -664,13 +664,13 @@ export const StatusBar = React.memo(({
                                                             )}
                                                             {taxes.breakdown?.subsidy > 0 && (
                                                                 <div className="stat-item-compact">
-                                                                    <span className="text-ancient-stone">税收补贴</span>
+                                                                    <span className="text-ancient-stone">奉献补贴</span>
                                                                     <span className="text-red-300 font-mono">-{formatNumberShortCN(taxes.breakdown.subsidy, { decimals: 1 })}</span>
                                                                 </div>
                                                             )}
                                                             {(taxes.breakdown?.tariffSubsidy || 0) > 0 && (
                                                                 <div className="stat-item-compact">
-                                                                    <span className="text-ancient-stone">关税补贴</span>
+                                                                    <span className="text-ancient-stone">商路奉献补贴</span>
                                                                     <span className="text-red-300 font-mono">-{formatNumberShortCN(taxes.breakdown.tariffSubsidy, { decimals: 1 })}</span>
                                                                 </div>
                                                             )}

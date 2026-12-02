@@ -364,7 +364,7 @@ export function trackCoalitionChange(memberCount) {
     trackDesign(GA_EVENTS.COALITION_CHANGE, memberCount);
 }
 
-// ── 税收与政策 ──
+// ── 奉献与政策 ──
 
 export function trackTaxChange(taxType, stratumOrResource, newRate) {
     trackDesign(`${GA_EVENTS.TAX_CHANGE}:${taxType}:${stratumOrResource}`, Math.round(newRate * 100));

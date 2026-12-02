@@ -6432,21 +6432,21 @@ export const useGameActions = (gameState, addLog) => {
                     break;
 
                 }
-                const policyLabels = { preferential: '优惠税率', normal: '正常税率', increased_tax: '加税', heavy_tax: '重税' };
+                const policyLabels = { preferential: '优惠奉献比例', normal: '常规奉献比例', increased_tax: '增加奉献', heavy_tax: '重额奉献' };
                 setForeignInvestmentPolicy(policy);
-                addLog(`📋 外资利润税政策已调整为：${policyLabels[policy] || policy}`);
+                addLog(`📋 外资利润奉献章程已调整为：${policyLabels[policy] || policy}`);
 
                 break;
             }
 
             case 'set_foreign_investment_policy_override': {
-                // 逐国税率覆盖
+                // 逐国奉献比例覆盖
                 const { nationId, policy: overridePolicy } = payload || {};
                 if (!nationId) {
-                    addLog('逐国税率设置失败：缺少国家ID');
+                    addLog('逐国奉献比例设置失败：缺少国家ID');
                     break;
                 }
-                const policyLabels = { preferential: '优惠税率', normal: '正常税率', increased_tax: '加税', heavy_tax: '重税' };
+                const policyLabels = { preferential: '优惠奉献比例', normal: '常规奉献比例', increased_tax: '增加奉献', heavy_tax: '重额奉献' };
                 setForeignInvestmentPolicyOverrides(prev => {
                     const next = { ...prev };
                     if (!overridePolicy || overridePolicy === 'follow_global') {
@@ -6459,9 +6459,9 @@ export const useGameActions = (gameState, addLog) => {
                 const targetNation = nations.find(n => n.id === nationId);
                 const nationName = targetNation?.name || nationId;
                 if (!overridePolicy || overridePolicy === 'follow_global') {
-                    addLog(`📋 ${nationName} 的外资税率已恢复为跟随全局`);
+                    addLog(`📋 ${nationName} 的外资奉献率已恢复为跟随全局`);
                 } else {
-                    addLog(`📋 ${nationName} 的外资税率已单独设为：${policyLabels[overridePolicy] || overridePolicy}`);
+                    addLog(`📋 ${nationName} 的外资奉献率已单独设为：${policyLabels[overridePolicy] || overridePolicy}`);
                 }
                 break;
             }

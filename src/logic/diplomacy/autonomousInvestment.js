@@ -5,7 +5,7 @@ import {
     hasActiveTreaty, // [NEW] Use shared helper
     getInvestableBuildings, // [NEW] Dynamic building list for stratum
     OVERSEAS_INVESTMENT_CONFIGS, // [FIX] 用于入境冷却期配置
-    FOREIGN_INVESTMENT_POLICIES, // 玩家外资税率政策配置
+    FOREIGN_INVESTMENT_POLICIES, // 玩家外资奉献率政策配置
 } from './overseasInvestment';
 import { BUILDINGS, RESOURCES } from '../../config';
 import { INDEPENDENCE_CONFIG } from '../../config/diplomacy';
@@ -336,8 +336,8 @@ export function selectInboundInvestmentsBatch({
     daysElapsed,
     foreignInvestments = [],
     taxPolicies = {},
-    foreignInvestmentPolicy = 'normal', // 玩家外资税率政策
-    foreignInvestmentPolicyOverrides = {}, // 逐国税率覆盖
+    foreignInvestmentPolicy = 'normal', // 玩家外资奉献率政策
+    foreignInvestmentPolicyOverrides = {}, // 逐国奉献比例覆盖
     maxInvestments = MAX_TOP_INVESTMENTS,
     batchSize = 2,
     batchOffset = 0,
@@ -413,7 +413,7 @@ export function selectInboundInvestmentsBatch({
 
         if (!bestBuilding || bestBuilding.roi <= roiThreshold) continue;
 
-        // 玩家税率政策影响投资概率（逐国覆盖优先）
+        // 玩家奉献比例政策影响投资概率（逐国覆盖优先）
         const effectivePolicy = foreignInvestmentPolicyOverrides[investorNation.id] || foreignInvestmentPolicy;
         const policyConfig = FOREIGN_INVESTMENT_POLICIES[effectivePolicy] || FOREIGN_INVESTMENT_POLICIES.normal;
         if (policyConfig.investmentMultiplier < 1 && Math.random() > policyConfig.investmentMultiplier) continue;
@@ -761,7 +761,7 @@ export function processAIInvestment({
 
             // [FIX] 使用 AI 投资国的市场价格作为"母国"(home)价格
             // playerMarketPrices 参数代表投资者的母国市场，不是 target 所在地
-            // 之前错误地使用了 player 市场价格（即 target 市场），导致关税和贸易流向计算错误
+            // 之前错误地使用了 player 市场价格（即 target 市场），导致商路奉献和贸易流向计算错误
             const investorHomePrices = investorNation?.market?.prices
                 || investorNation?.nationPrices
                 || investorNation?.prices

@@ -20,7 +20,7 @@ const EFFECT_LABELS = {
     cultureBonus: '文化产出',
     scienceBonus: '科研产出',
     militaryBonus: '全军战力',
-    taxIncome: '税收加成',
+    taxIncome: '奉献加成',
     maxPop: '人口上限',
     production: '采集/市政产出',
     industryBonus: '工业产出',

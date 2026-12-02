@@ -165,7 +165,7 @@ export const STRATEGIC_ACTIONS = {
         name: '承诺',
         icon: 'FileText',
         description: '做出改革承诺换取暂时和平',
-        detailedDescription: '向该阶层做出改善处境的承诺，立即降低组织度20%。系统会根据阶层需求智能选择承诺类型（如减税、降低物价、提高收入、宣战等）。你需要在规定期限内达成目标并保持一段时间，否则组织度将增加50%。',
+        detailedDescription: '向该阶层做出改善处境的承诺，立即降低组织度20%。系统会根据阶层需求智能选择承诺类型（如减少奉献、降低物价、提高收入、宣战等）。你需要在规定期限内达成目标并保持一段时间，否则组织度将增加50%。',
         effectPreview: {
             organization: { value: -20, unit: '%', label: '组织度', type: 'immediate' },
             task: { label: '生成承诺任务', duration: '根据类型30-180天', type: 'special' },
@@ -175,7 +175,7 @@ export const STRATEGIC_ACTIONS = {
             { text: '需在期限内达成目标并保持', severity: 'warning', icon: 'Target' },
             { text: '失败惩罚：组织度 +50%，可能触发起义', severity: 'danger', icon: 'AlertOctagon' },
         ],
-        usageHint: '无需资源的应急手段。承诺类型包括：减税(360天保持)、降价、涨价、满意度、生活水平、宣战、贸易路线、财富提升。',
+        usageHint: '无需资源的应急手段。承诺类型包括：减少奉献(360天保持)、降价、涨价、满意度、生活水平、宣战、贸易路线、财富提升。',
         applicableStagesNames: ['不满', '动员中', '激进化'],
         cost: null,
         effects: {

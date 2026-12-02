@@ -1450,7 +1450,7 @@ difficulty, // 游戏难度
                 taxPolicies: current.taxPolicies || {},
                 livingStandardStreaks: current.livingStandardStreaks,
                 migrationCooldowns: current.migrationCooldowns,
-                previousTaxShock: current.taxShock, // [NEW] 累积税收冲击历史
+                previousTaxShock: current.taxShock, // [NEW] 累积奉献冲击历史
 
                 // 贸易
                 merchantState: current.merchantState,
@@ -1753,7 +1753,7 @@ difficulty, // 游戏难度
                 // console.group('? [财政详情] Tick ' + (current.daysElapsed || 0));
                 // console.log('🏦 国库起始余额:', treasuryAtTickStart.toFixed(2), '银币');
 
-                // 从simulation返回的税收数据
+                // 从simulation返回的奉献数据
                 const taxes = result.taxes || {};
                 const breakdown = taxes.breakdown || {};
 
@@ -1761,7 +1761,7 @@ difficulty, // 游戏难度
                 // console.log('  浜哄ご绋?', (breakdown.headTax || 0).toFixed(2));
                 // console.log('  浜ゆ槗绋?', (breakdown.industryTax || 0).toFixed(2));
                 // console.log('  钀ヤ笟绋?', (breakdown.businessTax || 0).toFixed(2));
-                // console.log('  关税:', (breakdown.tariff || 0).toFixed(2));
+                // console.log('  商路奉献:', (breakdown.tariff || 0).toFixed(2));
                 // if (breakdown.warIndemnity) console.log('  战争赔款收入:', breakdown.warIndemnity.toFixed(2));
                 // if (breakdown.policyIncome) console.log('  政令收益:', breakdown.policyIncome.toFixed(2));
                 // if (breakdown.priceControlIncome) console.log('  价格管制收入:', breakdown.priceControlIncome.toFixed(2));
@@ -1842,8 +1842,8 @@ difficulty, // 游戏难度
 
                 const _fiscalDebug = isDebugEnabled('fiscal');
                 if (_fiscalDebug) {
-                    if (breakdown.subsidy) debugLog('fiscal', '  税收补贴:', breakdown.subsidy.toFixed(2));
-                    if (breakdown.tariffSubsidy) debugLog('fiscal', '  关税补贴:', breakdown.tariffSubsidy.toFixed(2));
+                    if (breakdown.subsidy) debugLog('fiscal', '  奉献补贴:', breakdown.subsidy.toFixed(2));
+                    if (breakdown.tariffSubsidy) debugLog('fiscal', '  商路奉献补贴:', breakdown.tariffSubsidy.toFixed(2));
                     if (officialSalaryPaid > 0) debugLog('fiscal', '  官员薪俸:', officialSalaryPaid.toFixed(2));
                     if (forcedSubsidyPaid > 0) debugLog('fiscal', '  强制补贴:', forcedSubsidyPaid.toFixed(2));
                     if (breakdown.policyExpense) debugLog('fiscal', '  政令支出:', breakdown.policyExpense.toFixed(2));
@@ -2136,7 +2136,7 @@ difficulty, // 游戏难度
                 setEconomicIndicators(indicators);
                 } // end _shouldUpdateUI — 经济指标
 
-                // 税收政策变化采集：仅在实际变化时上报，避免高频噪音。
+                // 奉献章程变化采集：仅在实际变化时上报，避免高频噪音。
                 const nextTaxSnapshot = normalizeTaxPolicySnapshot(current.taxPolicies || taxPolicies || {});
                 if (!taxPolicySnapshotRef.current) {
                     taxPolicySnapshotRef.current = nextTaxSnapshot;
@@ -7618,7 +7618,7 @@ _battleCooldown: 45 + Math.floor(Math.random() * 60),
                                     const eventData = JSON.parse(jsonStr);
                                     const resourceName = RESOURCES[eventData.resourceKey]?.name || eventData.resourceKey;
 
-                                    // 将关税记入tradeStats，显示在财政面板中
+                                    // 将商路奉献记入tradeStats，显示在财政面板中
                                     if (eventData.tariff > 0) {
                                         setTradeStats(prev => ({ ...prev, tradeTax: (prev.tradeTax || 0) + eventData.tariff }));
                                     }
@@ -7627,23 +7627,23 @@ _battleCooldown: 45 + Math.floor(Math.random() * 60),
                                     // 这些属于"市场贸易"类日志，受 showTradeLogs 控制
                                     if (isDebugEnabled('trade')) {
                                         if (eventData.tradeType === 'export') {
-                                            // 玩家出口：资源减少，只收关税
+                                            // 玩家出口：资源减少，只收商路奉献
                                             if (eventData.tariff > 0) {
-                                                addLog('[市场交易] ' + eventData.nationName + ' 从你市场购买 ' + eventData.quantity + ' ' + resourceName + '，你收取关税 ' + eventData.tariff + '。');
+                                                addLog('[市场交易] ' + eventData.nationName + ' 从你市场购买 ' + eventData.quantity + ' ' + resourceName + '，你收取商路奉献 ' + eventData.tariff + '。');
                                             } else {
-                                                addLog('[市场交易] ' + eventData.nationName + ' 从你市场购买 ' + eventData.quantity + ' ' + resourceName + '（开放市场，无关税）。');
+                                                addLog('[市场交易] ' + eventData.nationName + ' 从你市场购买 ' + eventData.quantity + ' ' + resourceName + '（开放市场，免商路奉献）。');
                                             }
                                         } else if (eventData.tradeType === 'import') {
-                                            // 玩家进口：资源增加，只收关税
+                                            // 玩家进口：资源增加，只收商路奉献
                                             if (eventData.tariff > 0) {
-                                                addLog('[市场交易] ' + eventData.nationName + ' 向你市场出售 ' + eventData.quantity + ' ' + resourceName + '，你收取关税 ' + eventData.tariff + '。');
+                                                addLog('[市场交易] ' + eventData.nationName + ' 向你市场出售 ' + eventData.quantity + ' ' + resourceName + '，你收取商路奉献 ' + eventData.tariff + '。');
                                             } else {
-                                                addLog('[市场交易] ' + eventData.nationName + ' 向你市场出售 ' + eventData.quantity + ' ' + resourceName + '（开放市场，无关税）。');
+                                                addLog('[市场交易] ' + eventData.nationName + ' 向你市场出售 ' + eventData.quantity + ' ' + resourceName + '（开放市场，免商路奉献）。');
                                             }
                                         } else {
                                             // 旧版兼容
                                             if (eventData.tariff > 0) {
-                                                addLog('[市场交易] ' + eventData.nationName + ' 与你进行了贸易，你收取关税 ' + eventData.tariff + '。');
+                                                addLog('[市场交易] ' + eventData.nationName + ' 与你进行了贸易，你收取商路奉献 ' + eventData.tariff + '。');
                                             }
                                         }
                                     }

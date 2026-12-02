@@ -183,7 +183,7 @@ export const TECHS = [
     {
         id: 'early_administration',
         name: "早期行政",
-        desc: "解锁官署，建立初步的税收与民政管理体系。启用官员系统，官员容量 +2。",
+        desc: "解锁官署，建立初步的奉献与民政管理体系。启用官员系统，官员容量 +2。",
         cost: { science: 880 },
         epoch: 1,
         prerequisites: ['bronze_working'],
@@ -322,7 +322,7 @@ export const TECHS = [
     {
         id: 'civil_service',
         name: "文官制度",
-        desc: "建立系统化的文官选拔与考核体系，提升行政效率。税收收入 +5%。",
+        desc: "建立系统化的文官选拔与考核体系，提升行政效率。奉献收入 +5%。",
         cost: { science: 8750 },
         epoch: 4,
         prerequisites: ['bureaucracy'],
@@ -340,7 +340,7 @@ export const TECHS = [
     {
         id: 'centralization',
         name: "中央集权",
-        desc: "加强中央政府权威，统一政令。税收收入 +8%。",
+        desc: "加强中央政府权威，统一政令。奉献收入 +8%。",
         cost: { science: 27900 },
         epoch: 6,
         prerequisites: ['administrative_reform'],

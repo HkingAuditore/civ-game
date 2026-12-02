@@ -62,11 +62,11 @@ export const ORGANIZATION_TYPE_CONFIGS = {
         founderLeaveDisbands: true, // 创始人退出是否解散组织
         kickRelationPenalty: -15,   // 被踢出后关系惩罚
         effects: {
-            tariffDiscount: 0.3,     // 成员间关税减免 30%
+            tariffDiscount: 0.3,     // 成员间商路奉献减免 30%
             relationBonus: 5,
             tradeEfficiency: 0.2,    // 贸易效率加成 20%
         },
-        description: '成员国共享经济利益，减免关税，促进贸易自由化（加入需通过外交谈判，且通常要求与创始国关系≥75）',
+        description: '成员国共享经济利益，减免商路奉献，促进贸易自由化（加入需通过外交谈判，且通常要求与创始国关系≥75）',
     },
 };
 
@@ -519,11 +519,11 @@ export function getOrganizationEffectDescriptions(orgType) {
         descriptions.push('✅ 加入方式：需通过外交谈判向创始国申请加入（关系门槛以谈判界面显示为准）');
         descriptions.push('📌 申请加入硬门槛：与创始国关系需达到 75（未达标将直接被阻止/极低通过率）');
         descriptions.push('🏦 成员国互相开放海外投资（允许彼此建立海外资产/外资项目）');
-        descriptions.push('💸 海外投资利润汇回税率降至 10%（替代无条约时的惩罚性税率）');
+        descriptions.push('💸 海外投资利润汇回奉献率降至 10%（替代无条约时的惩罚性奉献比例）');
     }
 
     if (effects.tariffDiscount) {
-        descriptions.push(`📉 成员间关税 -${Math.round(effects.tariffDiscount * 100)}%`);
+        descriptions.push(`📉 成员间商路奉献 -${Math.round(effects.tariffDiscount * 100)}%`);
     }
     if (effects.relationBonus) {
         descriptions.push(`💕 成员关系 +${effects.relationBonus}`);

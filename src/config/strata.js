@@ -7,8 +7,8 @@
  * - name: 阶层名称
  * - icon: 显示图标
  * - weight: 权重（影响分配优先级）
- * - tax: 税收贡献（每人每秒）
- * - headTaxBase: 头税基准（银币/人/日）
+ * - tax: 人均奉献（每人每秒）
+ * - headTaxBase: 头奉献基准（银币/人/日）
  * - desc: 描述
  * - wealthWeight: 财富权重
  * - influenceBase: 基础影响力

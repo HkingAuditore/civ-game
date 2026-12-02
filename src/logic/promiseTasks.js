@@ -15,7 +15,7 @@ function getResourceName(resourceKey) {
 export const PROMISE_TASK_TYPES = {
     DECLARE_WAR: 'declare_war',           // 对指定国家宣战
     ESTABLISH_TRADE: 'establish_trade',   // 建立资源贸易路线
-    TAX_RELIEF: 'tax_relief',             // 降低税负
+    TAX_RELIEF: 'tax_relief',             // 降低奉献负担
     LOWER_PRICE: 'lower_price',           // 降低物价
     RAISE_PRICE: 'raise_price',           // 提高物价
     WEALTH_BOOST: 'wealth_boost',         // 提升阶层财富
@@ -40,11 +40,11 @@ export const PROMISE_CONFIG = {
         description: (task) => `建立 ${getResourceName(task.targetResource)} 的贸易路线`,
     },
     [PROMISE_TASK_TYPES.TAX_RELIEF]: {
-        name: '减税承诺',
+        name: '承诺减少奉献',
         icon: 'Percent',
-        achieveDeadline: 180, // 半年内降税
+        achieveDeadline: 180, // 半年内降奉献
         maintainDuration: 360, // 保持1年
-        description: (task) => `将税负降至原来的 ${Math.round((task.targetTaxRatio || 0.5) * 100)}%，并保持1年`,
+        description: (task) => `将奉献负担降至原来的 ${Math.round((task.targetTaxRatio || 0.5) * 100)}%，并保持1年`,
     },
     [PROMISE_TASK_TYPES.LOWER_PRICE]: {
         name: '物价承诺',
@@ -124,7 +124,7 @@ export function selectPromiseType(stratumKey, context) {
         }
     }
 
-    // 3. 所有阶层：税负过高（税收占收入>30%）
+    // 3. 所有阶层：奉献负担过高（奉献占收入>30%）
     const taxBurden = calculateTaxBurden(stratumKey, context);
     if (taxBurden > 0.3) {
         const targetRatio = 0.2 + Math.random() * 0.4; // 20%~60%
@@ -255,7 +255,7 @@ function calculateTaxBurden(stratumKey, context) {
     const income = classIncome?.[stratumKey] || 1;
     const stratum = STRATA[stratumKey];
 
-    // 1. 计算人头税（收入比例公式）
+    // 1. 计算按人奉献（收入比例公式）
     const headTaxRate = taxPolicies?.headTaxRates?.[stratumKey] ?? 0.05;
     const count = context?.popStructure?.[stratumKey] || 1;
     const incomePerCapita = income / Math.max(count, 1);
@@ -265,22 +265,22 @@ function calculateTaxBurden(stratumKey, context) {
         headTaxPerCapita = incomeBase * headTaxRate;
     }
 
-    // 2. 估算交易税（基于阶层消费的资源类型）
+    // 2. 估算交易奉献（基于阶层消费的资源类型）
     let tradeTaxEstimate = 0;
     const resourceTaxRates = taxPolicies?.resourceTaxRates || {};
     const needs = stratum?.needs || {};
     for (const [resource, perCapita] of Object.entries(needs)) {
         if (perCapita > 0) {
             const taxRate = resourceTaxRates[resource] || 0;
-            // 假设基础价格为1，粗略估算交易税
+            // 假设基础价格为1，粗略估算交易奉献
             tradeTaxEstimate += perCapita * taxRate;
         }
     }
 
-    // 3. 总税负 = 人头税 + 交易税
+    // 3. 总奉献负担 = 按人奉献 + 交易奉献
     const totalTaxPerCapita = headTaxPerCapita + tradeTaxEstimate;
 
-    // 4. 计算税负占收入的比例（使用人均收入）
+    // 4. 计算奉献负担占收入的比例（使用人均收入）
     if (incomePerCapita <= 0) {
         return totalTaxPerCapita > 0 ? 1 : 0;
     }

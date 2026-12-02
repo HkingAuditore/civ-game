@@ -1719,7 +1719,7 @@ const buildInitialMarket = () => {
 const buildDefaultHeadTaxRates = () => {
     const rates = {};
     Object.keys(STRATA).forEach(key => {
-        rates[key] = 0.05; // 默认 5% 税率（直接存储比率，所见即所得）
+        rates[key] = 0.05; // 默认 5% 奉献比例（直接存储比率，所见即所得）
     });
     return rates;
 };
@@ -1735,7 +1735,7 @@ const buildDefaultResourceTaxRates = () => {
 
 const buildDefaultBusinessTaxRates = () => {
     const rates = {};
-    // 默认所有建筑营业税�?（不收税也不补贴�?
+    // 默认所有建筑营业奉献�?（不收奉献也不补贴�?
     return rates;
 };
 
@@ -2002,7 +2002,7 @@ export const useGameState = () => {
         overseasInvestments: [],    // 玩家在附庸国的投资
         foreignInvestments: [],
         foreignInvestmentPolicy: 'normal',      // 外国在玩家国的投资
-        foreignInvestmentPolicyOverrides: {},  // 逐国税率覆盖
+        foreignInvestmentPolicyOverrides: {},  // 逐国奉献比例覆盖
     });
     const nations = _diplomacyState.nations;
     const setNations = _diplomacySetters.setNations;
@@ -2093,7 +2093,7 @@ export const useGameState = () => {
         classLivingStandard: {}, // 各阶层生活水平数据
         livingStandardStreaks: buildInitialLivingStandardStreaks(),
         migrationCooldowns: {}, // 阶层迁移冷却状态 { roleKey: ticksRemaining }
-        taxShock: {}, // [NEW] 各阶层累积税收冲击值 { roleKey: number }
+        taxShock: {}, // [NEW] 各阶层累积奉献冲击值 { roleKey: number }
     });
     const classApproval = _socialState.classApproval;
     const setClassApproval = _socialSetters.setClassApproval;
@@ -2351,7 +2351,7 @@ export const useGameState = () => {
     // ========== 贸易与外交组织（grouped: 6 useState → 1 useReducer） ==========
     const { values: _tradeState, setters: _tradeSetters, resetAll: _resetTradeState } = useGroupedState({
         merchantState: buildInitialMerchantState(), // 商人交易状态
-        tradeStats: { tradeTax: 0 }, // 每日贸易税收
+        tradeStats: { tradeTax: 0 }, // 每日贸易奉献
         diplomacyOrganizations: buildInitialDiplomacyOrganizations(),
         vassalDiplomacyQueue: [],
         vassalDiplomacyHistory: [],
@@ -2562,7 +2562,7 @@ export const useGameState = () => {
             setLegitimacy(overrides.legitimacy);
         }
 
-        // 税收政策配置
+        // 奉献章程配置
         if (overrides.taxPolicies) {
             setTaxPolicies(prev => ({
                 ...prev,
@@ -3755,9 +3755,9 @@ export const useGameState = () => {
             loadedTaxPolicies._headTaxVersion = 2;
             console.log('[Save Migration] headTaxRates migrated to v2 (income-proportional)');
         }
-        // v2 → v3: HEAD_TAX_INCOME_RATIO 从 0.05 改为 1.0，headTaxRates 直接存储税率比率
-        // 旧 v2 格式: rate 是 multiplier, 实际税率 = 0.05 × multiplier
-        // 新 v3 格式: rate 直接是税率比率, 实际税率 = 1.0 × rate = rate
+        // v2 → v3: HEAD_TAX_INCOME_RATIO 从 0.05 改为 1.0，headTaxRates 直接存储奉献比例比率
+        // 旧 v2 格式: rate 是 multiplier, 实际奉献比例 = 0.05 × multiplier
+        // 新 v3 格式: rate 直接是奉献比例比率, 实际奉献比例 = 1.0 × rate = rate
         // 迁移: newRate = oldMultiplier × 0.05
         if (loadedTaxPolicies._headTaxVersion === 2 && loadedTaxPolicies.headTaxRates) {
             const htr = loadedTaxPolicies.headTaxRates;

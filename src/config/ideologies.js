@@ -549,9 +549,9 @@ export const IDEOLOGIES = [
                     scienceBonus: -0.02,  // 惩罚减轻
                     converters: [
                         { source: 'peasant', sourceType: 'population', ratio: 0.0000008, target: 'stability', cap: 12 },
-                        // 农民人口 → 税收（封建地租）
+                        // 农民人口 → 奉献（封建地租）
                         { source: 'peasant', sourceType: 'population', ratio: 0.0000006, target: 'taxIncome', cap: 0.20 },
-                        // 权威 → 稳定度+税收（君权越巩固，统治越高效）
+                        // 权威 → 稳定度+奉献（君权越巩固，统治越高效）
                         { source: 'legitimacy', sourceType: 'legitimacy', ratio: 0.10, target: 'stability', cap: 14 },
                         { source: 'legitimacy', sourceType: 'legitimacy', ratio: 0.004, target: 'taxIncome', cap: 0.18 },
                     ],
@@ -635,7 +635,7 @@ export const IDEOLOGIES = [
                         { type: 'inverse_scaling', source: 'militaryBonus', threshold: 0.20, aboveBonus: { stability: -0.3 }, belowBonus: { cultureBonus: 0.01 }, cap: 6 },
                         // 联盟多样性：联盟每增加1个阶层，稳定度和文化提升
                         { type: 'coalition_diversity_bonus', perStratum: { stability: 1.5, cultureBonus: 0.008 } },
-                        // 商人满意度阈值：商人满意度超过65时，稳定度和税收提升
+                        // 商人满意度阈值：商人满意度超过65时，稳定度和奉献提升
                         { type: 'approval_threshold_bonus', stratum: 'merchant', threshold: 65, bonus: { stability: 3, taxIncome: 0.015 } },
                     ],
                 },
@@ -769,11 +769,11 @@ export const IDEOLOGIES = [
                     taxIncome: 0.03,
                     categories: { gather: -0.03 },
                     triggerEffects: [
-                        // 核心机制：贸易盈余 → 税收加成
+                        // 核心机制：贸易盈余 → 奉献加成
                         { type: 'resource_threshold', resource: 'silver', threshold: 2000, bonus: { taxIncome: 0.01 } },
                         // 按完整产业链给予奖励
                         { type: 'chain_count_bonus', countType: 'complete', perCount: { taxIncome: 0.008 }, cap: 0.12 },
-                        // 港口数量 → 税收（港口是重商主义的核心）
+                        // 港口数量 → 奉献（港口是重商主义的核心）
                         { type: 'building_specific_bonus', buildingId: 'harbor', per: 30, bonus: { taxIncome: 0.009 }, cap: 0.15 },
                     ],
                 },
@@ -782,14 +782,14 @@ export const IDEOLOGIES = [
                     categories: { industry: 0.04, gather: -0.04 },
                     converters: [
                         { source: 'trade', sourceType: 'tradeVolume', ratio: 0.0001, target: 'taxIncome', cap: 0.25 },
-                        // 平均满意度 → 税收（商人满意时贸易更活跃）
+                        // 平均满意度 → 奉献（商人满意时贸易更活跃）
                         { source: 'avgApproval', sourceType: 'avgApproval', ratio: 0.003, target: 'taxIncome', cap: 0.12 },
-                        // 富裕人口 → 税收（商人阶层财富带动贸易）
+                        // 富裕人口 → 奉献（商人阶层财富带动贸易）
                         { source: 'wealthyPop', sourceType: 'wealthyPop', ratio: 0.000004, target: 'taxIncome', cap: 0.12 },
                     ],
                     triggerEffects: [
                         { type: 'chain_count_bonus', countType: 'complete', perCount: { taxIncome: 0.01 }, cap: 0.15 },
-                        // 港口数量 → 税收+产业链（贸易网络扩张）
+                        // 港口数量 → 奉献+产业链（贸易网络扩张）
                         { type: 'building_specific_bonus', buildingId: 'harbor', per: 20, bonus: { taxIncome: 0.011, categories: { industry: 0.008 } }, cap: 0.20 },
                     ],
                     ruleMods: [
@@ -804,16 +804,16 @@ export const IDEOLOGIES = [
                         { source: 'trade', sourceType: 'tradeVolume', ratio: 0.00015, target: 'taxIncome', cap: 0.35 },
                         // 新增：銀币库存也能贡献产出
                         { source: 'silver', sourceType: 'resource', ratio: 0.00001, target: 'production', cap: 0.30 },
-                        // 平均满意度 → 税收+稳定度（商业繁荣人心安定）
+                        // 平均满意度 → 奉献+稳定度（商业繁荣人心安定）
                         { source: 'avgApproval', sourceType: 'avgApproval', ratio: 0.005, target: 'taxIncome', cap: 0.18 },
                     ],
                     onEvents: [
-                        { event: 'on_trade_complete', effect: { action: 'addBuff', name: '关税整编', buffId: 'customs_drive', duration: 90, effects: { taxIncome: 0.06, stability: 5 } }, cooldownDays: 20 },
+                        { event: 'on_trade_complete', effect: { action: 'addBuff', name: '商路整编', buffId: 'customs_drive', duration: 90, effects: { taxIncome: 0.06, stability: 5 } }, cooldownDays: 20 },
                         { event: 'on_treasury_milestone', effect: { action: 'addStability', amount: 8 }, cooldownDays: 45 },
                     ],
                     triggerEffects: [
                         { type: 'chain_count_bonus', countType: 'complete', perCount: { taxIncome: 0.012 }, cap: 0.18 },
-                        // 港口数量 → 税收+产出+稳定（全球贸易帝国）
+                        // 港口数量 → 奉献+产出+稳定（全球贸易帝国）
                         { type: 'building_specific_bonus', buildingId: 'harbor', per: 15, bonus: { taxIncome: 0.012, production: 0.010, stability: 0.5 }, cap: 0.28 },
                         // 互斥惩罚：与自由贸易理念冲突
                         { type: 'mutual_exclusion', conflictsWith: ['laissez_faire'], penalty: { taxIncome: -0.05, stability: -5 }, bonusIfPure: { taxIncome: 0.03, production: 0.03 } },
@@ -857,7 +857,7 @@ export const IDEOLOGIES = [
                         { source: 'industry', sourceType: 'buildingCount', ratio: 0.004, target: 'taxIncome', cap: 0.25 },
                         // 完整产业链 → 产出
                         { source: 'chain', sourceType: 'chainCount', ratio: 0.015, target: 'production', cap: 0.35 },
-                        // 富裕人口 → 税收（资本家级消费拉动经济）
+                        // 富裕人口 → 奉献（资本家级消费拉动经济）
                         { source: 'wealthyPop', sourceType: 'wealthyPop', ratio: 0.000003, target: 'taxIncome', cap: 0.15 },
                     ],
                     ruleMods: [
@@ -923,13 +923,13 @@ export const IDEOLOGIES = [
                     converters: [
                         // 农民人口 → 食物产出
                         { source: 'peasant', sourceType: 'population', ratio: 0.0000008, target: 'production', cap: 0.35 },
-                        // 采集建筑 → 税收（土地税）
+                        // 采集建筑 → 奉献（土地奉献）
                         { source: 'gather', sourceType: 'buildingCount', ratio: 0.0008, target: 'taxIncome', cap: 0.20 },
                     ],
                     triggerEffects: [
                         { type: 'stratum_bonus', stratum: 'peasant', bonus: { perPopPassive: { food: 0.008 } } },
                         { type: 'building_count_bonus', category: 'gather', per: 4, bonus: { categories: { gather: 0.025 } }, cap: 0.40 },
-                        // 农场数量 → 采集+税收（农业规模扩张）
+                        // 农场数量 → 采集+奉献（农业规模扩张）
                         { type: 'building_specific_bonus', buildingId: 'farm', per: 50, bonus: { categories: { gather: 0.030 }, taxIncome: 0.004 }, cap: 0.22 },
                     ],
                 },
@@ -953,7 +953,7 @@ export const IDEOLOGIES = [
                         { type: 'conditional_flip', condition: 'stability_above', threshold: 60,
                             normalBonus: {},
                             flippedBonus: { categories: { gather: 0.05 }, maxPop: 0.03 } },
-                        // 农场数量 → 采集+税收+人口（农业帝国全面效益）
+                        // 农场数量 → 采集+奉献+人口（农业帝国全面效益）
                         { type: 'building_specific_bonus', buildingId: 'farm', per: 30, bonus: { categories: { gather: 0.035 }, taxIncome: 0.005, maxPop: 0.005 }, cap: 0.30 },                    ],
                 },
             ],
@@ -1258,9 +1258,9 @@ export const IDEOLOGIES = [
                     categories: { gather: -0.03 },
                     stability: -1,
                     triggerEffects: [
-                        // 日常效果：军事建筑数量 → 税收（港口贸易）
+                        // 日常效果：军事建筑数量 → 奉献（港口贸易）
                         { type: 'building_count_bonus', category: 'military', per: 5, bonus: { taxIncome: 0.025 }, cap: 0.30 },
-                        // 舰队单位数量 → 税收（海上巡逻保障贸易）
+                        // 舰队单位数量 → 奉献（海上巡逻保障贸易）
                         { type: 'unit_count_bonus', category: 'naval', per: 300, bonus: { taxIncome: 0.020 }, cap: 0.25 },
                     ],
                 },
@@ -1305,7 +1305,7 @@ export const IDEOLOGIES = [
                         { type: 'conditional_flip', condition: 'isAtWar',
                             normalBonus: { taxIncome: 0.04, production: 0.03 },
                             flippedBonus: { militaryBonus: 0.06, taxIncome: -0.03 } },
-                        // 舰队单位数量 → 税收+军事（制海权全面效益）
+                        // 舰队单位数量 → 奉献+军事（制海权全面效益）
                         { type: 'unit_count_bonus', category: 'naval', per: 150, bonus: { taxIncome: 0.022, militaryBonus: 0.015 }, cap: 0.55 },
                     ],
                     ruleMods: [
@@ -1667,7 +1667,7 @@ export const IDEOLOGIES = [
                 {
                     scienceBonus: 0.06, taxIncome: 0.03, categories: { industry: 0.02 }, maxPop: -0.02, stability: -3,
                     converters: [
-                        // 富裕人口 → 科研+税收（精英阶层投资和消费）
+                        // 富裕人口 → 科研+奉献（精英阶层投资和消费）
                         { source: 'wealthyPop', sourceType: 'wealthyPop', ratio: 0.0000025, target: 'scienceBonus', cap: 0.14 },
                         { source: 'wealthyPop', sourceType: 'wealthyPop', ratio: 0.0000015, target: 'taxIncome', cap: 0.08 },
                     ],
@@ -1675,7 +1675,7 @@ export const IDEOLOGIES = [
                 {
                     scienceBonus: 0.08, taxIncome: 0.05, categories: { industry: 0.04 }, maxPop: -0.02, stability: -4,
                     converters: [
-                        // 富裕人口 → 科研+税收（精英阶层全面引领）
+                        // 富裕人口 → 科研+奉献（精英阶层全面引领）
                         { source: 'wealthyPop', sourceType: 'wealthyPop', ratio: 0.000003, target: 'scienceBonus', cap: 0.18 },
                         { source: 'wealthyPop', sourceType: 'wealthyPop', ratio: 0.000002, target: 'taxIncome', cap: 0.12 },
                     ],
@@ -3693,7 +3693,7 @@ export const IDEOLOGIES = [
                     taxIncome: 0.05,
                     cultureBonus: 0.03,
                     triggerEffects: [
-                        // 基础：按步兵数量给予税收加成（象征朝贡护卫）
+                        // 基础：按步兵数量给予奉献加成（象征朝贡护卫）
                         { type: 'unit_count_bonus', category: 'infantry', per: 500, bonus: { taxIncome: 0.01 }, cap: 0.15 },
                     ],
                 },
@@ -3701,7 +3701,7 @@ export const IDEOLOGIES = [
                     taxIncome: 0.08,
                     cultureBonus: 0.05,
                     converters: [
-                        // 核心机制：附庸贡献税收
+                        // 核心机制：附庸贡献奉献
                         { source: 'vassalCount', sourceType: 'vassalCount', ratio: 0.05, target: 'taxIncome', cap: 0.60 },
                         { source: 'vassalCount', sourceType: 'vassalCount', ratio: 0.03, target: 'cultureBonus', cap: 0.30 },
                     ],

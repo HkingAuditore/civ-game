@@ -889,11 +889,11 @@ export function calculateOverseasProfit(investment, targetNation, playerResource
     // 3. 计算工资
     const { total: wageCost, breakdown: wageBreakdown } = calculateVassalWageCost(building, targetNation, operatingFactor);
 
-    // 4. [FIX] 计算营业税成本（与 simulation.js 保持一致）
-    // 外资企业也需要向当地政府缴纳营业税，和国内业主一样
+    // 4. [FIX] 计算营业奉献成本（与 simulation.js 保持一致）
+    // 外资企业也需要向当地政府缴纳营业奉献，和国内业主一样
     const businessTaxBase = building.businessTaxBase ?? 0.1;
-    // 默认营业税率为 1.0（即基础值 * 1.0）
-    // 未来可以根据目标国家的税率政策调整
+    // 默认营业奉献率为 1.0（即基础值 * 1.0）
+    // 未来可以根据目标国家的奉献比例政策调整
     const businessTaxRate = 1.0;
     const businessTaxCost = businessTaxBase * businessTaxRate;
 
@@ -901,7 +901,7 @@ export function calculateOverseasProfit(investment, targetNation, playerResource
     const targetPopulation = targetNation?.population || 100;
     const marketScaleFactor = Math.min(1.0, Math.max(0.05, Math.sqrt(targetPopulation / 5000)));
 
-    // 6. 总利润（扣除营业税，乘以市场规模因子）
+    // 6. 总利润（扣除营业奉献，乘以市场规模因子）
     const rawProfit = outputValue - inputCost - wageCost - businessTaxCost - tariffCost;
     const profit = rawProfit * marketScaleFactor;
 
@@ -910,7 +910,7 @@ export function calculateOverseasProfit(investment, targetNation, playerResource
         inputCost,
         wageCost,
         wageBreakdown,
-        businessTaxCost, // [NEW] 返回营业税成本供 UI 显示
+        businessTaxCost, // [NEW] 返回营业奉献成本供 UI 显示
         transportCost,
         tariffCost,
         tariffRevenue,
@@ -1163,7 +1163,7 @@ export function processOverseasInvestments({
         }
 
         // 计算利润汇回 (Strict Rules Logic)
-        let targetTaxRate = 0.60; // 默认：无协议时的惩罚性税率 (60%)
+        let targetTaxRate = 0.60; // 默认：无协议时的惩罚性奉献比例 (60%)
 
         const isVassal = targetNation.vassalOf === 'player';
         const hasTreaty = hasActiveTreaty(targetNation, 'investment_pact', daysElapsed);
@@ -1180,7 +1180,7 @@ export function processOverseasInvestments({
 
         // console.log(`[Tax Rate] BEFORE branch selection - isVassal: ${isVassal}, inBloc: ${inBloc}, hasTreaty: ${hasTreaty}`);
         
-        // 使用最低税率原则：计算所有适用税率，取最优惠的
+        // 使用最低奉献比例原则：计算所有适用奉献比例，取最优惠的
         const applicableRates = [];
         
         if (isVassal) {
@@ -1195,16 +1195,16 @@ export function processOverseasInvestments({
         }
         
         if (inBloc) {
-            // 2. 经济共同体 (Common Market): 10% 税率
+            // 2. 经济共同体 (Common Market): 10% 奉献比例
             applicableRates.push({ source: 'ECONOMIC_BLOC', rate: 0.10 });
         }
         
         if (hasTreaty) {
-            // 3. 投资协定 (Standard Pact): 固定 25% 税率
+            // 3. 投资协定 (Standard Pact): 固定 25% 奉献比例
             applicableRates.push({ source: 'TREATY', rate: 0.25 });
         }
         
-        // 选择最低税率
+        // 选择最低奉献比例
         if (applicableRates.length > 0) {
             const bestRate = applicableRates.reduce((best, current) => 
                 current.rate < best.rate ? current : best
@@ -1213,7 +1213,7 @@ export function processOverseasInvestments({
             // console.log(`[Tax Rate] Available rates: ${applicableRates.map(r => `${r.source}=${(r.rate*100).toFixed(1)}%`).join(', ')}`);
             // console.log(`[Tax Rate] SELECTED=${bestRate.source}, rate=${(targetTaxRate * 100).toFixed(1)}%`);
         } else {
-            // 4. 无条约 (关系恶化导致协定终止): 惩罚性税率 60%
+            // 4. 无条约 (关系恶化导致协定终止): 惩罚性奉献比例 60%
             targetTaxRate = 0.60;
             // console.log(`[Tax Rate] No applicable rates, using DEFAULT=60%`);
         }
@@ -1221,7 +1221,7 @@ export function processOverseasInvestments({
         // console.log(`[Tax Rate] FINAL for ${targetNation.name}: ${(targetTaxRate * 100).toFixed(1)}%`);
 
         // [FIX] Allow negative profits (losses) - no more Math.max(0, ...)
-        // 只有正利润才需缴税；亏损时税额为0，全额亏损由投资者承担
+        // 只有正利润才需缴奉献；亏损时奉献额为0，全额亏损由投资者承担
         const taxPaid = scaledProfit > 0 ? scaledProfit * targetTaxRate : 0;
         const repatriatedProfit = scaledProfit - taxPaid; // Allow negative
         const retainedProfit = taxPaid;
@@ -1320,7 +1320,7 @@ export function processOverseasInvestments({
                 totalWages: 0,        // 支付给当地工人的工资
                 profitsExtracted: 0,  // 被抽走的利润
                 localReinvestment: 0, // 在当地再投资的金额
-                taxRetained: 0,       // 被当地政府收取的税款
+                taxRetained: 0,       // 被当地政府收取的奉献款
             };
         }
         
@@ -1335,7 +1335,7 @@ export function processOverseasInvestments({
             nationInvestmentEffects[nationId].profitsExtracted += repatriatedProfit;
         }
         
-        // 税款留在当地
+        // 奉献款留在当地
         nationInvestmentEffects[nationId].taxRetained += retainedProfit;
         
         // 部分再投资（如果投资在增长）
@@ -1529,8 +1529,8 @@ export function calculateOverseasInvestmentSummary(overseasInvestments, targetNa
 // ===== 外资系统（AI在玩家国投资）=====
 
 /**
- * 外资税率政策配置
- * taxRate: 玩家设定的附加税率（与外交规则税率取较高值）
+ * 外资奉献率政策配置
+ * taxRate: 玩家设定的附增加奉献率（与外交规则奉献比例取较高值）
  * relationImpact: 每月对有投资国家的关系影响
  * investmentMultiplier: AI投资概率乘数
  */
@@ -1539,32 +1539,32 @@ export const FOREIGN_INVESTMENT_POLICIES = {
         taxRate: 0.05,
         relationImpact: 2,
         investmentMultiplier: 1.5,
-        label: '优惠税率',
-        description: '降低税率吸引外资，改善与投资国关系',
+        label: '优惠奉献比例',
+        description: '降低奉献比例吸引外资，改善与投资国关系',
         color: 'green',
     },
     normal: {
         taxRate: 0.10,
         relationImpact: 0,
         investmentMultiplier: 1.0,
-        label: '正常税率',
-        description: '默认税率档位，无额外外交影响',
+        label: '常规奉献比例',
+        description: '默认奉献比例档位，无额外外交影响',
         color: 'gray',
     },
     increased_tax: {
         taxRate: 0.25,
         relationImpact: -5,
         investmentMultiplier: 0.5,
-        label: '加税',
-        description: '提高税收收入，但会恶化与投资国关系',
+        label: '增加奉献',
+        description: '提高奉献收入，但会恶化与投资国关系',
         color: 'yellow',
     },
     heavy_tax: {
         taxRate: 0.50,
         relationImpact: -15,
         investmentMultiplier: 0.1,
-        label: '重税',
-        description: '大幅提高税收，严重恶化外交关系并抑制外资',
+        label: '重额奉献',
+        description: '大幅提高奉献，严重恶化外交关系并抑制外资',
         color: 'red',
     },
 };
@@ -1598,7 +1598,7 @@ export function processForeignInvestments({
     const updatedInvestments = [];
     const globalPolicyConfig = FOREIGN_INVESTMENT_POLICIES[foreignInvestmentPolicy] || FOREIGN_INVESTMENT_POLICIES.normal;
 
-    // Helper: 获取某国的有效税率政策配置（逐国覆盖优先，否则全局默认）
+    // Helper: 获取某国的有效奉献比例政策配置（逐国覆盖优先，否则全局默认）
     const getEffectivePolicyConfig = (nationId) => {
         const override = foreignInvestmentPolicyOverrides[nationId];
         if (override && FOREIGN_INVESTMENT_POLICIES[override]) {
@@ -1693,7 +1693,7 @@ export function processForeignInvestments({
         });
 
         // [FIX] 计算到岗率 - 当玩家没有该类型建筑时，外资企业仍应能正常运营
-        // 原逻辑：buildingCount=0 时 staffingRatio=0，导致外资利润和税收为0
+        // 原逻辑：buildingCount=0 时 staffingRatio=0，导致外资利润和奉献为0
         // 修复：如果玩家没有该建筑，假设外资有独立劳动力来源，默认100%到岗率
         let staffingRatio = 1.0; // 默认假设外资能独立运营
         if (totalSlots > 0 && buildingCount > 0) {
@@ -1712,9 +1712,9 @@ export function processForeignInvestments({
         const scaledTariffSubsidy = theoreticalTariffSubsidy * staffingRatio * ticksElapsed;
         const scaledTariffCost = theoreticalTariffCost * staffingRatio * ticksElapsed;
 
-        // 计算税收 (Strict Rules Logic for Foreign Investment)
-        // Step 1: 外交规则决定的基础税率
-        let diplomaticTaxRate = 0.60; // 默认惩罚性税率 60%
+        // 计算奉献 (Strict Rules Logic for Foreign Investment)
+        // Step 1: 外交规则决定的基础奉献比例
+        let diplomaticTaxRate = 0.60; // 默认惩罚性奉献比例 60%
         const isVassal = ownerNation && ownerNation.vassalOf === 'player';
         const hasTreaty = ownerNation ? hasActiveTreaty(ownerNation, 'investment_pact', daysElapsed) : false;
         const inBloc = isInSameBloc(ownerNation, organizations);
@@ -1730,9 +1730,9 @@ export function processForeignInvestments({
             diplomaticTaxRate = 0.60;
         }
 
-        // Step 2: 获取该国的有效税率政策（逐国覆盖优先）
+        // Step 2: 获取该国的有效奉献比例政策（逐国覆盖优先）
         const policyConfig = getEffectivePolicyConfig(investment.ownerNationId);
-        // 外交规则是下限，玩家只能在此基础上加税，不能低于外交规则
+        // 外交规则是下限，玩家只能在此基础上增加奉献，不能低于外交规则
         const effectiveTaxRate = Math.max(diplomaticTaxRate, policyConfig.taxRate);
 
         const taxAmount = dailyProfit > 0 ? dailyProfit * effectiveTaxRate : 0;
@@ -1841,7 +1841,7 @@ export function processForeignInvestments({
 
     // 每月日志
     if (daysElapsed % 30 === 0 && foreignInvestments.length > 0) {
-        logs.push(`🏭 外资月报: 税收+${(totalTaxRevenue * 30).toFixed(0)}, 利润外流-${(totalProfitOutflow * 30).toFixed(0)}`);
+        logs.push(`🏭 外资月报: 奉献+${(totalTaxRevenue * 30).toFixed(0)}, 利润外流-${(totalProfitOutflow * 30).toFixed(0)}`);
     }
 
     // 计算关系影响：逐国使用各自有效档位的 relationImpact，每日1/30月度影响
@@ -1862,7 +1862,7 @@ export function processForeignInvestments({
         profitOutflow: totalProfitOutflow,
         logs,
         marketChanges, // 返回给 GameLoop 使用 (如果支持)
-        relationChanges, // 税率政策对投资国的关系影响
+        relationChanges, // 奉献比例政策对投资国的关系影响
         currentPolicy: foreignInvestmentPolicy, // 当前政策标识，供日志使用
     };
 }
@@ -2109,7 +2109,7 @@ export function aiDecideForeignInvestment(nation, playerState, existingInvestmen
     const maxInvestments = Math.floor(nationWealth / 10000) + 1;
     if (currentInvestments.length >= maxInvestments) return null;
 
-    // 玩家税率政策影响投资概率（逐国覆盖优先）
+    // 玩家奉献比例政策影响投资概率（逐国覆盖优先）
     const effectivePolicy = foreignInvestmentPolicyOverrides[nation.id] || foreignInvestmentPolicy;
     const policyConfig = FOREIGN_INVESTMENT_POLICIES[effectivePolicy] || FOREIGN_INVESTMENT_POLICIES.normal;
     const baseChance = 0.10 / 30;
