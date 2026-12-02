@@ -712,7 +712,7 @@ const OfficialCardInner = ({
                 <div className={COMPLIANCE_FLAGS.hideOfficialStance ? '' : 'border-r border-gray-700/30 pr-2'}>
                     <div className="text-xs text-gray-500 uppercase tracking-wider mb-1 flex items-center gap-1">
                         <Icon name="Zap" size={10} />
-                        名流本事
+                        名流能力
                     </div>
                     <div className="space-y-0.5">
                         {official.stratumInfluenceBonus > 0 && (

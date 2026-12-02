@@ -632,7 +632,7 @@ const CorpsManagementPanel = ({
                         className="px-2 py-1 text-xs bg-ancient-gold/20 border border-ancient-gold/40 rounded hover:bg-ancient-gold/30 text-ancient-parchment"
                         onClick={handleRecruitGeneral}
                     >
-                        从名流中延请
+                        从名流中招募
                     </button>
                 </div>
                 {/* Official picker for selecting general from officials */}
@@ -658,7 +658,7 @@ const CorpsManagementPanel = ({
                             if (availableOfficials.length === 0) {
                                 return (
                                     <p className="text-xs text-yellow-400 text-center py-2">
-                                        没有合适的名流能领队。建议先在事务面板延请懂兵事的人。
+                                        没有合适的名流能领队。建议先在事务面板录用懂兵事的名流。
                                     </p>
                                 );
                             }
@@ -698,7 +698,7 @@ const CorpsManagementPanel = ({
                     </div>
                 )}
                 {playerGenerals.length === 0 ? (
-                    <p className="text-xs text-gray-500 text-center py-2">尚无领队，点击“从名流中延请”</p>
+                    <p className="text-xs text-gray-500 text-center py-2">尚无领队，点击“从名流中招募”</p>
                 ) : (
                     <div className="space-y-1">
                         {playerGenerals.map(gen => {

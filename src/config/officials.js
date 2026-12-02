@@ -1746,7 +1746,7 @@ export const PROPERTY_POLICY_CONFIG = {
     state_managed: {
         id: 'state_managed',
         name: '代经营制',
-        description: '名流代管公家产业，按本事取酬',
+        description: '名流代管公家产业，按能力取酬',
         salaryMultiplier: 1.0,
         investmentAllowed: true,    // 国库出资，名流经营
         profitToState: 1.0,        // 利润全归国库（减去管理费和腐败）

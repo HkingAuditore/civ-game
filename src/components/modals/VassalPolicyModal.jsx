@@ -245,7 +245,7 @@ const CONTROL_MEASURES = [
         title: '派遣总管',
         icon: 'UserCheck',
         description: '请一位名流坐镇，打理属地事务',
-        effects: '效果看名流的本事',
+        effects: '效果看名流的能力',
         effectColor: 'text-blue-400',
         requiresOfficial: true,
     },
@@ -348,7 +348,7 @@ const OfficialSelector = memo(({
             {availableOfficials.length === 0 && (
                 <div className="text-xs text-yellow-400 flex items-center gap-1">
                     <Icon name="AlertCircle" size={12} />
-                    <span>暂无可请的名流，先去延请几位</span>
+                    <span>暂无可招募的名流，先去招募几位</span>
                 </div>
             )}
         </div>

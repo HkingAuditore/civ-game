@@ -1283,7 +1283,7 @@ export const CLASS_CONFLICT_EVENTS = [
       {
         id: 'cootp_movement',
         text: '收编这股力量',
-        description: '延请几位温和派学者共事，把风头压一压。',
+        description: '招募几位温和派学者共事，把风头压一压。',
         effects: {
           resourcePercent: {
             silver: -0.02,

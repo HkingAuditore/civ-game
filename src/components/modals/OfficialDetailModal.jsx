@@ -611,12 +611,12 @@ export const OfficialDetailModal = ({
                             </div>
                         )}
 
-                        {/* 名流本事/效果 */}
+                        {/* 名流能力/效果 */}
                         {(displayEffects && Object.keys(displayEffects).length > 0 || official?.stratumInfluenceBonus > 0) && (
                             <div className="rounded-lg border border-gray-700/50 bg-gray-900/40 p-3">
                                 <div className="flex items-center gap-2 text-xs font-semibold text-gray-300 mb-2">
                                     <Icon name="Zap" size={14} />
-                                    名流本事
+                                    名流能力
                                 </div>
                                 <div className="space-y-1">
                                     {official?.stratumInfluenceBonus > 0 && (
