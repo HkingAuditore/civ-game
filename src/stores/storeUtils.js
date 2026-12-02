@@ -154,7 +154,7 @@ export const getStoreSnapshot = () => {
         actionUsage: pol.actionUsage,
         promiseTasks: pol.promiseTasks,
 
-        // 官员
+        // 名流
         officials: off.officials,
         officialsSimCursor: off.officialsSimCursor,
         officialCandidates: off.officialCandidates,
@@ -291,7 +291,7 @@ export const applyStoreSnapshot = (data) => {
         ...(data.promiseTasks !== undefined && { promiseTasks: data.promiseTasks }),
     });
 
-    // 官员
+    // 名流
     useOfficialStore.setState({
         ...(data.officials !== undefined && { officials: data.officials }),
         ...(data.officialCandidates !== undefined && { officialCandidates: data.officialCandidates }),

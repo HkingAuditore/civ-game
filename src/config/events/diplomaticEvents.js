@@ -50,7 +50,7 @@ export function createRebelDemandSurrenderEvent(nation, eventData, callback) {
         description += `叛军已经取得了压倒性的胜利，他们傲慢地提出了苛刻的条件。由于之前的血腥镇压，激进派甚至扬言要进行报复性的清洗！\n\n`;
         icon = 'Skull';
     } else if (warAdvantage > 100) {
-        description += `叛军占据明显优势，他们要求朝廷做出重大让步，满足${coalitionNames}的核心诉求。\n\n`;
+        description += `叛军占据明显优势，他们要求主家做出重大让步，满足${coalitionNames}的核心诉求。\n\n`;
     } else {
         description += `虽然叛军稍占上风，但局势仍有转圜余地。他们提出以下条件供你考虑：\n\n`;
     }

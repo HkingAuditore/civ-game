@@ -435,14 +435,14 @@ const MILITARY_POLICY_OPTIONS = [
 const CONTROL_MEASURES = [
     {
         id: 'governor',
-        title: '派遣总督',
+        title: '派遣总管',
         icon: 'UserCheck',
-        description: '派遣一名官员担任总督管理附庸内政',
-        effects: '效果基于官员能力',
+        description: '请一位名流坐镇，打理属地事务',
+        effects: '效果看名流的本事',
         effectColor: 'text-blue-400',
         requiresOfficial: true,
         mechanics: [
-            '需指定官员才生效',
+            '需请到名流才生效',
             '每日影响独立倾向、精英满意度、动乱与朝贡修正',
         ],
     },
@@ -1411,7 +1411,7 @@ const PolicyTab = memo(({ nation, onApplyPolicy, officials = [], playerMilitary 
                                             <span className="text-xs text-amber-300 font-medium">
                                                 {formatNumberShortCN(dynamicCost)} 银币/天
                                             </span>
-                                            {/* 点击提示图标（非总督） */}
+                                            {/* 点击提示图标（非总管） */}
                                             {!isGovernor && (
                                                 <Icon
                                                     name={isActive ? 'ToggleRight' : 'ToggleLeft'}
@@ -1447,7 +1447,7 @@ const PolicyTab = memo(({ nation, onApplyPolicy, officials = [], playerMilitary 
                                             ))}
                                         </div>
                                     )}
-                                    {/* 非总督的点击提示 */}
+                                    {/* 非总管的点击提示 */}
                                     {!isGovernor && !isActive && (
                                         <p className="text-xs text-gray-500 mt-1.5 flex items-center gap-1">
                                             <Icon name="MousePointer" size={10} />
@@ -1461,7 +1461,7 @@ const PolicyTab = memo(({ nation, onApplyPolicy, officials = [], playerMilitary 
                                     <div className="px-3 pb-3 space-y-2 border-t border-gray-700/50">
                                         {/* Official Selector */}
                                         <div className="pt-2">
-                                            <label className="text-xs text-gray-400 mb-1 block">指派官员:</label>
+                                            <label className="text-xs text-gray-400 mb-1 block">请名流主持:</label>
                                             <div className="relative">
                                                 <button
                                                     onClick={() => setIsGovernorSelectorOpen(!isGovernorSelectorOpen)}
@@ -1470,9 +1470,9 @@ const PolicyTab = memo(({ nation, onApplyPolicy, officials = [], playerMilitary 
                                                     <span className="truncate">
                                                         {(() => {
                                                             const selectedId = controlMeasures.governor?.officialId;
-                                                            if (!selectedId) return '-- 选择官员 --';
+                                                            if (!selectedId) return '-- 选请名流 --';
                                                             const selected = officialsById.get(selectedId);
-                                                            if (!selected) return '未知官员';
+                                                            if (!selected) return '未识名流';
                                                             return `${selected.name} (威${selected.stats?.prestige ?? selected.prestige ?? 50}/政${selected.stats?.administrative ?? selected.administrative ?? 50}/军${selected.stats?.military ?? selected.military ?? 30}/外${selected.stats?.diplomacy ?? selected.diplomacy ?? 30})`;
                                                         })()}
                                                     </span>
@@ -1492,7 +1492,7 @@ const PolicyTab = memo(({ nation, onApplyPolicy, officials = [], playerMilitary 
                                                         </div>
                                                         {officials.length === 0 ? (
                                                             <div className="px-2 py-1.5 text-xs text-gray-500">
-                                                                没有可用的官员
+                                                                暂无可请的名流
                                                             </div>
                                                         ) : (
                                                             officials.filter(o => o && !o.isBusy).map(official => (
@@ -1549,7 +1549,7 @@ const PolicyTab = memo(({ nation, onApplyPolicy, officials = [], playerMilitary 
                                         {officials.length === 0 && (
                                             <div className="text-xs text-yellow-400 flex items-center gap-1">
                                                 <Icon name="AlertCircle" size={10} />
-                                                没有可用官员，请先招募官员
+                                                暂无可请的名流，先去延请几位
                                             </div>
                                         )}
                                         {governorEffectiveness && (

@@ -41,7 +41,7 @@ export const migrateOfficialForInvestment = (official, currentDay = 0) => {
     // 检测是否需要薪资迁移 - 旧存档可能没有 salary 字段
     const hasSalary = Number.isFinite(official.salary);
 
-    // 检测是否需要逐官员产业政策字段迁移
+    // 检测是否需要逐名流产业政策字段迁移
     const hasPropertyPolicy = typeof official.propertyPolicy === 'string';
 
     // 如果所有字段都已存在且不需要忠诚度迁移和薪资迁移，直接返回
@@ -85,7 +85,7 @@ export const migrateOfficialForInvestment = (official, currentDay = 0) => {
         lastDayManagementFee: typeof official.lastDayManagementFee === 'number'
             ? official.lastDayManagementFee
             : 0,
-        // 逐官员产业政策字段迁移（默认'private'，兼容旧存档）
+        // 逐名流产业政策字段迁移（默认'private'，兼容旧存档）
         propertyPolicy: official.propertyPolicy || 'private',
         lastPolicyChangeDay: typeof official.lastPolicyChangeDay === 'number'
             ? official.lastPolicyChangeDay
@@ -94,16 +94,16 @@ export const migrateOfficialForInvestment = (official, currentDay = 0) => {
 };
 
 /**
- * 迁移所有官员
- * @param {Array} officials - 官员列表
+ * 迁移所有名流
+ * @param {Array} officials - 名流列表
  * @param {number} currentDay - 当前天数
- * @param {string} [globalPropertyPolicy] - 旧存档中的全局产业政策（用于迁移到逐官员字段）
+ * @param {string} [globalPropertyPolicy] - 旧存档中的全局产业政策（用于迁移到逐名流字段）
  */
 export const migrateAllOfficialsForInvestment = (officials = [], currentDay = 0, globalPropertyPolicy) => {
     if (!Array.isArray(officials)) return [];
     return officials.map(official => {
         const migrated = migrateOfficialForInvestment(official, currentDay);
-        // 如果官员没有自己的 propertyPolicy 且旧存档有全局策略，使用全局策略作为默认值
+        // 如果名流没有自己的 propertyPolicy 且旧存档有全局策略，使用全局策略作为默认值
         if (!official.propertyPolicy && globalPropertyPolicy && globalPropertyPolicy !== 'private') {
             return { ...migrated, propertyPolicy: globalPropertyPolicy };
         }

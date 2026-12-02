@@ -1,8 +1,8 @@
 import { STRATA, RESOURCES, BUILDINGS } from '../../config';
 
 /**
- * 官员效果格式化共享工具
- * 从 OfficialCard.jsx 抽取，供官员卡片与「全部加成汇总」面板共用。
+ * 名流效果格式化共享工具
+ * 从 OfficialCard.jsx 抽取，供名流卡片与「全部加成汇总」面板共用。
  * getTargetName / formatEffect 行为与原卡片内实现保持一致。
  */
 

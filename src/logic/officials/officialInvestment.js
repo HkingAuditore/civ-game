@@ -249,7 +249,7 @@ export const processOfficialInvestment = (
 
             // [FIX] 必须有雇佣关系（非自雇型建筑）
             // 排除 owner 和 worker 是同一个阶层的建筑（如农田、采石场）
-            // 官员/外资不应投资这种“自给自足”的单位
+            // 名流/外资不应投资这种“自给自足”的单位
             const hasEmployees = Object.keys(b.jobs || {}).some(jobStratum => jobStratum !== b.owner);
             if (!hasEmployees) return false;
 
@@ -259,9 +259,9 @@ export const processOfficialInvestment = (
             return true;
         })
         .map(b => {
-            // [FIX] 官员投资使用基础成本，而非递增成本
+            // [FIX] 名流投资使用基础成本，而非递增成本
             // 避免在建筑数量很多时花费过高（如 1,316,667 银币）
-            // 官员投资代表"自筹资金新建分支机构"，不应受国家建设数量惩罚的影响
+            // 名流投资代表"自筹资金新建分支机构"，不应受国家建设数量惩罚的影响
             const cost = calculateCostInSilver(b.baseCost, market);
             const profit = calculateBuildingProfit(b, market, taxPolicies).profit;
             const preferenceWeight = profile.preferredCategories.includes(b.cat) ? 2.0 : 1.0;
@@ -365,8 +365,8 @@ export const processOfficialBuildingUpgrade = (
 // ========== 产业政策：代经营制相关函数 ==========
 
 /**
- * 根据官员属性计算经营效率加成
- * @param {Object} official - 官员对象
+ * 根据名流属性计算经营效率加成
+ * @param {Object} official - 名流对象
  * @returns {number} 效率加成系数 (1.0 ~ 1.40)
  */
 export const calculateEfficiencyBonus = (official) => {
@@ -377,8 +377,8 @@ export const calculateEfficiencyBonus = (official) => {
 };
 
 /**
- * 计算官员管理费分成比例
- * @param {Object} official - 官员对象
+ * 计算名流事务费分成比例
+ * @param {Object} official - 名流对象
  * @returns {number} 分成比例 (0.10 ~ 0.25)
  */
 export const calculateManagementFee = (official) => {
@@ -390,7 +390,7 @@ export const calculateManagementFee = (official) => {
 
 /**
  * 计算腐败损耗率（代经营制下）
- * @param {Object} official - 官员对象
+ * @param {Object} official - 名流对象
  * @returns {number} 腐败损耗率 (0 ~ 0.15)
  */
 export const calculateCorruptionLoss = (official) => {
@@ -400,7 +400,7 @@ export const calculateCorruptionLoss = (official) => {
 };
 
 /**
- * 代经营制下的投资决策（国库出资，官员选择经营目标）
+ * 代经营制下的投资决策（国库出资，名流选择经营目标）
  * 与 processOfficialInvestment 类似，但使用国库资金
  */
 export const processStateManagedInvestment = (
@@ -419,7 +419,7 @@ export const processStateManagedInvestment = (
 
     const profile = official.investmentProfile;
     if (currentDay - profile.lastInvestmentDay < INVESTMENT_COOLDOWN) return null;
-    // 代经营制不要求官员个人财富，而是使用国库预算
+    // 代经营制不要求名流个人财富，而是使用国库预算
     if (treasuryBudget <= 0) return null;
 
     // 行政能力影响投资决策的精准度
@@ -447,7 +447,7 @@ export const processStateManagedInvestment = (
             const cost = calculateCostInSilver(b.baseCost, market);
             const profit = calculateBuildingProfit(b, market, taxPolicies).profit;
             const preferenceWeight = profile.preferredCategories.includes(b.cat) ? 2.0 : 1.0;
-            // 行政能力高的官员更擅长选择高利润建筑
+            // 行政能力高的名流更擅长选择高利润建筑
             const skillWeight = 1 + adminSkill * 0.5;
             return {
                 building: b,
@@ -481,7 +481,7 @@ export const processStateManagedInvestment = (
 /**
  * 计算代经营建筑的收益分配
  * @param {number} rawProfit - 建筑原始利润
- * @param {Object} official - 管理该建筑的官员
+ * @param {Object} official - 管理该建筑的名流
  * @returns {Object} { toTreasury, toOfficial, corruptionLost, efficiencyMult }
  */
 export const calculateStateManagedProfitSplit = (rawProfit, official) => {

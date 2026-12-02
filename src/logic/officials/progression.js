@@ -1,6 +1,6 @@
 /**
  * Official Progression System
- * 官员成长系统：处理经验值获取、升级和属性成长
+ * 名流成长系统：处理经验值获取、升级和属性成长
  */
 
 import { recalculateEffectsFromStats } from '../../config/officials';
@@ -53,8 +53,8 @@ export const getXpRequiredForLevel = (level) => {
 };
 
 /**
- * 检查官员是否可以升级
- * @param {Object} official - 官员对象
+ * 检查名流是否可以升级
+ * @param {Object} official - 名流对象
  * @returns {boolean}
  */
 export const canLevelUp = (official) => {
@@ -67,9 +67,9 @@ export const canLevelUp = (official) => {
 };
 
 /**
- * 处理官员升级
- * @param {Object} official - 官员对象
- * @returns {Object} 更新后的官员对象及升级信息
+ * 处理名流进阶
+ * @param {Object} official - 名流对象
+ * @returns {Object} 更新后的名流对象及升级信息
  */
 export const processLevelUp = (official) => {
     if (!canLevelUp(official)) {
@@ -166,10 +166,10 @@ export const processLevelUp = (official) => {
 };
 
 /**
- * 每日更新官员状态
- * @param {Object} official - 官员对象
+ * 每日更新名流状态
+ * @param {Object} official - 名流对象
  * @param {Object} context - 游戏上下文
- * @returns {Object} 更新后的官员对象及变化日志
+ * @returns {Object} 更新后的名流对象及变化日志
  */
 export const updateOfficialDaily = (official, context = {}) => {
     if (!official) return { official: null, changes: [] };
@@ -177,13 +177,13 @@ export const updateOfficialDaily = (official, context = {}) => {
     const config = PROGRESSION_CONFIG;
     const changes = [];
 
-    // 复制官员对象
+    // 复制名流对象
     let updated = { ...official };
 
     // 1. 获取每日经验值
     let dailyXp = config.dailyBaseXp;
     
-    // 在职加成 (已被雇佣的官员)
+    // 在职加成 (已被雇佣的名流)
     if (official.hireDate) {
         dailyXp += config.activeServiceXpBonus;
     }
@@ -211,8 +211,8 @@ export const updateOfficialDaily = (official, context = {}) => {
 };
 
 /**
- * 批量更新所有官员的每日状态
- * @param {Array} officials - 官员数组
+ * 批量更新所有名流的每日状态
+ * @param {Array} officials - 名流数组
  * @param {Object} context - 游戏上下文
  * @returns {Object} { updatedOfficials, allChanges }
  */

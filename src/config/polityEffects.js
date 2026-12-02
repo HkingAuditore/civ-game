@@ -29,7 +29,7 @@ import { STRATA } from './strata';
  * - maxPop: 人口上限
  * - resourceDemandMod, stratumDemandMod: 需求修正
  * 
- * 官员偏好 (officialPreferences) 说明:
+ * 名流偏好 (officialPreferences) 说明:
  * - stratumWeights: { stratumKey: multiplier } 出身阶层权重乘数 (>1 提高概率, <1 降低概率)
  * - statBonuses: { statKey: bonus } 额外属性加成 (叠加到对应属性值上)
  *   statKey 可选: administrative, military, diplomacy, prestige
@@ -84,7 +84,7 @@ export const POLITY_DEFINITIONS = [
             production: 0.1,
             taxIncome: 0.12,
             cultureBonus: 0.08,
-            officialCapacity: 5, // 官僚体制大幅增加官员容量
+            officialCapacity: 5, // 官僚体制大幅增加名流容量
         },
         officialPreferences: {
             stratumWeights: { scribe: 2.5, merchant: 1.3 },
@@ -186,7 +186,7 @@ export const POLITY_DEFINITIONS = [
             scienceBonus: 0.25,
             industry: 0.12,
             buildingProductionMod: { library: 0.2, university: 0.25 },
-            officialCapacity: 4, // 技术官僚体制增加官员容量
+            officialCapacity: 4, // 技术官僚体制增加名流容量
         },
         officialPreferences: {
             stratumWeights: { engineer: 2.5, scribe: 1.5 },
@@ -335,7 +335,7 @@ export const POLITY_DEFINITIONS = [
         effects: {
             stability: -0.05,
             taxIncome: 0.05,
-            officialCapacity: 2, // 集权体制少量增加官员容量
+            officialCapacity: 2, // 集权体制少量增加名流容量
         }
     },
 
@@ -400,7 +400,7 @@ export const POLITY_DEFINITIONS = [
             industry: 0.15,
             taxIncome: 0.12,
             buildingProductionMod: { market: 0.1 },
-            officialCapacity: 3, // 富户共议增加官员容量
+            officialCapacity: 3, // 富户共议增加名流容量
         },
         officialPreferences: {
             stratumWeights: { capitalist: 2.0, merchant: 1.8, engineer: 1.3 },
@@ -712,7 +712,7 @@ export const POLITY_DEFINITIONS = [
             production: 0.08,
             stratumDemandMod: { peasant: -0.05, worker: -0.05 },
             stability: 0.12,
-            officialCapacity: 4, // 全民联合共治增加官员容量
+            officialCapacity: 4, // 全民联合共治增加名流容量
         }
     },
     {
@@ -888,7 +888,7 @@ export const POLITY_DEFINITIONS = [
             scienceBonus: 0.18,
             industry: 0.1,
             buildingProductionMod: { library: 0.15, university: 0.15 },
-            officialCapacity: 3, // 技术精英共治增加官员容量
+            officialCapacity: 3, // 技术精英共治增加名流容量
         },
         officialPreferences: {
             stratumWeights: { scribe: 2.0, engineer: 2.0 },
@@ -1035,7 +1035,7 @@ export const getPolityEffects = (polityName) => {
 };
 
 /**
- * 根据体制名称获取官员偏好配置
+ * 根据体制名称获取名流偏好配置
  * @param {string} polityName - 体制名称
  * @returns {Object|null} { stratumWeights: {}, statBonuses: {} } 或 null
  */
@@ -1156,7 +1156,7 @@ export const formatPolityEffects = (effects) => {
 
     if (effects.officialCapacity !== undefined) {
         const sign = effects.officialCapacity >= 0 ? '+' : '';
-        details.push({ text: `官员容量 ${sign}${effects.officialCapacity}`, positive: effects.officialCapacity >= 0 });
+        details.push({ text: `名流容量 ${sign}${effects.officialCapacity}`, positive: effects.officialCapacity >= 0 });
     }
 
     return details;

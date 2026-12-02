@@ -59,7 +59,7 @@ const StratumDetailSheetComponent = ({
     totalInfluence = 0, // 新增：总影响力
     activeDemands = {}, // 新增：活跃诉求
     nations = [],
-    officials = [], // 新增：官员列表
+    officials = [], // 新增：名流列表
     difficulty, // 游戏难度
 
     // Optional: extra approval drivers from simulation (to explain 'mysterious' drops)
@@ -516,7 +516,7 @@ const StratumDetailSheetComponent = ({
                             <div className="text-sm font-bold text-white font-mono leading-none">{Math.floor(count)}</div>
                         </div>
 
-                        {/* 好感度 / 官员忠诚度 (特殊处理) */}
+                        {/* 好感度 / 名流忠诚度 (特殊处理) */}
                         {stratumKey === 'official' ? (
                             <div className="bg-gray-700/50 rounded p-1.5 border border-gray-600">
                                 <div className="flex items-center gap-1 mb-0.5">
@@ -972,7 +972,7 @@ const StratumDetailSheetComponent = ({
             {/* 组织度Tab内容 */}
             {activeTab === 'organization' && (
                 <div className="space-y-2">
-                    {/* 特殊处理：官员阶层显示忠诚度 */}
+                    {/* 特殊处理：名流阶层显示忠诚度 */}
                     {stratumKey === 'official' ? (
                         (() => {
                             const employedOfficials = officials || [];
@@ -986,7 +986,7 @@ const StratumDetailSheetComponent = ({
                                 <div className="bg-gray-700/50 rounded p-3 border border-gray-600">
                                     <h3 className="text-sm font-bold text-white mb-2 flex items-center gap-2">
                                         <Icon name="Shield" size={16} className="text-blue-400" />
-                                        官员支持度 (平均忠诚)
+                                        名流支持度 (平均忠诚)
                                     </h3>
                                     <div className="flex items-center justify-between mb-2">
                                         <span className={`text-lg font-bold ${supportColor}`}>{supportText}</span>
@@ -999,7 +999,7 @@ const StratumDetailSheetComponent = ({
                                         />
                                     </div>
                                     <p className="text-xs text-gray-400 mt-2">
-                                        官员的支持度取决于他们的平均忠诚度。忠诚的官员能提高行政效率，减少腐败。
+                                        名流的支持度取决于他们的平均忠诚度。忠诚的名流能提高行政效率，减少腐败。
                                     </p>
                                 </div>
                             );
@@ -1389,7 +1389,7 @@ const StratumDetailSheetComponent = ({
                                     )}
                                     {salary > 0.001 && (
                                         <div className="flex justify-between items-center text-xs">
-                                            <span className="text-gray-300">官员俸禄</span>
+                                            <span className="text-gray-300">名流酬金</span>
                                             <span className="text-green-400 font-mono">+{salary.toFixed(2)}</span>
                                         </div>
                                     )}

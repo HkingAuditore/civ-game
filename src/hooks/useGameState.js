@@ -2017,13 +2017,13 @@ export const useGameState = () => {
     const foreignInvestmentPolicyOverrides = _diplomacyState.foreignInvestmentPolicyOverrides;
     const setForeignInvestmentPolicyOverrides = _diplomacySetters.setForeignInvestmentPolicyOverrides;
 
-    // ========== 官员系统（grouped: 8 useState → 1 useReducer） ==========
+    // ========== 名流系统（grouped: 8 useState → 1 useReducer） ==========
     const { values: _officialState, setters: _officialSetters, resetAll: _resetOfficialState } = useGroupedState({
-        officials: [],           // 当前雇佣的官员
-        officialsSimCursor: 0, // 官员分片模拟游标
+        officials: [],           // 当前雇佣的名流
+        officialsSimCursor: 0, // 名流分片模拟游标
         officialCandidates: [], // 当前候选人列表
         lastSelectionDay: -999,   // 上次举办选拔的时间
-        officialCapacity: 2,      // 官员容量
+        officialCapacity: 2,      // 名流容量
         ministerAssignments: buildInitialMinisterAssignments(),
         ministerAutoExpansion: buildInitialMinisterAutoExpansion(),
         lastMinisterExpansionDay: buildInitialMinisterExpansionCooldowns(),
@@ -2038,14 +2038,14 @@ export const useGameState = () => {
     const setLastSelectionDay = _officialSetters.setLastSelectionDay;
     const officialCapacity = _officialState.officialCapacity;
     const setOfficialCapacity = _officialSetters.setOfficialCapacity;
-    // 注意：产业政策已迁移为逐官员字段 official.propertyPolicy（默认 'private'）
+    // 注意：产业政策已迁移为逐名流字段 official.propertyPolicy（默认 'private'）
     const ministerAssignments = _officialState.ministerAssignments;
     const setMinisterAssignments = _officialSetters.setMinisterAssignments;
     const ministerAutoExpansion = _officialState.ministerAutoExpansion;
     const setMinisterAutoExpansion = _officialSetters.setMinisterAutoExpansion;
     const lastMinisterExpansionDay = _officialState.lastMinisterExpansionDay;
     const setLastMinisterExpansionDay = _officialSetters.setLastMinisterExpansionDay;
-    // ========== 内阁协同系统（grouped: 6 useState → 1 useReducer） ==========
+    // ========== 班底协同系统（grouped: 6 useState → 1 useReducer） ==========
     const { values: _policyState, setters: _policySetters, resetAll: _resetPolicyState } = useGroupedState({
         decrees: [],
         activeDecrees: {},           // 当前生效的临时法令
@@ -5283,7 +5283,7 @@ export const useGameState = () => {
         selectedTarget,
         setSelectedTarget,
 
-        // 官员系统 (新增)
+        // 名流系统 (新增)
         officials,
         setOfficials,
         officialsSimCursor,
@@ -5300,7 +5300,7 @@ export const useGameState = () => {
         setMinisterAutoExpansion,
         lastMinisterExpansionDay,
         setLastMinisterExpansionDay,
-        // 内阁协同系统
+        // 班底协同系统
         decrees,
         setDecrees,
         activeDecrees,

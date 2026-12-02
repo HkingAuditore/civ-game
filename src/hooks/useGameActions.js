@@ -281,7 +281,7 @@ export const useGameActions = (gameState, addLog) => {
         // Cabinet policy decrees (permanent)
         decrees,
         setDecrees,
-        // 官员系统状态
+        // 名流系统状态
         officials,
         setOfficials,
         officialCandidates,
@@ -1712,7 +1712,7 @@ export const useGameActions = (gameState, addLog) => {
 
         if (sellCount <= 0) return;
 
-        // 批量拆除：逐个处理以确保正确更新升级等级和官员私产
+        // 批量拆除：逐个处理以确保正确更新升级等级和名流私产
         for (let i = 0; i < sellCount; i++) {
             const remainingCount = currentCount - i;
             if (remainingCount <= 0) break;
@@ -1794,7 +1794,7 @@ export const useGameActions = (gameState, addLog) => {
                 }
             }
 
-            // 处理官员私产移除逻辑
+            // 处理名流私产移除逻辑
             if (targetLevel !== -1 && officials && officials.length > 0) {
                 // 计算该等级建筑拆除后的国家剩余数量
                 let remainingGlobalCount = 0;
@@ -1804,7 +1804,7 @@ export const useGameActions = (gameState, addLog) => {
                     remainingGlobalCount = Math.max(0, (levelCounts[targetLevel] || 0) - 1);
                 }
 
-                // 统计所有官员持有的该等级建筑总数
+                // 统计所有名流持有的该等级建筑总数
                 let totalOwnedByOfficials = 0;
                 const holders = [];
 
@@ -1816,7 +1816,7 @@ export const useGameActions = (gameState, addLog) => {
                     }
                 });
 
-                // 如果官员持有总数 > 国家剩余总数，需要移除官员私产（从 summary 中扣减）
+                // 如果名流持有总数 > 国家剩余总数，需要移除名流私产（从 summary 中扣减）
                 if (totalOwnedByOfficials > remainingGlobalCount) {
                     const victimEntry = holders[Math.floor(Math.random() * holders.length)];
 
@@ -2456,10 +2456,10 @@ export const useGameActions = (gameState, addLog) => {
         }
     };
 
-    // ========== 官员管理 ==========
+    // ========== 名流事务 ==========
 
     /**
-     * 触发新一轮官员选拔
+     * 触发新一轮名流选拔
      */
     const triggerOfficialSelection = () => {
         if (!isSelectionAvailable(lastSelectionDay, daysElapsed)) {
@@ -2467,7 +2467,7 @@ export const useGameActions = (gameState, addLog) => {
             return;
         }
 
-        // 计算当前体制的官员偏好
+        // 计算当前体制的名流偏好
         let polityPreferences = null;
         if (rulingCoalition && rulingCoalition.length > 0) {
             const currentPolity = getGovernmentType(
@@ -2483,7 +2483,7 @@ export const useGameActions = (gameState, addLog) => {
         const candidates = triggerSelection(epoch, popStructure, classInfluence, market, rates, officials || [], polityPreferences);
         setOfficialCandidates(candidates);
         setLastSelectionDay(daysElapsed);
-        addLog('已举行新一轮官员选拔，请查看候选人名单。');
+        addLog('已举行新一轮名流选拔，请查看候选人名单。');
 
         try {
             const soundGenerator = generateSound(SOUND_TYPES.UI_CLICK);
@@ -2494,12 +2494,12 @@ export const useGameActions = (gameState, addLog) => {
     };
 
     /**
-     * 雇佣官员
+     * 雇佣名流
      * @param {string} officialId 
      */
     const hireNewOfficial = (officialId) => {
         // 实际容量限制：取 建筑提供的岗位数 和 面板容量上限 的最小值
-        // 防止在没有建造相应建筑时雇佣官员
+        // 防止在没有建造相应建筑时雇佣名流
         // [FIX] 与 App.jsx UI capacity 计算保持一致：当 jobsAvailable.official 为 0 时
         // 从建筑配置直接计算兜底值，避免 UI 显示有空位但实际雇佣时 effectiveCapacity=0
         let officialJobs = jobsAvailable?.official || 0;
@@ -2535,7 +2535,7 @@ export const useGameActions = (gameState, addLog) => {
         }
         
         setOfficialCandidates(hireResult.newCandidates);
-        addLog(`雇佣了官员 ${hiredOfficial.name}。`);
+        addLog(`雇佣了名流 ${hiredOfficial.name}。`);
         trackOfficialHire();
 
         // Ideology event: hire official
@@ -2543,8 +2543,8 @@ export const useGameActions = (gameState, addLog) => {
             officialId, officialName: hiredOfficial.name, role: hiredOfficial.role
         }, daysElapsed);
 
-        // 更新人口结构：从来源阶层移动到官员阶层
-        // 确保数据同步，防止出现"官员数量对不上"的问题
+        // 更新人口结构：从来源阶层移动到名流阶层
+        // 确保数据同步，防止出现"名流人数对不上"的问题
         setPopStructure(prev => {
             const source = hiredOfficial.sourceStratum || 'unemployed';
             const sourceCount = prev[source] || 0;
@@ -2564,7 +2564,7 @@ export const useGameActions = (gameState, addLog) => {
     };
 
     /**
-     * 解雇官员
+     * 请退名流
      * @param {string} officialId 
      */
     const fireExistingOfficial = (officialId) => {
@@ -2589,7 +2589,7 @@ export const useGameActions = (gameState, addLog) => {
         clearOfficialFromAssignments(officialId);
         removeOfficialLinkedGeneral(officialId);
         if (official) {
-            addLog(`解雇了官员 ${official.name}。`);
+            addLog(`解雇了名流 ${official.name}。`);
             trackOfficialFire();
 
             // Ideology event: fire official
@@ -2598,10 +2598,10 @@ export const useGameActions = (gameState, addLog) => {
             }, daysElapsed);
 
             if (official._propertySummary?.totalCount) {
-                addLog(`官员产业已全部倒闭（${official._propertySummary.totalCount} 处）`);
+                addLog(`名流产业已全部倒闭（${official._propertySummary.totalCount} 处）`);
             }
 
-            // 更新人口结构：从官员阶层移回来源阶层（或无业）
+            // 更新人口结构：从名流阶层移回来源阶层（或无业）
             setPopStructure(prev => {
                 const target = official.sourceStratum || 'unemployed';
                 return {
@@ -2614,8 +2614,8 @@ export const useGameActions = (gameState, addLog) => {
     };
 
     /**
-     * 处置官员（流放/处死）
-     * @param {string} officialId - 官员ID
+     * 处置名流（流放/处死）
+     * @param {string} officialId - 名流ID
      * @param {string} disposalType - 处置类型 ('exile' | 'execute')
      */
     const disposeExistingOfficial = (officialId, disposalType) => {
@@ -2628,7 +2628,7 @@ export const useGameActions = (gameState, addLog) => {
         });
 
         if (!result || !result.success) {
-            addLog(`处置失败：${result?.error || '未找到该官员'}`);
+            addLog(`处置失败：${result?.error || '没找到这位名流'}`);
             return;
         }
 
@@ -2679,7 +2679,7 @@ export const useGameActions = (gameState, addLog) => {
             });
         }
 
-        // 更新人口结构：从官员阶层移回来源阶层
+        // 更新人口结构：从名流阶层移回来源阶层
         if (official) {
             setPopStructure(prev => {
                 const target = official.sourceStratum || 'unemployed';
@@ -2693,9 +2693,9 @@ export const useGameActions = (gameState, addLog) => {
 
         if (result.propertyOutcome === 'transfer' && result.propertyTransfer?.transfers?.length) {
             const transferCount = result.propertyTransfer.transfers.length;
-            addLog(`官员产业已转交给原始业主阶层（${transferCount} 处）`);
+            addLog(`名流产业已转交给原始业主阶层（${transferCount} 处）`);
         } else if (result.propertyOutcome === 'collapse' && result.propertyCount > 0) {
-            addLog(`官员产业已全部倒闭（${result.propertyCount} 处）`);
+            addLog(`名流产业已全部倒闭（${result.propertyCount} 处）`);
         }
 
         // 记录日志
@@ -2703,8 +2703,8 @@ export const useGameActions = (gameState, addLog) => {
     };
 
     /**
-     * 切换单个官员的产业政策
-     * @param {string} officialId - 目标官员ID
+     * 切换单个名流的产业政策
+     * @param {string} officialId - 目标名流ID
      * @param {string} toPolicy - 目标政策 ('private' | 'high_salary' | 'state_managed')
      * @param {string} confiscationMode - 没收模式 ('compensate' | 'force')，仅从私产制切换时有效
      * @returns {Object} { success, error?, logMessages? }
@@ -2712,7 +2712,7 @@ export const useGameActions = (gameState, addLog) => {
     const changeOfficialPropertyPolicy = (officialId, toPolicy, confiscationMode = 'compensate') => {
         const targetOfficial = officials.find(o => o.id === officialId);
         if (!targetOfficial) {
-            return { success: false, error: '找不到目标官员' };
+            return { success: false, error: '找不到这位名流' };
         }
 
         const currentPolicy = targetOfficial.propertyPolicy || 'private';
@@ -2730,7 +2730,7 @@ export const useGameActions = (gameState, addLog) => {
             return { success: false, error: result.error };
         }
 
-        // 更新目标官员
+        // 更新目标名流
         setOfficials(prev => prev.map(o =>
             o.id === officialId ? result.updatedOfficial : o
         ));
@@ -2750,8 +2750,8 @@ export const useGameActions = (gameState, addLog) => {
     };
 
     /**
-     * 调整官员薪俸
-     * @param {string} officialId - 官员ID
+     * 调整名流酬金
+     * @param {string} officialId - 名流ID
      * @param {number} nextSalary - 新薪俸
      */
     const updateOfficialSalary = (officialId, nextSalary) => {
@@ -2763,8 +2763,8 @@ export const useGameActions = (gameState, addLog) => {
     };
 
     /**
-     * 更新官员姓名
-     * @param {string} officialId - 官员ID
+     * 更新名流姓名
+     * @param {string} officialId - 名流ID
      * @param {string} nextName - 新姓名
      */
     const updateOfficialName = (officialId, nextName) => {

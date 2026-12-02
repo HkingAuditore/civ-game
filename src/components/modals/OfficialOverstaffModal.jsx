@@ -138,15 +138,15 @@ const formatEffect = ({ type, target, value }) => {
 };
 
 /**
- * 官员超编强制解雇弹窗
- * 当官员数量超过容量上限时强制用户解雇官员
+ * 名流超编强制解雇弹窗
+ * 当名流人数超过容量上限时强制用户请退名流
  */
 const OfficialOverstaffModal = ({
     officials = [],
     currentCount,
     maxCapacity,
     onFireOfficial,
-    onClose, // 只有解雇足够官员后才能关闭
+    onClose, // 只有解雇足够名流后才能关闭
 }) => {
     const [selectedIds, setSelectedIds] = useState(new Set());
     const excessCount = currentCount - maxCapacity;
@@ -165,7 +165,7 @@ const OfficialOverstaffModal = ({
 
     const handleConfirm = () => {
         if (!canClose) return;
-        // 解雇所有选中的官员
+        // 解雇所有选中的名流
         selectedIds.forEach(id => {
             onFireOfficial(id);
         });
@@ -181,28 +181,28 @@ const OfficialOverstaffModal = ({
                         <Icon name="UserMinus" size={16} className="text-red-400" />
                     </div>
                     <div>
-                        <h2 className="text-base font-bold text-red-400">官员编制超额</h2>
-                        <p className="text-xs text-gray-400">必须解雇部分官员以符合新的编制限制</p>
+                        <h2 className="text-base font-bold text-red-400">共事名流太多</h2>
+                        <p className="text-xs text-gray-400">需请退几位名流，才符合新的人数上限</p>
                     </div>
                 </div>
 
                 {/* 说明 */}
                 <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-3 mb-3 flex-shrink-0">
                     <p className="text-sm text-gray-300">
-                        由于体制变更或其他原因，官员编制从 <span className="text-white font-bold">{currentCount}</span> 人
+                        由于格局变化或其他原因，共事名流的人数从 <span className="text-white font-bold">{currentCount}</span> 人
                         降低至 <span className="text-white font-bold">{maxCapacity}</span> 人。
                     </p>
                     <p className="text-sm text-red-400 mt-2">
-                        您需要解雇 <span className="font-bold">{excessCount}</span> 名官员。
+                        您需要解雇 <span className="font-bold">{excessCount}</span> 名名流。
                         {needToFire > 0 ? (
                             <span className="ml-1">还需选择 <span className="font-bold">{needToFire}</span> 人</span>
                         ) : (
-                            <span className="ml-1 text-green-400">已选择足够官员</span>
+                            <span className="ml-1 text-green-400">已请到足够名流</span>
                         )}
                     </p>
                 </div>
 
-                {/* 官员列表 */}
+                {/* 名流列表 */}
                 <div className="space-y-2 max-h-64 overflow-y-auto mb-3 flex-1 min-h-0">
                     {officials.map(official => {
                         const isSelected = selectedIds.has(official.id);
@@ -303,10 +303,10 @@ const OfficialOverstaffModal = ({
                     {canClose ? (
                         <span className="flex items-center justify-center gap-2">
                             <Icon name="UserMinus" size={16} />
-                            确认解雇 {selectedIds.size} 名官员
+                            确认解雇 {selectedIds.size} 名名流
                         </span>
                     ) : (
-                        <span>请选择要解雇的官员</span>
+                        <span>请选择要请退的名流</span>
                     )}
                 </button>
             </div>

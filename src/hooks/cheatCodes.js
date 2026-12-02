@@ -200,11 +200,11 @@ export const initCheatCodes = (gameState, addLog, setters = {}) => {
             console.log('');
             console.log('%cOfficials:', 'color: #ff00ff; font-weight: bold;');
             console.log('  cheat.refreshOfficials()             - 刷新候选人列表');
-            console.log('  cheat.addOfficialSlot(amount)        - 增加官员编制');
+            console.log('  cheat.addOfficialSlot(amount)        - 增加共事名流人数');
             console.log('  cheat.resetOfficialCooldown()        - 重置选拔冷却');
-            console.log('  cheat.fireAllOfficials()             - 解雇所有官员');
+            console.log('  cheat.fireAllOfficials()             - 解雇所有名流');
             console.log('  cheat.clearCandidates()              - 清空候选人列表');
-            console.log('  cheat.superOfficials()               - 生成5个超级官员');
+            console.log('  cheat.superOfficials()               - 生成5个超级名流');
             console.log('');
             console.log('%cIdeology:', 'color: #a855f7; font-weight: bold;');
             console.log('  cheat.addIdeologyScore(amount)       - 增加理念分数（默认500）');
@@ -253,7 +253,7 @@ export const initCheatCodes = (gameState, addLog, setters = {}) => {
         },
 
         /**
-         * 增加官员编制
+         * 增加共事名流人数
          */
         addOfficialSlot: (amount = 3) => {
             if (!gameState.setOfficialCapacity) {
@@ -261,7 +261,7 @@ export const initCheatCodes = (gameState, addLog, setters = {}) => {
                 return;
             }
             gameState.setOfficialCapacity(prev => (prev || 0) + amount);
-            addLog(`👔 作弊码：官员编制增加 ${amount}`);
+            addLog(`👔 作弊码：共事名流人数增加 ${amount}`);
             console.log(`✅ Added ${amount} official slots`);
         },
 
@@ -279,7 +279,7 @@ export const initCheatCodes = (gameState, addLog, setters = {}) => {
         },
 
         /**
-         * 解雇所有官员
+         * 解雇所有名流
          */
         fireAllOfficials: () => {
             if (!gameState.setOfficials) {
@@ -288,7 +288,7 @@ export const initCheatCodes = (gameState, addLog, setters = {}) => {
             }
             const count = gameState.officials?.length || 0;
             gameState.setOfficials([]);
-            addLog(`👔 作弊码：解雇了 ${count} 名官员`);
+            addLog(`👔 作弊码：解雇了 ${count} 名名流`);
             console.log(`✅ Fired all ${count} officials`);
         },
 
@@ -306,14 +306,14 @@ export const initCheatCodes = (gameState, addLog, setters = {}) => {
         },
 
         /**
-         * 生成超级官员
+         * 生成超级名流
          */
         superOfficials: () => {
             if (!gameState.setOfficials) {
                 console.log('❌ Officials system is not available');
                 return;
             }
-            // 创建强力官员
+            // 创建强力名流
             const superOfficialTemplates = [
                 {
                     name: '诸葛亮',
@@ -382,7 +382,7 @@ export const initCheatCodes = (gameState, addLog, setters = {}) => {
             gameState.setOfficials(prev => [...(prev || []), ...newOfficials]);
             // 确保编制足够
             gameState.setOfficialCapacity(prev => Math.max((prev || 0), (gameState.officials?.length || 0) + 5));
-            addLog(`👔 作弊码：招募了 5 名超级官员！`);
+            addLog(`👔 作弊码：招募了 5 名超级名流！`);
             console.log('✅ Created 5 super officials: 诸葛亮, 范蠡, 关羽, 包拯, 郑和');
         },
 

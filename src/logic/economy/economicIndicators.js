@@ -190,7 +190,7 @@ export function calculateEquilibriumPrices({
  * @param {number} params.dailyInvestment - 当日投资额（从ledger统计）
  * @param {number} params.dailyOwnerRevenue - 当日建筑产出收入（从ledger统计，用于存货变动）
  * @param {number} params.dailyMilitaryExpense - 每日军费
- * @param {Array} params.officials - 官员列表
+ * @param {Array} params.officials - 名流列表
  * @param {Object} params.taxBreakdown - 奉献分解
  * @param {Object} params.demandBreakdown - 需求分解（用于出口统计）
  * @param {Object} params.supplyBreakdown - 供给分解（用于进口统计）
@@ -237,7 +237,7 @@ export function calculateGDP({
   const inventoryChange = 0; // [FIX] 移除存货变动以避免 C 被重复计算
   const investment = fixedInvestment + inventoryChange;
   // 3. 政府支出 (Government Spending - G)
-  // 军队维护费 + 官员薪水 + 政府补贴
+  // 军队维护费 + 名流薪水 + 政府补贴
   const militaryExpense = Number.isFinite(dailyMilitaryExpense) ? dailyMilitaryExpense : 0;
   const officialSalaries = officials.reduce((sum, official) => {
     const salary = official.salary || 0;

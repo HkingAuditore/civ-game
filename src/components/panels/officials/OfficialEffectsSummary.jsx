@@ -4,9 +4,9 @@ import { aggregateAllOfficialBonuses } from '../../../logic/officials/manager';
 import { formatEffect, CATEGORY_META } from '../../../logic/officials/effectFormat';
 
 /**
- * 官员全部加成汇总面板
- * 把所有在任官员的加成（基础效果 + 做事主张效果 + 部长任命加成）
- * 一次性按类别汇总展示，无需逐张点开官员卡片。
+ * 名流全部加成汇总面板
+ * 把所有在册名流的加成（基础效果 + 做事主张效果 + 主事委派加成）
+ * 一次性按类别汇总展示，无需逐张点开名流卡片。
  * 可折叠，默认收起。
  */
 export const OfficialEffectsSummary = ({
@@ -43,7 +43,7 @@ export const OfficialEffectsSummary = ({
                         全部加成汇总
                     </span>
                     <span className="text-xs text-gray-500 truncate">
-                        · 共{officialCount}名官员
+                        · 共{officialCount}名名流
                         {(stanceSatisfied + stanceUnsatisfied) > 0 && (
                             <> · 主张满足{stanceSatisfied}/未满足{stanceUnsatisfied}</>
                         )}
@@ -70,7 +70,7 @@ export const OfficialEffectsSummary = ({
                 <div className="mt-2 space-y-2.5">
                     {groups.length === 0 ? (
                         <div className="text-xs text-gray-500 italic py-2 text-center">
-                            当前在任官员未产生显著加成
+                            当前在册名流尚未带来明显加成
                         </div>
                     ) : (
                         groups.map(group => {
@@ -112,7 +112,7 @@ export const OfficialEffectsSummary = ({
                         })
                     )}
                     <div className="text-xs text-gray-600 pt-1 border-t border-gray-700/30 leading-snug">
-                        汇总为所有在任官员效果、做事主张效果与部长任命加成的净总和（未付薪时基础效果减半）。
+                        汇总为所有在册名流效果、做事主张效果与主事委派加成的净总和（未付薪时基础效果减半）。
                     </div>
                 </div>
             )}

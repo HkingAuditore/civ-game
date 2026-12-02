@@ -922,7 +922,7 @@ export function applyRuleMods(equippedIdeologies) {
     const activeRuleMods = {
         building_cost_mod: {},
         official_bonus: {},
-        official_capacity: {},  // 官员上限加成
+        official_capacity: {},  // 名流上限加成
         tax_modifier: {},
         cooldown_mod: {},
         price_volatility_mod: {},

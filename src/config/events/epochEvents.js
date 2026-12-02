@@ -2813,7 +2813,7 @@ export const EPOCH_EVENTS = [
         id: 'ritual_reform',
         name: '礼制改革',
         icon: 'Scroll',
-        description: '一位博学的官员上书朝廷，建议制定完整的礼仪制度来规范社会秩序。"礼者，天地之序也。"他认为通过明确的等级礼仪，可以让社会和谐稳定。',
+        description: '一位博学的名流上书主家，建议制定完整的礼仪制度来规范社会秩序。"礼者，天地之序也。"他认为通过明确的等级礼仪，可以让社会和谐稳定。',
         triggerConditions: {
             minEpoch: 1,
             maxEpoch: 3,
@@ -3058,7 +3058,7 @@ export const EPOCH_EVENTS = [
         id: 'vassal_rebellion',
         name: '诸侯叛乱',
         icon: 'Swords',
-        description: '朝廷推行削减诸侯封地的政策引发强烈反弹。数位封疆大吏联合起来，以"清君侧"为名举兵反叛。叛军声势浩大，直逼京师。',
+        description: '主家推行削减诸侯封地的政策引发强烈反弹。数位封疆大吏联合起来，以"清君侧"为名举兵反叛。叛军声势浩大，直逼京师。',
         triggerConditions: {
             minEpoch: 2,
             maxEpoch: 4,
@@ -3128,7 +3128,7 @@ export const EPOCH_EVENTS = [
                         soldier: -15,
                     },
                     stratumDemandMod: {
-                        official: -0.1, // 官员不满
+                        official: -0.1, // 名流不满
                     },
                 },
             },
@@ -3144,7 +3144,7 @@ export const EPOCH_EVENTS = [
                         peasant: -10,
                     },
                     stratumDemandMod: {
-                        official: -0.15, // 官员不满
+                        official: -0.15, // 名流不满
                     },
                 },
             },
@@ -3349,7 +3349,7 @@ export const EPOCH_EVENTS = [
                         official: -10,
                     },
                     stratumDemandMod: {
-                        official: -0.05, // 官员不满
+                        official: -0.05, // 名流不满
                     },
                 },
                 randomEffects: [
@@ -3683,7 +3683,7 @@ export const EPOCH_EVENTS = [
         id: 'universal_taxation',
         name: '官绅一体纳粮',
         icon: 'Coins',
-        description: '长期以来，官员和有功名的士绅享有免奉献特权，导致奉献负担集中在普通百姓身上。是否要打破这一惯例，要求所有人一体缴纳奉献。',
+        description: '长期以来，名流和有功名的士绅享有免奉献特权，导致奉献负担集中在普通百姓身上。是否要打破这一惯例，要求所有人一体缴纳奉献。',
         triggerConditions: {
             minEpoch: 4,
             maxEpoch: 6,
@@ -3894,7 +3894,7 @@ export const EPOCH_EVENTS = [
         id: 'defenestration',
         name: '掷出窗外事件',
         icon: 'Landmark',
-        description: '宗教和政治矛盾激化！一群愤怒的新宗教贵族冲入王宫，将几名代表中央权威的传统宗教官员从窗户扔了出去。这一暴力行为点燃了积蓄已久的火药桶。',
+        description: '宗教和政治矛盾激化！一群愤怒的新宗教贵族冲入王宫，将几名代表中央权威的传统宗教名流从窗户扔了出去。这一暴力行为点燃了积蓄已久的火药桶。',
         triggerConditions: {
             minEpoch: 3,
             maxEpoch: 5,
@@ -3907,7 +3907,7 @@ export const EPOCH_EVENTS = [
             {
                 id: 'punish_rebels',
                 text: '严惩叛乱者',
-                description: '维护朝廷权威，镇压地方势力！',
+                description: '维护主家权威，镇压地方势力！',
                 effects: {
                     resourcePercent: {
                         silver: -0.02,
@@ -4519,7 +4519,7 @@ export const EPOCH_EVENTS = [
         id: 'census_taking',
         name: '大普查',
         icon: 'Clipboard',
-        description: '为了更有效地收取奉献和征兵，官员们请求进行一次全国性的人口普查。这将是一项浩大的工程，且可能引起民众的恐慌。',
+        description: '为了更有效地收取奉献和征兵，名流们请求进行一次全国性的人口普查。这将是一项浩大的工程，且可能引起民众的恐慌。',
         triggerConditions: {
             minEpoch: 2,
         },
@@ -5506,7 +5506,7 @@ export const EPOCH_EVENTS = [
         name: '焚书禁学',
         icon: 'Flame',
         image: null,
-        description: '宰相进言：民间流传着许多异端邪说和诽谤朝廷的文章，它们动摇人心，威胁秩序。他建议收缴并焚毁所有私藏的经典著作，只保留官方认可的版本。一些学者闻讯后惊恐不已，试图藏匿书籍。',
+        description: '宰相进言：民间流传着许多异端邪说和诽谤主家的文章，它们动摇人心，威胁秩序。他建议收缴并焚毁所有私藏的经典著作，只保留官方认可的版本。一些学者闻讯后惊恐不已，试图藏匿书籍。',
         triggerConditions: { minEpoch: 2, maxEpoch: 4, minPopulation: 100 },
         options: [
             {
@@ -5567,14 +5567,14 @@ export const EPOCH_EVENTS = [
         options: [
             {
                 id: 'severe_punishment',
-                text: '严惩涉案官员',
+                text: '严办涉案名流',
                 description: '斩首示众，株连九族，以儆效尤！',
                 effects: { populationPercent: -0.01, stability: 15, approval: { scribe: 25, official: -20, peasant: 15 } },
             },
             {
                 id: 'quiet_resolution',
                 text: '低调处理',
-                description: '革职查办但不公开，维护朝廷体面。',
+                description: '革职查办但不公开，维护主家体面。',
                 effects: { stability: -5, approval: { scribe: -15, official: 10, landowner: 10 } },
                 randomEffects: [{ chance: 0.4, effects: { stability: -15, approval: { scribe: -20, peasant: -10 } }, description: '消息走漏，民间舆论哗然！' }],
             },
@@ -5620,7 +5620,7 @@ export const EPOCH_EVENTS = [
         name: '纸币危机',
         icon: 'Banknote',
         image: null,
-        description: '为了应付战争开支，朝廷大量印制纸币。起初人们还愿意接受，但现在纸币越来越不值钱，物价飞涨。市场上，一筐纸币只能换一斗米。商人们开始拒收官方纸币，民间私下以铜钱和银子交易。',
+        description: '为了应付战争开支，主家大量印制纸币。起初人们还愿意接受，但现在纸币越来越不值钱，物价飞涨。市场上，一筐纸币只能换一斗米。商人们开始拒收官方纸币，民间私下以铜钱和银子交易。',
         triggerConditions: { minEpoch: 3, maxEpoch: 5, minPopulation: 120 },
         options: [
             {

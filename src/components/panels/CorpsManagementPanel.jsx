@@ -632,14 +632,14 @@ const CorpsManagementPanel = ({
                         className="px-2 py-1 text-xs bg-ancient-gold/20 border border-ancient-gold/40 rounded hover:bg-ancient-gold/30 text-ancient-parchment"
                         onClick={handleRecruitGeneral}
                     >
-                        从官员中选拔
+                        从名流中延请
                     </button>
                 </div>
                 {/* Official picker for selecting general from officials */}
                 {showOfficialPicker && (
                     <div className="bg-gray-900/50 rounded p-2 mb-2 border border-ancient-gold/20">
                         <div className="flex items-center justify-between mb-1">
-                            <p className="text-xs text-gray-400">选择一位官员担任将领</p>
+                            <p className="text-xs text-gray-400">请一位名流领队</p>
                             <button
                                 className="text-xs text-gray-500 hover:text-gray-300"
                                 onClick={() => setShowOfficialPicker(false)}
@@ -658,7 +658,7 @@ const CorpsManagementPanel = ({
                             if (availableOfficials.length === 0) {
                                 return (
                                     <p className="text-xs text-yellow-400 text-center py-2">
-                                        没有合适官员可担任将领。建议先在行政面板录用具备军事能力的官员。
+                                        没有合适的名流能领队。建议先在事务面板延请懂兵事的人。
                                     </p>
                                 );
                             }
@@ -698,7 +698,7 @@ const CorpsManagementPanel = ({
                     </div>
                 )}
                 {playerGenerals.length === 0 ? (
-                    <p className="text-xs text-gray-500 text-center py-2">尚无将领，点击“从官员中选拔”</p>
+                    <p className="text-xs text-gray-500 text-center py-2">尚无领队，点击“从名流中延请”</p>
                 ) : (
                     <div className="space-y-1">
                         {playerGenerals.map(gen => {

@@ -1869,7 +1869,7 @@ export function processForeignInvestments({
 
 /**
  * 处理外资建筑自动升级
- * 外资企业会自动升级在玩家国的建筑（类似本国业主和官员的升级逻辑）
+ * 外资企业会自动升级在玩家国的建筑（类似本国业主和名流的升级逻辑）
  * 
  * @param {Object} params - 参数
  * @returns {Object} - { updatedInvestments, upgrades, logs }

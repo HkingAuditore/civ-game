@@ -1,5 +1,5 @@
 /**
- * 内阁协同度显示组件
+ * 班底协同度显示组件
  * 显示协同度进度条、班底分布和主导状态
  */
 
@@ -157,7 +157,7 @@ const SynergyEffects = ({ effects }) => {
 };
 
 /**
- * 内阁协同度面板
+ * 班底协同度面板
  */
 export const CabinetSynergyDisplay = ({
     officials = [],
@@ -174,7 +174,7 @@ export const CabinetSynergyDisplay = ({
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <Icon name="Scale" size={16} className="text-purple-400" />
-                    <span className="text-sm font-bold text-gray-200">内阁协同</span>
+                    <span className="text-sm font-bold text-gray-200">班底协同</span>
                 </div>
                 {effects.ideologicalDrift && (
                     <span className="text-xs text-amber-400 flex items-center gap-1">

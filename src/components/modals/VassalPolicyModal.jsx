@@ -242,10 +242,10 @@ const TRADE_POLICY_OPTIONS = [
 const CONTROL_MEASURES = [
     {
         id: 'governor',
-        title: '派遣总督',
+        title: '派遣总管',
         icon: 'UserCheck',
-        description: '派遣一名官员担任总督管理附庸内政',
-        effects: '效果基于官员能力',
+        description: '请一位名流坐镇，打理属地事务',
+        effects: '效果看名流的本事',
         effectColor: 'text-blue-400',
         requiresOfficial: true,
     },
@@ -302,13 +302,13 @@ const OfficialSelector = memo(({
 
     return (
         <div className="space-y-2">
-            <label className="text-xs text-gray-400 font-body">选择总督官员</label>
+            <label className="text-xs text-gray-400 font-body">选请坐镇的名流</label>
             <select
                 value={selectedOfficialId || ''}
                 onChange={(e) => onSelect(e.target.value || null)}
                 className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-sm text-white focus:border-blue-500 focus:outline-none"
             >
-                <option value="">-- 选择官员 --</option>
+                <option value="">-- 选请名流 --</option>
                 {availableOfficials.map(official => (
                     <option key={official.id} value={official.id}>
                         {official.name} (威望:{official.stats?.prestige ?? official.prestige ?? 50} 忠诚:{official.loyalty || 50})
@@ -319,7 +319,7 @@ const OfficialSelector = memo(({
             {selectedOfficial && effectiveness && (
                 <div className="bg-gray-900/50 rounded p-2 space-y-1">
                     <div className="flex items-center justify-between text-xs">
-                        <span className="text-gray-400">官员</span>
+                        <span className="text-gray-400">名流</span>
                         <span className="text-white font-medium">{effectiveness.officialName}</span>
                     </div>
                     <div className="flex items-center justify-between text-xs">
@@ -339,7 +339,7 @@ const OfficialSelector = memo(({
                     {effectiveness.loyaltyRisk && (
                         <div className="flex items-center gap-1 text-xs text-yellow-400 mt-1">
                             <Icon name="AlertTriangle" size={10} />
-                            <span>警告: 低忠诚度官员可能引发问题</span>
+                            <span>提醒：人情淡的名流容易生事</span>
                         </div>
                     )}
                 </div>
@@ -348,7 +348,7 @@ const OfficialSelector = memo(({
             {availableOfficials.length === 0 && (
                 <div className="text-xs text-yellow-400 flex items-center gap-1">
                     <Icon name="AlertCircle" size={12} />
-                    <span>没有可用的官员，请先招募官员</span>
+                    <span>暂无可请的名流，先去延请几位</span>
                 </div>
             )}
         </div>
@@ -695,7 +695,7 @@ const VassalPolicyModalComponent = ({
                             )}
                         </h3>
                         <p className="text-xs text-gray-500 mb-2">
-                            成本基于附庸GDP动态计算：基础成本 + 附庸GDP × 比例系数（总督另含威望成本）
+                            成本基于附庸GDP动态计算：基础成本 + 附庸GDP × 比例系数（总管另含威望成本）
                         </p>
                         <div className="grid grid-cols-1 gap-3">
                             {CONTROL_MEASURES.map(measure => {

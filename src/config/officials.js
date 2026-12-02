@@ -1,6 +1,6 @@
 /**
- * 官员系统配置
- * 定义官员效果、姓名库及生成逻辑
+ * 名流系统配置
+ * 定义名流效果、姓名库及生成逻辑
  */
 
 import { STRATA } from './strata.js';
@@ -76,7 +76,7 @@ export const OFFICIAL_EFFECT_TYPES = {
     building_cost_reduction: {
         type: 'buildingCostMod',
         category: 'economy',
-        valueRange: [-0.15, -0.05], // nerf: 削弱至原来的约40%，防止多官员叠加过强
+        valueRange: [-0.15, -0.05], // nerf: 削弱至原来的约40%，防止多名流叠加过强
         weight: 12,
         costMultiplier: 1.2,
         description: (val) => `建筑成本 ${(val * 100).toFixed(0)}%`,
@@ -308,13 +308,13 @@ export const OFFICIAL_EFFECT_TYPES = {
     },
 };
 
-// 官员模拟节流配置
+// 名流模拟节流配置
 // [DEPRECATED] 此配置已废弃，不再使用批处理机制
 // 原因：
 // 1. 建筑生产、工资发放、盈利都是每个Tick更新的
-// 2. 官员的收入（薪水、产业收益）和支出（消费、奉献）应该实时计算
+// 2. 名流的收入（薪水、产业收益）和支出（消费、奉献）应该实时计算
 // 3. 投资决策已有内置冷却时间（INVESTMENT_COOLDOWN=90, UPGRADE_COOLDOWN=60），不会造成性能问题
-// 现在所有官员每个Tick都进行完整计算，确保数据实时性
+// 现在所有名流每个Tick都进行完整计算，确保数据实时性
 export const OFFICIAL_SIM_CONFIG = {
     batchSize: 5, // 已废弃，保留仅为兼容性
 };
@@ -511,8 +511,8 @@ export const calculateEffectStrength = (statValue) => {
 };
 
 /**
- * 根据官员属性生成效果
- * @param {Object} stats - 官员属性 { administrative, military, diplomacy, prestige }
+ * 根据名流属性生成效果
+ * @param {Object} stats - 名流属性 { administrative, military, diplomacy, prestige }
  * @param {number} epoch - 当前时代
  * @param {Object} options - 可选配置
  * @returns {Object} { effects, rawEffects, effectCount, totalCostScore }
@@ -721,7 +721,7 @@ export const LOYALTY_CONFIG = {
 };
 
 // ========== 阶层效果偏好映射 ==========
-// 定义每个群体出身的官员更倾向于生成哪些效果类型
+// 定义每个群体出身的名流更倾向于生成哪些效果类型
 // preferredEffects: 偏好的正面效果key列表 (权重翻倍)
 // preferredDrawbacks: 偏好的负面效果key列表 (权重翻倍)
 // preferredTargets: 偏好的目标 (建筑/资源/阶层) - 如果效果有targets，优先选择这些
@@ -1169,7 +1169,7 @@ const pickWeightedRandom = (weights) => {
 /**
  * 辅助函数：生成单个效果
  * @param {boolean} isDrawback - 是否生成负面效果
- * @param {string} sourceStratum - 官员出身阶层（用于偏好加权）
+ * @param {string} sourceStratum - 名流出身阶层（用于偏好加权）
  * @param {number} epoch - 当前时代（用于缩放效果数值）
  */
 const generateEffect = (isDrawback = false, sourceStratum = null, epoch = 1) => {
@@ -1236,13 +1236,13 @@ const generateEffect = (isDrawback = false, sourceStratum = null, epoch = 1) => 
 };
 
 /**
- * 生成随机官员
+ * 生成随机名流
  * @param {number} epoch - 当前时代
  * @param {Object} popStructure - 当前人口结构 { stratumKey: population }
  * @param {Object} classInfluence - 当前影响力占比 { stratumKey: influencePercent }
  * @param {Object} market - 当前市场数据（包含 prices 等信息）
  * @param {Object} rates - 当前资源速率（用于估算规模）
- * @returns {Object} 官员对象
+ * @returns {Object} 名流对象
  */
 const PERCENT_EFFECT_TYPES = new Set([
     'buildings',
@@ -1429,9 +1429,9 @@ export const generateRandomOfficial = (epoch, popStructure = {}, classInfluence 
     // 1. 基本信息
     const name = generateName(epoch);
 
-    // 可作为官员出身的阶层列表
+    // 可作为名流出身的阶层列表
     const eligibleStrata = [
-        'peasant', 'worker', // 新增：下层也能出官员
+        'peasant', 'worker', // 新增：下层也能出名流
         'scribe', 'merchant', 'cleric', 'landowner',
         'engineer', 'artisan', 'soldier', 'navigator', 'capitalist'
     ];
@@ -1456,7 +1456,7 @@ export const generateRandomOfficial = (epoch, popStructure = {}, classInfluence 
     }
 
     // 第二轮：归一化后按比例混合
-    // 影响力占60%，人口占40%——有影响力的阶层更容易出官员，但人口大的阶层也有可观概率
+    // 影响力占60%，人口占40%——有影响力的阶层更容易出名流，但人口大的阶层也有可观概率
     const INFLUENCE_RATIO = 0.6;
     const POP_RATIO = 0.4;
 
@@ -1591,11 +1591,11 @@ export const generateRandomOfficial = (epoch, popStructure = {}, classInfluence 
     // scaledCostScore 范围约 0.125-15，对应基础薪资 20-320
     const baseSalary = 20 + scaledCostScore * 20;
 
-    // 时代加成：让后期官员薪资有更大上限
+    // 时代加成：让后期名流酬金有更大上限
     // epoch 1: 0.8x, epoch 3: 1.1x, epoch 6: 1.55x
     const epochMultiplier = 0.65 + epoch * 0.15;
 
-    // 效果数量加成：多效果官员适当加价，但不要太极端
+    // 效果数量加成：多效果名流适当加价，但不要太极端
     // 1个效果: 1.0x, 3个效果: 1.2x, 5个效果: 1.4x
     const effectCountMultiplier = 1.0 + (effectCount - 1) * 0.1;
 
@@ -1689,7 +1689,7 @@ export const generateRandomOfficial = (epoch, popStructure = {}, classInfluence 
         salary: finalSalary,
         baseSalary: salary, // 保留原始薪资用于参考
         hireDate: null,
-        wealth: 0, // 官员个人财富，初始为0
+        wealth: 0, // 名流个人财富，初始为0
         greed, // 个人贪婪度
         influence: 5 + (salary / 10),
         stratumInfluenceBonus,
@@ -1711,31 +1711,31 @@ export const generateRandomOfficial = (epoch, popStructure = {}, classInfluence 
         stanceConditionText: stanceResult.conditionText,
         stanceActiveEffects: stanceResult.activeEffects,
         stanceUnsatisfiedPenalty: stanceResult.unsatisfiedPenalty,
-        // 逐官员产业政策（默认私产制）
+        // 逐名流产业政策（默认私产制）
         propertyPolicy: 'private',
         lastPolicyChangeDay: -999,
     };
 };
 
 // ========== 产业政策配置 ==========
-// 逐官员产业管理模式：每个官员可独立设置为以下三种之一
+// 逐名流产业管理模式：每个名流可独立设置为以下三种之一
 // 通过 official.propertyPolicy 字段指定（默认 'private'）
 export const PROPERTY_POLICY_CONFIG = {
     private: {
         id: 'private',
         name: '私产制',
-        description: '官员可自由置办产业，利润归个人所有',
+        description: '名流可自由置办产业，收益归自己',
         salaryMultiplier: 1.0,      // 薪资倍率
         investmentAllowed: true,     // 是否允许投资
         profitToState: 0,           // 利润归国比例
         corruptionBase: 0,          // 基础腐败率（通过FINANCIAL_STATUS现有机制）
         loyaltyMod: { financialWeight: 1.5 },  // 财务因素对忠诚度影响加权
-        switchCooldown: 90,         // 该官员切换政策后的冷却天数
+        switchCooldown: 90,         // 该名流切换政策后的冷却天数
     },
     high_salary: {
         id: 'high_salary',
         name: '高薪养廉',
-        description: '禁止官员置办产业，以高薪补偿',
+        description: '不许名流置办产业，另给厚酬',
         salaryMultiplier: 1.6,
         investmentAllowed: false,
         profitToState: 0,
@@ -1746,9 +1746,9 @@ export const PROPERTY_POLICY_CONFIG = {
     state_managed: {
         id: 'state_managed',
         name: '代经营制',
-        description: '官员代为经营国有产业，按能力获取管理费',
+        description: '名流代管公家产业，按本事取酬',
         salaryMultiplier: 1.0,
-        investmentAllowed: true,    // 国库出资，官员经营
+        investmentAllowed: true,    // 国库出资，名流经营
         profitToState: 1.0,        // 利润全归国库（减去管理费和腐败）
         corruptionBase: 0.02,      // 代经营有基础腐败
         loyaltyMod: { administrativeWeight: 1.5 },
@@ -1756,28 +1756,28 @@ export const PROPERTY_POLICY_CONFIG = {
     },
 };
 
-// 单个官员产业政策切换时的政治后果配置
-// loyaltyPenalty 仅影响当事官员本人
+// 单个名流产业政策切换时的政治后果配置
+// loyaltyPenalty 仅影响当事名流本人
 export const POLICY_TRANSITION_EFFECTS = {
     // 从私产制切换到其他模式
     from_private: {
         to_high_salary: {
-            loyaltyPenalty: -15,      // 当事官员忠诚度惩罚
-            rightLoyaltyExtra: -10,   // 进取官员额外惩罚
+            loyaltyPenalty: -15,      // 当事名流忠诚度惩罚
+            rightLoyaltyExtra: -10,   // 进取名流额外惩罚
             confiscationOptions: ['compensate', 'force'], // 没收方式
             compensateRate: 0.5,      // 补偿价格 = 购入价 * 50%
         },
         to_state_managed: {
             loyaltyPenalty: -8,
             rightLoyaltyExtra: -5,
-            // 产业产权转为STATE，官员改为代管人
+            // 产业产权转为STATE，名流改为代管人
         },
     },
     // 从高薪养廉切换
     from_high_salary: {
         to_private: {
             loyaltyPenalty: -5,
-            leftLoyaltyExtra: -10,    // 普惠官员额外惩罚
+            leftLoyaltyExtra: -10,    // 普惠名流额外惩罚
         },
         to_state_managed: {
             loyaltyPenalty: -3,
@@ -1796,7 +1796,7 @@ export const POLICY_TRANSITION_EFFECTS = {
 };
 
 /**
- * 重新计算官员俸禄 (用于存档兼容或调整)
+ * 重新计算名流酬金 (用于存档兼容或调整)
  */
 export const calculateOfficialSalary = (official, epoch) => {
     return official.salary; // 暂直接返回，如需动态重算可在此实现

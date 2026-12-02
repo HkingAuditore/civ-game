@@ -193,7 +193,7 @@ export const CLASS_CONFLICT_EVENTS = [
     name: '土地改革的呼声',
     icon: 'Map',
     image: null,
-    description: '一位年轻而理想主义的官员在议会上慷慨陈词："大地主们圈占了祖先的土地，而真正耕种的人却无立锥之地！我提议限制每户土地上限，将多余的分给无地者。"此言一出，议会炸开了锅。',
+    description: '一位年轻而理想主义的名流在议会上慷慨陈词："大地主们圈占了祖先的土地，而真正耕种的人却无立锥之地！我提议限制每户土地上限，将多余的分给无地者。"此言一出，议会炸开了锅。',
     triggerConditions: {
       minEpoch: 2,
       classConditions: {
@@ -1283,7 +1283,7 @@ export const CLASS_CONFLICT_EVENTS = [
       {
         id: 'cootp_movement',
         text: '收编这股力量',
-        description: '任命一些温和派学者为官员，削弱运动的锋芒。',
+        description: '延请几位温和派学者共事，把风头压一压。',
         effects: {
           resourcePercent: {
             silver: -0.02,
@@ -1619,7 +1619,7 @@ export const CLASS_CONFLICT_EVENTS = [
     name: '鸦片贸易危机',
     icon: 'AlertTriangle',
     image: null,
-    description: '外国商人大量走私成瘾性药物进入国内，换取你的白银。官员们争论不休：一派主张严禁，"烟毒害人，必须铲除！"另一派警告说强硬措施可能引发与强大外邦的战争。',
+    description: '外国商人大量走私成瘾性药物进入国内，换取你的白银。名流们争论不休：一派主张严禁，"烟毒害人，必须铲除！"另一派警告说强硬措施可能引发与强大外邦的战争。',
     triggerConditions: {
       minEpoch: 5,
       classConditions: {
@@ -1784,10 +1784,10 @@ export const CLASS_CONFLICT_EVENTS = [
   // --- Political: Reformer vs Conservative ---
   {
     id: 'court_faction_war',
-    name: '朝廷党争',
+    name: '主家内争',
     icon: 'Users',
     image: null,
-    description: '朝廷中形成了尖锐对立的两派：改革派主张学习外国先进制度，"不变法必亡国！"保守派则坚持祖宗之法不可变，"祖宗自有制度，何须效法蛮夷？"双方互相攻讦，政务几乎瘫痪。',
+    description: '主家中形成了尖锐对立的两派：改革派主张学习外国先进制度，"不变法必亡国！"保守派则坚持祖宗之法不可变，"祖宗自有制度，何须效法蛮夷？"双方互相攻讦，事务几乎瘫痪。',
     triggerConditions: {
       minEpoch: 5,
       classConditions: {
@@ -2394,7 +2394,7 @@ export const CLASS_CONFLICT_EVENTS = [
       {
         id: 'cut_spending',
         text: '削减开支',
-        description: '勒紧裤腰带，裁减官员和军队。',
+        description: '勒紧裤腰带，少请几位名流、缩减护队。',
         effects: {
           resourcePercent: {
             silver: 0.02,
@@ -2570,7 +2570,7 @@ export const CLASS_CONFLICT_EVENTS = [
     name: '继承权之争',
     icon: 'Crown',
     image: null,
-    description: '你的两个孩子都声称自己是合法继承人。长子有传统和法律支持，但名声不佳；幼子更受欢迎和有能力，但按照长子继承制没有资格。朝廷分裂成两派，各自支持一方。',
+    description: '你的两个孩子都声称自己是合法继承人。长子有传统和法律支持，但名声不佳；幼子更受欢迎和有能力，但按照长子继承制没有资格。主家分裂成两派，各自支持一方。',
     triggerConditions: {
       minEpoch: 2,
       minStability: 40,
@@ -2711,7 +2711,7 @@ export const CLASS_CONFLICT_EVENTS = [
     name: '行会腐败案',
     icon: 'Briefcase',
     image: null,
-    description: '有人揭发铁匠行会的会长贪污会费、垄断原料、排挤竞争者。普通工匠要求彻查，但会长是有势力的人物，与多位官员有密切关系。',
+    description: '有人揭发铁匠行会的会长贪污会费、垄断原料、排挤竞争者。普通工匠要求彻查，但会长是有势力的人物，与多位名流有密切关系。',
     triggerConditions: {
       minEpoch: 3,
       classConditions: {
@@ -3043,7 +3043,7 @@ export const CLASS_CONFLICT_EVENTS = [
     name: '新闻自由之争',
     icon: 'Newspaper',
     image: null,
-    description: '一份报纸刊登了揭露政府腐败的调查报道，引发轩然大波。涉事官员要求查封报社、逮捕编辑；记者和学者则高呼"真相不能被压制！"。这场争论已经超越了个案，变成了关于新闻自由的原则之争。',
+    description: '一份报纸刊登了揭露政府腐败的调查报道，引发轩然大波。涉事名流要求查封报社、逮捕编辑；记者和学者则高呼"真相不能被压制！"。这场争论已经超越了个案，变成了关于新闻自由的原则之争。',
     triggerConditions: {
       minEpoch: 5,
       classConditions: {

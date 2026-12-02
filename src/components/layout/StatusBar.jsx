@@ -20,7 +20,7 @@ export const StatusBar = React.memo(({
     tradeStats = { tradeTax: 0, tradeRouteTax: 0 },
     armyFoodNeed,
     silverUpkeepPerDay = 0, // 新增：从 App.jsx 传入的实际军费
-    officialSalaryPerDay = 0, // 新增：官员薪水（planned/nominal)
+    officialSalaryPerDay = 0, // 新增：名流薪水（planned/nominal)
     playerInstallmentPayment = null,
     activeEventEffects = {},
     onResourceDetailClick,
@@ -52,7 +52,7 @@ export const StatusBar = React.memo(({
         '军队维护支出（部分支付）': '军饷维护',
         expense_army_maintenance: '军饷维护',
         expense_army_maintenance_partial: '军饷维护',
-        official_salary: '官员薪俸',
+        official_salary: '名流酬金',
         forced_subsidy: '强制补贴',
         treaty_maintenance: '条约维护费',
         organization_membership_fee: '组织会费',
@@ -73,7 +73,7 @@ export const StatusBar = React.memo(({
         diplomatic_gift: '外交送礼',
         ai_request_payment: '外交索要',
         ally_gift: '盟友送礼',
-        politics_spend_silver: '政务支出',
+        politics_spend_silver: '事务支出',
         decree_enact_cost: '政令支出',
         strategic_action_cost: '策略行动支出',
         foreign_investment_tax: '外资奉献',
@@ -99,7 +99,7 @@ export const StatusBar = React.memo(({
         tariffsubsidy: '商路奉献补贴',
         traderoutetax: '商路奉献收入',
         foreigninvestmenttax: '外资奉献',
-        salary: '官员薪俸',
+        salary: '名流酬金',
         NEGATIVE_SALARY: '议罪银',
         militaryPay: '军饷维护',
         maintenance: '维护费',
@@ -653,7 +653,7 @@ export const StatusBar = React.memo(({
                                                             </div>
                                                             {officialSalaryPerDay > 0 && (
                                                                 <div className="stat-item-compact">
-                                                                    <span className="text-ancient-stone">官员薪俸</span>
+                                                                    <span className="text-ancient-stone">名流酬金</span>
                                                                     <span className="text-red-300 font-mono">-{formatNumberShortCN(actualOfficialSalaryPaid, { decimals: 1 })}</span>
                                                                 </div>
                                                             )}

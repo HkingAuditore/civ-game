@@ -183,7 +183,7 @@ export const TECHS = [
     {
         id: 'early_administration',
         name: "早期行政",
-        desc: "解锁官署，建立初步的奉献与民政管理体系。启用官员系统，官员容量 +2。",
+        desc: "解锁管事房，建立初步的奉献与民政管理体系。启用名流系统，名流容量 +2。",
         cost: { science: 880 },
         epoch: 1,
         prerequisites: ['bronze_working'],

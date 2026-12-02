@@ -377,12 +377,12 @@ function GameApp({ gameState }) {
         } catch (_) { /* ignore */ }
     }, []);
 
-    // 官员超编检测状态
+    // 名流超编检测状态
     const [showOfficialOverstaffModal, setShowOfficialOverstaffModal] = useState(false);
     const prevCapacityRef = useRef(null);
     const overstaffModalShownRef = useRef(false); // Track if modal has been shown to prevent re-triggering
 
-    // 检测官员超编情况
+    // 检测名流超编情况
     // [FIX] Remove isPaused and showOfficialOverstaffModal from deps to prevent infinite loop
     useEffect(() => {
         const currentCapacity = gameState.officialCapacity ?? 2;
@@ -397,7 +397,7 @@ function GameApp({ gameState }) {
 
         // 检测容量是否减少导致超编
         if (officialCount > currentCapacity && currentCapacity < prevCapacityRef.current) {
-            // 容量减少且官员超编，且尚未显示弹窗
+            // 容量减少且名流超编，且尚未显示弹窗
             if (!overstaffModalShownRef.current) {
                 overstaffModalShownRef.current = true;
                 setShowOfficialOverstaffModal(true);
@@ -409,7 +409,7 @@ function GameApp({ gameState }) {
         prevCapacityRef.current = currentCapacity;
     }, [gameState.officialCapacity, gameState.officials, gameState.setIsPaused]);
 
-    // 处理官员超编解雇
+    // 处理名流超编解雇
     const handleOfficialOverstaffFire = useCallback((officialId) => {
         if (actions.fireExistingOfficial) {
             actions.fireExistingOfficial(officialId);
@@ -893,7 +893,7 @@ function GameApp({ gameState }) {
     // 触发场景：异常崩溃、HMR、AI 军团清理流程异常等可能让 general.assignedCorpsId
     // 指向已不存在的军团；同理 corps.generalId 也可能指向已被解除/兼任失效的将领。
     // 这种孤立引用会让“将领已被指派”逻辑成立，从而在军团面板中无法重新指派、
-    // 并阻止官员面板上的解雇操作。这里在状态层一次性修正。
+    // 并阻止名流面板上的解雇操作。这里在状态层一次性修正。
     useEffect(() => {
         const generals = gameState.generals;
         const militaryCorps = gameState.militaryCorps;
@@ -1228,7 +1228,7 @@ function GameApp({ gameState }) {
         ? gameState.activeEventEffects.forcedSubsidy.reduce((sum, s) => sum + (s.dailyAmount || 0), 0)
         : 0;
 
-    // 计算官员薪水支出
+    // 计算名流薪水支出
     const officialSalaryPerDay = calculateTotalDailySalary(gameState.officials || []);
 
     // [FIX] 使用simulation返回的完整军队维护成本，包含资源购买、时代加成、规模惩罚
@@ -1909,8 +1909,8 @@ function GameApp({ gameState }) {
                                                     }), { reason: 'politics_spend_silver', meta: { amount } });
                                                 }}
 
-                                                // 官员系统 props
-                                                // 官员系统 props
+                                                // 名流系统 props
+                                                // 名流系统 props
                                                 officials={gameState.officials}
                                                 candidates={gameState.officialCandidates}
                                                 capacity={(() => {
@@ -1975,7 +1975,7 @@ function GameApp({ gameState }) {
                                                     polityEffects: gameState.polityEffects,
                                                 }}
 
-                                                // 内阁协同系统 props
+                                                // 班底协同系统 props
                                                 classWealth={gameState.classWealth}
                                                 activeDecrees={gameState.activeDecrees}
                                                 decreeCooldowns={gameState.decreeCooldowns}
@@ -2581,7 +2581,7 @@ function GameApp({ gameState }) {
                 onClose={() => setIsWikiOpen(false)}
             />
 
-            {/* 官员超编强制解雇弹窗 */}
+            {/* 名流超编强制解雇弹窗 */}
             {showOfficialOverstaffModal && (
                 <OfficialOverstaffModal
                     officials={gameState.officials}

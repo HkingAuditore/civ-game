@@ -93,7 +93,7 @@ const EFFECT_NAMES = {
 };
 
 /**
- * 单个官员卡片组件 - 左右两栏布局
+ * 单个名流卡片组件 - 左右两栏布局
  */
 const OfficialCardInner = ({
     official,
@@ -116,7 +116,7 @@ const OfficialCardInner = ({
     // Check if this official is serving as a general
     const linkedGeneral = generals.find(g => g.officialId === official.id);
     // 仅当将领指派到一个仍然存在的军团，才算“领军中”；
-    // 防止因状态错乱导致 assignedCorpsId 指向已不存在的军团而无法解雇官员。
+    // 防止因状态错乱导致 assignedCorpsId 指向已不存在的军团而无法请退名流。
     const isLeadingCorps = !!(
         linkedGeneral?.assignedCorpsId &&
         (militaryCorps || []).some((corps) => corps?.id === linkedGeneral.assignedCorpsId)
@@ -491,7 +491,7 @@ const OfficialCardInner = ({
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     if (isLeadingCorps) {
-                                        alert('该官员正在领军中，请先在军团面板卸任将领后再解雇。');
+                                        alert('这位名流正在领队，请先在军团面板卸下领队之职，再行请退。');
                                         return;
                                     }
                                     onAction(official.id);
@@ -634,7 +634,7 @@ const OfficialCardInner = ({
                             </div>
                         )}
 
-                        {/* 忠诚度显示 - 仅在任官员显示 */}
+                        {/* 忠诚度显示 - 仅在册名流显示 */}
                         {!isCandidate && (
                             <div className="mt-1 w-full flex flex-col items-end">
                                 <div className="flex items-center gap-1 mb-0.5">
@@ -708,11 +708,11 @@ const OfficialCardInner = ({
 
             {/* 左右两栏布局 */}
             <div className={`grid ${COMPLIANCE_FLAGS.hideOfficialStance ? 'grid-cols-1' : 'grid-cols-2'} gap-2 min-h-[80px]`}>
-                {/* 左栏: 官员效果 */}
+                {/* 左栏: 名流效果 */}
                 <div className={COMPLIANCE_FLAGS.hideOfficialStance ? '' : 'border-r border-gray-700/30 pr-2'}>
                     <div className="text-xs text-gray-500 uppercase tracking-wider mb-1 flex items-center gap-1">
                         <Icon name="Zap" size={10} />
-                        官员能力
+                        名流本事
                     </div>
                     <div className="space-y-0.5">
                         {official.stratumInfluenceBonus > 0 && (
@@ -760,14 +760,14 @@ const OfficialCardInner = ({
                                     {official.stanceConditionText || '无'}
                                 </div>
                             </div>
-                            {/* 满足效果 - 使用官员独特的随机化效果 */}
+                            {/* 满足效果 - 使用名流独特的随机化效果 */}
                             {official.stanceActiveEffects && Object.keys(official.stanceActiveEffects).length > 0 && (
                                 <div className="mb-0.5">
                                     <span className="text-xs text-green-500 uppercase">满足时:</span>
                                     {renderStanceEffects(official.stanceActiveEffects, true)}
                                 </div>
                             )}
-                            {/* 不满足惩罚 - 使用官员独特的随机化惩罚 */}
+                            {/* 不满足惩罚 - 使用名流独特的随机化惩罚 */}
                             {official.stanceUnsatisfiedPenalty && Object.keys(official.stanceUnsatisfiedPenalty).length > 0 && (
                                 <div>
                                     <span className="text-xs text-red-500 uppercase">未满足:</span>
@@ -879,7 +879,7 @@ const OfficialCardInner = ({
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     if (isLeadingCorps) {
-                                        alert('该官员正在领军中，请先在军团面板卸任将领后再解雇。');
+                                        alert('这位名流正在领队，请先在军团面板卸下领队之职，再行请退。');
                                         return;
                                     }
                                     onAction(official.id);

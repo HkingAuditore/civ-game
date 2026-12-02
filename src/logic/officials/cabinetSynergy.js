@@ -1,6 +1,6 @@
 /**
- * 内阁协同度与意识形态主导系统
- * 处理官员班底平衡、效率修正和特殊玩法面板
+ * 班底协同度与意识形态主导系统
+ * 处理名流班底平衡、效率修正和特殊玩法面板
  */
 
 import { POLITICAL_STANCES } from '../../config/politicalStances';
@@ -96,7 +96,7 @@ export const getCentristCabinetDecrees = (currentDecrees = []) => {
 // ========== 常量定义 ==========
 
 // 主导触发阈值
-export const DOMINANCE_THRESHOLD = 0.6; // 60% 官员为同一班底
+export const DOMINANCE_THRESHOLD = 0.6; // 60% 名流为同一班底
 export const SYNERGY_DOMINANCE_THRESHOLD = 0.5; // 协同度高时的班底阈值
 
 // 协同度区间效果
@@ -106,7 +106,7 @@ export const SYNERGY_EFFECTS = {
         adminEfficiency: -0.15,
         stability: -0.05,
         organizationGrowth: 0.20,
-        label: '内阁分裂',
+        label: '班底分裂',
         color: 'text-red-400',
     },
     diverse: { // 30-50
@@ -295,8 +295,8 @@ export const REFORM_DECREES = {
 // ========== 核心计算函数 ==========
 
 /**
- * 获取官员的性情底色
- * @param {Object} official - 官员对象
+ * 获取名流的性情底色
+ * @param {Object} official - 名流对象
  * @returns {string} 'left' | 'center' | 'right'
  */
 export const getOfficialSpectrum = (official) => {
@@ -306,8 +306,8 @@ export const getOfficialSpectrum = (official) => {
 };
 
 /**
- * 计算内阁协同度
- * @param {Array} officials - 在任官员列表
+ * 计算班底协同度
+ * @param {Array} officials - 在册名流列表
  * @returns {Object} { synergy, distribution, level }
  */
 export const calculateCabinetSynergy = (officials) => {
@@ -347,12 +347,12 @@ export const calculateCabinetSynergy = (officials) => {
 
 // 主导系统需要的最低条件
 export const DOMINANCE_MIN_EPOCH = 5; // 启蒙时代
-export const DOMINANCE_MIN_OFFICIAL_RATIO = 0.5; // 官员数量需达到编制的50%
+export const DOMINANCE_MIN_OFFICIAL_RATIO = 0.5; // 名流人数需达到编制的50%
 
 /**
  * 获取主导班底
- * @param {Array} officials - 在任官员列表
- * @param {number} capacity - 官员编制容量
+ * @param {Array} officials - 在册名流列表
+ * @param {number} capacity - 名流人数上限
  * @param {number} epoch - 当前时代
  * @returns {Object|null} { faction, percentage, effects } 或 null 如果没有主导
  */
@@ -381,7 +381,7 @@ export const getCabinetDominance = (officials, capacity = 3, epoch = 0) => {
         return null;
     }
 
-    // 前置条件2: 官员数量至少达到编制的一半
+    // 前置条件2: 名流人数至少达到编制的一半
     const minRequired = Math.ceil(capacity * DOMINANCE_MIN_OFFICIAL_RATIO);
     debugInfo.capacityMet = officials.length >= minRequired;
     if (!debugInfo.capacityMet) {
@@ -443,9 +443,9 @@ export const getSynergyEffects = (synergy) => {
 };
 
 /**
- * 获取内阁综合效果（协同度 + 主导班底）
- * @param {Array} officials - 在任官员列表
- * @param {number} capacity - 官员编制容量
+ * 获取班底综合效果（协同度 + 主导班底）
+ * @param {Array} officials - 在册名流列表
+ * @param {number} capacity - 名流人数上限
  * @param {number} epoch - 当前时代
  * @returns {Object} 综合效果
  */
@@ -642,7 +642,7 @@ export const getActiveDecreeEffects = (activeDecrees) => {
 
 /**
  * 处理每日意识形态漂移
- * @param {Object} cabinetEffects - 内阁效果
+ * @param {Object} cabinetEffects - 班底效果
  * @param {Object} classInfluence - 当前阶层影响力
  * @returns {Object} { influenceChanges, approvalChanges, driftActive }
  */

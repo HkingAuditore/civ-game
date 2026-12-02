@@ -1,6 +1,6 @@
 /**
  * 做事主张配置
- * 定义官员的做事倾向、议题和效果触发条件
+ * 定义名流的做事倾向、议题和效果触发条件
  * 注意：条件数值在分配主张时动态生成
  */
 
@@ -545,7 +545,7 @@ const STANCE_TEMPLATES = {
         stratumWeights: { artisan: 2.5, worker: 2.0, engineer: 1.5 },
         activeEffects: {
             industryBonus: 0.12,
-            buildingCostMod: -0.04, // nerf: 削弱官员建筑成本效果
+            buildingCostMod: -0.04, // nerf: 削弱名流建筑成本效果
             productionInputCost: { sawmill: -0.15, brickworks: -0.15, metallurgy_workshop: -0.18 }
         },
         unsatisfiedPenalty: { approval: { artisan: -2 } },
@@ -652,7 +652,7 @@ const STANCE_TEMPLATES = {
         conditionTypes: ['coalition_size_below', 'legitimacy_above'],
         preferredStrata: ['official', 'landowner'],
         stratumWeights: { official: 2.0 },
-        activeEffects: { taxEfficiency: 0.15, buildingCostMod: -0.06 }, // nerf: 削弱官员建筑成本效果
+        activeEffects: { taxEfficiency: 0.15, buildingCostMod: -0.06 }, // nerf: 削弱名流建筑成本效果
         unsatisfiedPenalty: {},
     },
 
@@ -717,7 +717,7 @@ const STANCE_TEMPLATES = {
         conditionTypes: ['coalition_size_below', 'legitimacy_above', 'stability_above'],
         preferredStrata: ['official', 'scribe', 'engineer'],
         stratumWeights: { official: 2.0, scribe: 2.0, engineer: 1.5 },
-        activeEffects: { researchSpeed: 0.18, buildingCostMod: -0.04 }, // nerf: 削弱官员建筑成本效果
+        activeEffects: { researchSpeed: 0.18, buildingCostMod: -0.04 }, // nerf: 削弱名流建筑成本效果
         unsatisfiedPenalty: {},
     },
     conservatism: {
@@ -952,8 +952,8 @@ export function getAvailableStances(epoch) {
 }
 
 /**
- * 为官员生成带动态条件的做事主张
- * @param {string} sourceStratum - 官员出身阶层
+ * 为名流生成带动态条件的做事主张
+ * @param {string} sourceStratum - 名流出身阶层
  * @param {number} epoch - 当前时代
  * @param {Object} market - 当前市场数据（包含 prices 等信息）
  * @returns {Object} { stanceId, conditionParams, conditionText }
@@ -1145,7 +1145,7 @@ export function assignPoliticalStance(sourceStratum, epoch, market = null) {
     // 合成条件文本
     const conditionText = conditions.map(c => c.text).join(' 且 ');
 
-    // === 为该官员随机化效果（基于主张模板，加减20%浮动） ===
+    // === 为该名流随机化效果（基于主张模板，加减20%浮动） ===
     const randomizeEffectValue = (value) => {
         if (typeof value !== 'number') return value;
         // 在 0.8 ~ 1.2 之间浮动
@@ -1170,7 +1170,7 @@ export function assignPoliticalStance(sourceStratum, epoch, market = null) {
         return result;
     };
 
-    // 生成该官员独特的效果
+    // 生成该名流独特的效果
     const activeEffects = randomizeEffects(stance.activeEffects);
     const unsatisfiedPenalty = randomizeEffects(stance.unsatisfiedPenalty);
 

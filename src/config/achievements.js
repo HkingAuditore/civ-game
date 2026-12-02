@@ -242,7 +242,7 @@ export const ACHIEVEMENTS = [
     },
     {
         id: 'merchant_prince',
-        name: '威尼斯总督也要眼红',
+        name: '威尼斯商贾也要眼红',
         description: '商路繁盛且奉献充足',
         icon: 'Coins',
         condition: { type: 'merchant_prince', target: 4 },

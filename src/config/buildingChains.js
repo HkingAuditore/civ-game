@@ -243,11 +243,11 @@ export const BUILDING_CHAINS = {
 
     // ========== 行政建筑 ==========
 
-    // 行政链：官署 → 市政厅
+    // 行政链：管事房 → 市政厅
     administration_chain: {
         name: '行政机构',
         icon: 'Scale',
-        primaryOutput: null, // 提供官员岗位
+        primaryOutput: null, // 提供名流席位
         buildings: ['magistrate_office', 'town_hall'],
     },
 };

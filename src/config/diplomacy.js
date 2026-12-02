@@ -720,7 +720,7 @@ export const INDEPENDENCE_CONFIG = {
     // 控制手段效果 (REVAMPED - 成本基于GDP计算，而非累积财富)
     // 注意：调用 calculateControlMeasureCost 时现在应传入 GDP 而非 wealth
     controlMeasures: {
-        governor: {             // 派遣总督
+        governor: {             // 派遣总管
             baseCost: 0.5,        // Base daily cost (降低)
             wealthScalingFactor: 0.00001,  // 0.001% of vassal GDP per day (降低100倍)
             independenceReduction: 0.2,  // Base reduction (modified by official stats)
@@ -771,7 +771,7 @@ export const INDEPENDENCE_CONFIG = {
  *   3. 阶层满意度：低于50%增加独立倾向，高于50%降低
  *   4. 经济状况：富裕增加独立野心，贫穷依赖宗主
  *   5. 朝贡负担：高朝贡率增加独立倾向
- *   6. 控制措施：总督、驻军、经济援助、文化同化可降低独立倾向
+ *   6. 控制措施：总管、驻军、经济援助、文化同化可降低独立倾向
  * 
  * 保留此配置仅为向后兼容
  */

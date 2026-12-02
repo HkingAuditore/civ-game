@@ -6,7 +6,7 @@
 export const TRANSACTION_CATEGORIES = {
     INCOME: {
         WAGE: 'wage',
-        SALARY: 'salary', // 官员薪水
+        SALARY: 'salary', // 名流薪水
         MILITARY_PAY: 'militaryPay', // 军饷
         OWNER_REVENUE: 'ownerRevenue', // 业主经营收入
         SUBSIDY: 'subsidy', // 政府补贴
@@ -42,7 +42,7 @@ export class EconomyLedger {
     constructor(state, helpers) {
         this.resources = state.resources; // 全局资源 (res.silver)
         this.wealth = state.wealth; // 各阶层财富 (wealth[key])
-        this.officials = state.officials; // 官员列表 (独立财富)
+        this.officials = state.officials; // 名流列表 (独立财富)
         this.classFinancialData = state.classFinancialData; // 阶层财务统计
         this.taxBreakdown = state.taxBreakdown; // 奉献统计
         this.silverChangeLog = state.silverChangeLog; // 银币变动日志

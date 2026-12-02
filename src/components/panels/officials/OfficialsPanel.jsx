@@ -40,7 +40,7 @@ export const OfficialsPanel = ({
     onFire,
     onDispose,
     selectionCooldown = 180,
-    // 新增：内阁协同系统相关回调和数据
+    // 新增：班底协同系统相关回调和数据
     epoch = 0, // 当前时代
     popStructure = {},
     classWealth = {},
@@ -233,7 +233,7 @@ export const OfficialsPanel = ({
         return filteredOfficials.slice(start, start + pageSize);
     }, [filteredOfficials, safePage, pageSize]);
 
-    // 统一在父层计算官员做事主张满足状态，避免列表/详情口径不一致和重复计算
+    // 统一在父层计算名流做事主张满足状态，避免列表/详情口径不一致和重复计算
     const stanceSatisfiedByOfficialId = useMemo(() => {
         const result = new Map();
         officials.forEach((official) => {
@@ -242,8 +242,8 @@ export const OfficialsPanel = ({
                 result.set(official.id, null);
                 return;
             }
-            // [FIX] 统一数据源：在任官员优先使用模拟端每帧算好并缓存的 isStanceSatisfied
-            // （它才是真正驱动忠诚度增减的"生效值"）；仅当缺失（候选官员/旧存档）时
+            // [FIX] 统一数据源：在册名流优先使用模拟端每帧算好并缓存的 isStanceSatisfied
+            // （它才是真正驱动忠诚度增减的"生效值"）；仅当缺失（候选名流/旧存档）时
             // 才用 stanceContext 实时计算回退。避免 UI 口径与模拟端口径分歧导致
             // "卡片显示未满足、详情显示已满足"的不一致。
             result.set(
@@ -280,7 +280,7 @@ export const OfficialsPanel = ({
         if (page !== safePage) setPage(safePage);
     }, [page, safePage]);
 
-    // 计算内阁状态（传递 capacity 和 epoch 用于主导判定）
+    // 计算班底状态（传递 capacity 和 epoch 用于主导判定）
     const cabinetStatus = useMemo(() =>
         getCabinetStatus(officials, activeDecrees, capacity, epoch),
         [officials, activeDecrees, capacity, epoch]
@@ -330,10 +330,10 @@ export const OfficialsPanel = ({
                     <div>
                         <h3 className="text-sm font-bold text-gray-100 flex items-center gap-1.5">
                             <Icon name="Users" size={16} className="text-purple-400" />
-                            官员管理
+                            名流事务
                         </h3>
                         <p className="text-xs text-gray-400 mt-0.5 max-w-md leading-snug">
-                            任命官员来管理你的国家事务。高级官员可提供显著加成，但需要支付每日薪俸。
+                            任命名流来管理你的国家事务。高级名流可提供显著加成，但需要支付每日薪俸。
                         </p>
                     </div>
 
@@ -360,13 +360,13 @@ export const OfficialsPanel = ({
                 </div>
             </div>
 
-            {/* 2. 内阁协同度显示 */}
+            {/* 2. 班底协同度显示 */}
             {officials.length > 0 && (
                 <div className="bg-gray-900/40 rounded-lg p-2.5 border border-gray-700/40">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <div className="text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center gap-1.5">
                             <Icon name="BarChart" size={12} className="text-emerald-400" />
-                            官员数据概览
+                            名流一览
                         </div>
                         {overviewStats.lowLoyaltyCount > 0 && (
                             <div className="text-xs px-2 py-1 rounded bg-red-900/40 border border-red-700/40 text-red-300">
@@ -420,7 +420,7 @@ export const OfficialsPanel = ({
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <div className="text-xs font-bold text-gray-300 uppercase tracking-wider flex items-center gap-1.5">
                             <Icon name="Briefcase" size={12} className="text-amber-400" />
-                            部长任命
+                            主事委派
                         </div>
                     
                     </div>
@@ -457,7 +457,7 @@ export const OfficialsPanel = ({
                                 }
                             }
 
-                            // 获取官员的完整属性
+                            // 获取名流的完整属性
                             let statsDisplay = '未任命';
                             if (assigned) {
                                 const prestige = assigned.stats?.prestige ?? assigned.prestige ?? 50;
@@ -601,7 +601,7 @@ export const OfficialsPanel = ({
                             lockMessageParts.push(`需达到${dominanceMinEpochName}后解锁主导效应`);
                         }
                         if (needMoreOfficials) {
-                            lockMessageParts.push(`还需 ${Math.ceil(missingCapacity)} 名官员`);
+                            lockMessageParts.push(`还需 ${Math.ceil(missingCapacity)} 名名流`);
                         }
 
                         return (
@@ -621,7 +621,7 @@ export const OfficialsPanel = ({
                                             <p className="text-xs text-gray-500 mt-0.5">
                                                 {lockMessageParts.length > 0
                                                     ? lockMessageParts.join('，')
-                                                    : '内阁协同度或占比不足'}
+                                                    : '班底协同度或占比不足'}
                                             </p>
                                         </div>
                                     </div>
@@ -690,31 +690,31 @@ export const OfficialsPanel = ({
                 </div>
             )}
 
-            {/* 6. 在任官员列表 */}
+            {/* 6. 在册名流列表 */}
             <div>
                 <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-green-400 display-inline-block"></span>
-                    在任官员
+                    在册名流
                     {officials.length > 0 && onChangeOfficialPolicy && (
                         <button
                             onClick={() => setShowBatchPolicyPanel(v => !v)}
                             className={`ml-auto flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold border transition-all ${showBatchPolicyPanel ? 'bg-amber-900/40 border-amber-500/60 text-amber-200' : 'bg-gray-800/60 border-gray-700/50 text-gray-400 hover:text-gray-200 hover:border-gray-600'}`}
                         >
                             <Icon name="Settings" size={11} />
-                            全局官员设置
+                            全体名流设置
                         </button>
                     )}
                 </h4>
                 {/* 批量产业政策折叠面板 */}
                 {showBatchPolicyPanel && officials.length > 0 && onChangeOfficialPolicy && (
                     <div className="mb-2 bg-gray-900/50 rounded-lg p-3 border border-amber-700/30 animate-fade-in-fast">
-                        <p className="text-xs text-gray-400 mb-2">一键将所有 <span className="text-white font-semibold">{officials.length}</span> 名在任官员的产业政策统一设置为：</p>
+                        <p className="text-xs text-gray-400 mb-2">一键将所有 <span className="text-white font-semibold">{officials.length}</span> 位在册名流的产业安排统一设为：</p>
                         <div className="grid grid-cols-3 gap-2">
                             {Object.entries(PROPERTY_POLICY_CONFIG).map(([key, config]) => (
                                 <button
                                     key={key}
                                     onClick={() => {
-                                        if (window.confirm(`确定将所有 ${officials.length} 名官员的产业政策统一设置为「${config.name}」？`)) {
+                                        if (window.confirm(`确定将所有 ${officials.length} 名名流的产业政策统一设置为「${config.name}」？`)) {
                                             officials.forEach(o => onChangeOfficialPolicy(o.id, key));
                                             setShowBatchPolicyPanel(false);
                                         }
@@ -734,7 +734,7 @@ export const OfficialsPanel = ({
                             <input
                                 value={searchText}
                                 onChange={(event) => setSearchText(event.target.value)}
-                                placeholder="搜索官员"
+                                placeholder="查找名流"
                                 className="w-full bg-gray-900/60 border border-gray-700/60 rounded px-2 py-1 text-xs text-gray-200 focus:outline-none focus:ring-1 focus:ring-emerald-400/40"
                             />
                         </div>
@@ -818,13 +818,13 @@ export const OfficialsPanel = ({
                 {officials.length === 0 ? (
                     <div className="text-center py-6 bg-gray-800/20 rounded-lg border border-dashed border-gray-700 text-gray-500">
                         <Icon name="UserX" size={24} className="mx-auto mb-1.5 opacity-50" />
-                        <p className="text-xs">当前没有在任官员。</p>
+                        <p className="text-xs">目前还没有在册名流。</p>
                         <p className="text-xs opacity-70">雇佣候选人以获得加成。</p>
                     </div>
                 ) : filteredOfficials.length === 0 ? (
                     <div className="text-center py-6 bg-gray-800/20 rounded-lg border border-dashed border-gray-700 text-gray-500">
                         <Icon name="Search" size={24} className="mx-auto mb-1.5 opacity-50" />
-                        <p className="text-xs">没有符合条件的官员</p>
+                        <p className="text-xs">没有合意的名流</p>
                         <p className="text-xs opacity-70">请调整搜索或筛选条件。</p>
                     </div>
                 ) : (
@@ -876,7 +876,7 @@ export const OfficialsPanel = ({
                     <div>
                         <div className="text-xs font-bold text-red-300">国库资金不足</div>
                         <div className="text-xs text-red-400/80">
-                            无法支付全额薪俸，官员效果将降低 50%，直到薪俸补齐为止。
+                            无法支付全额薪俸，名流效果将降低 50%，直到薪俸补齐为止。
                         </div>
                     </div>
                 </div>

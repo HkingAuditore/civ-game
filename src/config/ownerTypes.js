@@ -8,7 +8,7 @@
  */
 export const OWNER_TYPES = {
     STRATUM: 'stratum',    // 本国阶层业主（提供业主岗位）
-    OFFICIAL: 'official',  // 官员私产（不提供业主岗位）
+    OFFICIAL: 'official',  // 名流私产（不提供业主岗位）
     FOREIGN: 'foreign',    // 外资（不提供业主岗位）
     STATE: 'state',        // 国有（不提供业主岗位）
 };
@@ -18,7 +18,7 @@ export const OWNER_TYPES = {
  */
 export const OWNER_TYPE_LABELS = {
     [OWNER_TYPES.STRATUM]: '本国人民',
-    [OWNER_TYPES.OFFICIAL]: '官员私产',
+    [OWNER_TYPES.OFFICIAL]: '名流私产',
     [OWNER_TYPES.FOREIGN]: '外国资本',
     [OWNER_TYPES.STATE]: '国有企业',
 };
@@ -79,7 +79,7 @@ export function calculateEffectiveJobs(building, ownershipList) {
  * 用于向后兼容，从分散的数据源聚合业主信息
  * @param {string} buildingId - 建筑ID
  * @param {number} totalCount - 建筑总数
- * @param {Array} officials - 官员列表
+ * @param {Array} officials - 名流列表
  * @param {Array} foreignInvestments - 外资投资列表
  * @param {Object} building - 建筑配置（用于获取业主阶层）
  * @returns {Array} 业主实例列表
@@ -88,7 +88,7 @@ export function buildOwnershipListFromLegacy(buildingId, totalCount, officials, 
     const ownershipList = [];
     let remainingCount = Math.max(0, Number(totalCount) || 0);
     
-    // 1. 统计官员私产数量（从 _propertySummary 读取）
+    // 1. 统计名流私产数量（从 _propertySummary 读取）
     let officialCount = 0;
     const officialOwners = {}; // { officialId: count }
     (officials || []).forEach(official => {
@@ -107,7 +107,7 @@ export function buildOwnershipListFromLegacy(buildingId, totalCount, officials, 
         ownershipList.push({
             ownerType: OWNER_TYPES.OFFICIAL,
             count: effectiveOfficialCount,
-            details: officialOwners, // 详细信息：哪个官员持有多少
+            details: officialOwners, // 详细信息：哪个名流持有多少
         });
         remainingCount -= effectiveOfficialCount;
     }
@@ -115,7 +115,7 @@ export function buildOwnershipListFromLegacy(buildingId, totalCount, officials, 
     // 2. 统计代经营（国有）建筑数量
     // 优先读取 _managedSummary（新格式），兼容旧 managedBuildings 数组
     let stateCount = 0;
-    const stateManagedBy = {}; // { officialId: count } 哪个官员代管多少
+    const stateManagedBy = {}; // { officialId: count } 哪个名流代管多少
     (officials || []).forEach(official => {
         const managedSummary = official._managedSummary;
         if (managedSummary?.byBuilding?.[buildingId]) {
@@ -140,7 +140,7 @@ export function buildOwnershipListFromLegacy(buildingId, totalCount, officials, 
         ownershipList.push({
             ownerType: OWNER_TYPES.STATE,
             count: effectiveStateCount,
-            details: stateManagedBy, // 详细信息：哪个官员代管多少
+            details: stateManagedBy, // 详细信息：哪个名流代管多少
         });
         remainingCount -= effectiveStateCount;
     }
@@ -242,7 +242,7 @@ export function getOwnerTypeColors(ownerType) {
 
 /**
  * 统计所有代经营建筑数据
- * @param {Array} officials - 官员列表
+ * @param {Array} officials - 名流列表
  * @returns {Object} { totalCount, byBuilding: { buildingId: { count, managers: [...] } } }
  */
 export function getStateManagedBuildingStats(officials) {
@@ -286,7 +286,7 @@ export function getStateManagedBuildingStats(officials) {
  * 获取所有建筑的所有权汇总信息
  * 用于全局统计面板展示
  * @param {Object} buildings - 建筑计数 { buildingId: count }
- * @param {Array} officials - 官员列表
+ * @param {Array} officials - 名流列表
  * @param {Array} foreignInvestments - 外资投资列表
  * @param {Object} buildingConfigs - 建筑配置映射 { buildingId: buildingConfig }
  * @returns {Object} { stratum: totalCount, official: totalCount, state: totalCount, foreign: totalCount }

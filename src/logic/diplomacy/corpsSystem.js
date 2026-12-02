@@ -109,13 +109,13 @@ const STRATUM_TRAIT_MAP = {
 };
 
 /**
- * 基于官员属性的三层特质推导系统
+ * 基于名流属性的三层特质推导系统
  *
  * 第一层：出身底色 — sourceStratum → 基础军事倾向
  * 第二层：能力驱动 — 四维属性阈值触发对应特质
  * 第三层：性格映射 — ambition/greed 极端值塑造指挥风格
  *
- * @param {Object} official - 官员对象
+ * @param {Object} official - 名流对象
  * @param {number} maxTraits - 特质数量上限（由将军等级决定）
  * @returns {string[]} 特质ID数组
  */
@@ -200,8 +200,8 @@ export const generateGeneral = (epoch = 0) => {
 
 /**
  * Create a general from an existing official (bridge to official system)
- * 玩家获取将军的唯一路径：官员兼任将领，不消耗官员
- * 特质由官员的出身阶层+四维属性+个性三层推导
+ * 玩家获取将军的唯一路径：名流兼任将领，不消耗名流
+ * 特质由名流的出身阶层+四维属性+个性三层推导
  *
  * @param {Object} official - Official object with name, sourceStratum, effects, stats, ambition, greed
  * @param {number} epoch - Current epoch
@@ -237,7 +237,7 @@ export const createGeneralFromOfficial = (official, epoch = 0) => {
         experience: 0,
         traits,
         assignedCorpsId: null,
-        officialId: official.id, // 反向链接到官员（兼任关系）
+        officialId: official.id, // 反向链接到名流（兼任关系）
         lastBattleProposalDay: 0,
         proposalCooldownDays: 0,
     };

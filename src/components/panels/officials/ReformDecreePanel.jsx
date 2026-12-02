@@ -480,7 +480,7 @@ export const ReformDecreePanel = ({
             {visibleTimedDecrees.length > 0 && (
                 <div className="mb-2">
                     <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-bold text-gray-300">内阁专项（改良法令/临时）</span>
+                        <span className="text-xs font-bold text-gray-300">班底专项（改良法令/临时）</span>
                         <span className="text-xs text-gray-500">{visibleTimedDecrees.length} 项</span>
                     </div>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">

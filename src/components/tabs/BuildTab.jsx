@@ -45,7 +45,7 @@ const savePinnedBuildings = (set) => {
 
 /**
  * 建筑悬浮提示框 (使用 Portal)
- * 优化：接收预计算的业主岗位数，避免重复遍历外资和官员数据
+ * 优化：接收预计算的业主岗位数，避免重复遍历外资和名流数据
  */
 const BuildingTooltip = ({ building, count, epoch, techsUnlocked, jobFill, anchorElement, cost, resources, ownerJobsRequired }) => {
     if (!building || !anchorElement) return null;

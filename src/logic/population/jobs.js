@@ -593,7 +593,7 @@ export const handleJobMigration = ({
     });
 
     // Calculate average potential income
-    // 官员和士兵不参与普通阶层流动
+    // 名流和士兵不参与普通阶层流动
     const activeRoleMetrics = roleMetrics.filter(r => r.role !== 'soldier' && r.role !== 'official');
     if (activeRoleMetrics.length === 0) return { popStructure, wealth, migrationCooldowns: updatedCooldowns };
 

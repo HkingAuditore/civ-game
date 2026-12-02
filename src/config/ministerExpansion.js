@@ -1,8 +1,8 @@
-// 部长自动扩建参数（缺口驱动模式）
+// 主事自动扩建参数（缺口驱动模式）
 // 扩建决策逻辑：只要某建筑存在供应缺口（shortageScore > 0）且岗位已满、预算够，大臣即扩建。
 // 不设 ROI 门槛，体现"计划投资解决短缺"而非"逐利投资"的语义。
 export const MINISTER_EXPANSION_CONFIG = {
-    // 全局与单部长冷却（天）
+    // 全局与单主事冷却（天）
     globalCooldownDays: 5,
     ministerCooldownDays: 10,
 

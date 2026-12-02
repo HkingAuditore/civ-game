@@ -102,7 +102,7 @@ export const STRATEGIC_ACTIONS = {
         // 对立阶层说明（用于UI提示）
         rivalPairsHint: {
             peasant: '地主', serf: '地主', worker: '资本家', miner: '资本家',
-            lumberjack: '地主', merchant: '官员', artisan: '商人', soldier: '官员',
+            lumberjack: '地主', merchant: '名流', artisan: '商人', soldier: '名流',
             landowner: '农民', capitalist: '工人',
         },
         cost: {

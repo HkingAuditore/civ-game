@@ -321,7 +321,7 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
             const cnt = official._propertySummary?.byBuilding?.[building.id] || 0;
             if (cnt > 0) {
                 summary.count += cnt;
-                const ownerName = official.name || official.id || '未知官员';
+                const ownerName = official.name || official.id || '未识名流';
                 summary.owners[ownerName] = (summary.owners[ownerName] || 0) + cnt;
             }
         });
@@ -342,14 +342,14 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
         return summary;
     }, [foreignInvestments, nations, building.id]);
 
-    // 计算该建筑的代经营（国有）数量：读取官员的 managedBuildings 字段
+    // 计算该建筑的代经营（国有）数量：读取名流的 managedBuildings 字段
     const stateOwnership = useMemo(() => {
         const summary = { count: 0, managers: {} };
         (officials || []).forEach(official => {
             const cnt = official._managedSummary?.byBuilding?.[building.id] || 0;
             if (cnt > 0) {
                 summary.count += cnt;
-                const managerName = official.name || official.id || '未知官员';
+                const managerName = official.name || official.id || '未识名流';
                 summary.managers[managerName] = (summary.managers[managerName] || 0) + cnt;
             }
         });
@@ -409,8 +409,8 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
                 jobs: Object.fromEntries(Object.entries(building.jobs || {}).map(([k, v]) => [k, v * count]))
             };
 
-            // ========== 修正业主岗位：减去官员私产数量 ==========
-            // 官员投资的产业由官员自己担任业主，不应再计算原始业主岗位
+            // ========== 修正业主岗位：减去名流私产数量 ==========
+            // 名流投资的产业由名流自己担任业主，不应再计算原始业主岗位
             const ownerRole = building.owner;
             if (ownerRole && totalStats.jobs[ownerRole] && officialOwnership.count > 0) {
                 const ownerSlotsPerBuilding = building.jobs?.[ownerRole] || 0;
@@ -447,12 +447,12 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
             if (config.jobs) for (const [k, v] of Object.entries(config.jobs)) effectiveOps.jobs[k] = (effectiveOps.jobs[k] || 0) + v * lvlCount;
         }
 
-        // ========== 修正业主岗位：减去官员私产数量 ==========
-        // 官员投资的产业由官员自己担任业主，不应再计算原始业主岗位
+        // ========== 修正业主岗位：减去名流私产数量 ==========
+        // 名流投资的产业由名流自己担任业主，不应再计算原始业主岗位
         const ownerRole = building.owner;
         if (ownerRole && effectiveOps.jobs[ownerRole] && officialOwnership.count > 0) {
-            // 使用基础建筑的业主岗位数（假设官员投资的都是0级建筑）
-            // 注：如果官员投资的是升级后的建筑，这里会有少许误差，但影响不大
+            // 使用基础建筑的业主岗位数（假设名流投资的都是0级建筑）
+            // 注：如果名流投资的是升级后的建筑，这里会有少许误差，但影响不大
             const ownerSlotsPerBuilding = building.jobs?.[ownerRole] || 0;
             const slotsToRemove = ownerSlotsPerBuilding * officialOwnership.count;
             effectiveOps.jobs[ownerRole] = Math.max(0, effectiveOps.jobs[ownerRole] - slotsToRemove);
@@ -1183,7 +1183,7 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
                                 {hasInputCostMod && totalInputs.length > 0 && (
                                     <div className="mt-1.5 text-xs text-amber-400 flex items-center gap-1">
                                         <Icon name="Info" size={10} />
-                                        原料成本修正: {inputCostMod > 0 ? '+' : ''}{(inputCostMod * 100).toFixed(0)}% (来自官员/做事主张)
+                                        原料成本修正: {inputCostMod > 0 ? '+' : ''}{(inputCostMod * 100).toFixed(0)}% (来自名流/做事主张)
                                     </div>
                                 )}
                             </div>
@@ -1270,7 +1270,7 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
                         <DetailSection title="业主构成" icon="Users">
                             {/* 本国商人业主 */}
                             {(() => {
-                                // 阶层业主 = 总数 - 官员私产 - 代经营（国有）- 外资
+                                // 阶层业主 = 总数 - 名流私产 - 代经营（国有）- 外资
                                 const stratumCount = Math.max(0, count - officialOwnership.count - stateOwnership.count - foreignOwnership.count);
                                 const stratumColors = getOwnerTypeColors('stratum');
                                 return stratumCount > 0 ? (
@@ -1323,7 +1323,7 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
                                 );
                             })()}
 
-                            {/* 官员私产 */}
+                            {/* 名流私产 */}
                             {officialOwnership.count > 0 && (() => {
                                 const officialColors = getOwnerTypeColors('official');
                                 return (
@@ -1349,7 +1349,7 @@ export const BuildingDetails = ({ building, gameState, onBuy, onSell, onUpgrade,
                                             ))}
                                         </div>
                                         <div className="mt-1 text-xs text-gray-500">
-                                            官员经营，不提供业主岗位
+                                            名流经营，不设业主岗位
                                         </div>
                                     </div>
                                 );

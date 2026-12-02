@@ -1820,13 +1820,13 @@ export const IDEOLOGIES = [
                     ],
                     ruleMods: [
                         { type: 'building_cost_mod', scope: 'civic', value: -0.08 },
-                        // 儒家强调礼制，官员体系效率提升
+                        // 儒家强调礼制，名流共事效率提升
                         { type: 'official_bonus', scope: 'all', value: 0.12 },
-                        // 儒家礼制扩大官员编制
+                        // 儒家礼制增加共事名流
                         { type: 'official_capacity', scope: '_global', value: 3 },
                     ],
                     triggerEffects: [
-                        // 儒家官员班底：每8名官员提供文化加成（礼乐教化的核心）
+                        // 儒家名流班底：每8名名流提供文化加成（礼乐教化的核心）
                         { type: 'official_faction_bonus', faction: '儒官', per: 8, bonus: { cultureBonus: 0.010, stability: 0.5 }, cap: 0.25 },
                     ],
                 },
@@ -1871,7 +1871,7 @@ export const IDEOLOGIES = [
                 {
                     stability: 5, production: 0.06, cultureBonus: -0.03, maxPop: -0.02,
                     ruleMods: [
-                        // 法家强调官员执法效率，官员体系效率+10%
+                        // 法家强调名流执法效率，名流共事效率+10%
                         { type: 'official_bonus', scope: 'all', value: 0.10 },
                         // 法家扩充官僚机构
                         { type: 'official_capacity', scope: '_global', value: 2 },
@@ -1897,7 +1897,7 @@ export const IDEOLOGIES = [
             ],
             triggerEffects: [
                 { type: 'building_count_bonus', category: 'industry', per: 5, bonus: { stability: 1.5 } },
-                // 法家官员班底：每10名官员提供产出加成（严格管理带来效率）
+                // 法家名流班底：每10名名流提供产出加成（严格管理带来效率）
                 { type: 'official_faction_bonus', faction: '法吏', per: 10, bonus: { production: 0.015, stability: 0.5 }, cap: 0.30 },
             ],
         },
@@ -2708,7 +2708,7 @@ export const IDEOLOGIES = [
                         { source: 'officials', sourceType: 'officialCount', ratio: 0.02, target: 'scienceBonus', targetType: 'bonus', cap: 0.30 },
                     ],
                     ruleMods: [
-                        // 贤能主义提升官员体系效率
+                        // 贤能主义提升名流共事效率
                         { type: 'official_bonus', scope: 'all', value: 0.12 },
                     ],
                 },
@@ -2728,7 +2728,7 @@ export const IDEOLOGIES = [
                         { type: 'conditional_flip', condition: 'stability_below', threshold: 35,
                             normalBonus: { scienceBonus: 0.02 },
                             flippedBonus: { stability: -4, scienceBonus: -0.03 } },
-                        // 贤能官员班底：每8名官员提供科研加成（人才选拔带来知识积累）
+                        // 贤能名流班底：每8名名流提供科研加成（人才选拔带来知识积累）
                         { type: 'official_faction_bonus', faction: '贤士', per: 8, bonus: { scienceBonus: 0.012, stability: 0.4 }, cap: 0.25 },
                     ],
                 },

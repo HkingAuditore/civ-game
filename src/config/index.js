@@ -122,7 +122,7 @@ export {
     SYSTEM_TRIGGERED_EVENTS
 } from './systemSynergies.js';
 
-// 官员系统
+// 名流系统
 export {
     OFFICIAL_EFFECT_TYPES,
     OFFICIAL_DRAWBACK_TYPES,

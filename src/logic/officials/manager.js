@@ -1,5 +1,5 @@
 /**
- * 官员系统核心逻辑
+ * 名流系统核心逻辑
  * 处理选拔、雇佣、解雇及相关计算
  */
 import { generateRandomOfficial, LOYALTY_CONFIG, PROPERTY_POLICY_CONFIG, POLICY_TRANSITION_EFFECTS } from '../../config/officials';
@@ -34,13 +34,13 @@ export const OFFICIAL_SELECTION_COOLDOWN = 180;
  * @param {Object} classInfluence - 当前影响力占比 { stratumKey: influencePercent }
  * @param {Object} market - 当前市场数据（包含 prices 等信息）
  * @param {Object} rates - 当前资源速率（用于估算规模）
- * @param {Array} existingOfficials - 已有官员列表
- * @param {Object|null} polityPreferences - 体制官员偏好 { stratumWeights: {}, statBonuses: {} }
+ * @param {Array} existingOfficials - 已有名流列表
+ * @param {Object|null} polityPreferences - 体制名流偏好 { stratumWeights: {}, statBonuses: {} }
  * @returns {Array} 新生成的候选人列表
  */
 export const triggerSelection = (epoch, popStructure = {}, classInfluence = {}, market = null, rates = null, existingOfficials = [], polityPreferences = null) => {
     const candidates = [];
-    // 收集已有官员和候选人的名字，避免重名
+    // 收集已有名流和候选人的名字，避免重名
     const usedNames = new Set(existingOfficials.map(o => o.name).filter(Boolean));
     // 固定生成5名候选人，传入 index 防止同批次 ID 碰撞
     let attempts = 0;
@@ -61,17 +61,17 @@ export const triggerSelection = (epoch, popStructure = {}, classInfluence = {}, 
 };
 
 /**
- * 雇佣官员
+ * 雇佣名流
  * @param {string} officialId - 候选人ID
  * @param {Array} currentCandidates - 当前候选人列表
- * @param {Array} currentOfficials - 当前在任官员列表
- * @param {number} capacity - 官员容量上限
+ * @param {Array} currentOfficials - 当前在册名流列表
+ * @param {number} capacity - 名流容量上限
  * @param {number} currentDay - 当前游戏天数
  * @returns {Object} { success: boolean, newOfficials: Array, newCandidates: Array, error: string }
  */
 export const hireOfficial = (officialId, currentCandidates, currentOfficials, capacity, currentDay) => {
     if (currentOfficials.length >= capacity) {
-        return { success: false, error: "官员名额已满" };
+        return { success: false, error: "请不到更多名流了" };
     }
 
     const candidateIndex = currentCandidates.findIndex(c => c.id === officialId);
@@ -79,10 +79,10 @@ export const hireOfficial = (officialId, currentCandidates, currentOfficials, ca
         return { success: false, error: "未找到该候选人" };
     }
 
-    // [BUG FIX] 防止同一官员被重复雇佣（UI 快速连点时 setOfficials 异步更新可能导致重入）
+    // [BUG FIX] 防止同一名流被重复雇佣（UI 快速连点时 setOfficials 异步更新可能导致重入）
     const alreadyHired = currentOfficials.some(o => o.id === officialId);
     if (alreadyHired) {
-        return { success: false, error: "该官员已在任" };
+        return { success: false, error: "这位名流已在册" };
     }
 
     const candidate = currentCandidates[candidateIndex];
@@ -105,7 +105,7 @@ export const hireOfficial = (officialId, currentCandidates, currentOfficials, ca
     const newOfficial = {
         ...candidate,
         hireDate: currentDay,
-        wealth: OFFICIAL_STARTING_WEALTH,  // 官员个人存款
+        wealth: OFFICIAL_STARTING_WEALTH,  // 名流个人存款
         lastDayExpense: 0,                  // 上日支出（用于显示）
         financialSatisfaction: 'satisfied',
         baseSalary: candidate.salary,
@@ -122,13 +122,13 @@ export const hireOfficial = (officialId, currentCandidates, currentOfficials, ca
 };
 
 /**
- * 解雇官员
- * @param {string} officialId - 官员ID
- * @param {Array} currentOfficials - 当前在任官员列表
- * @returns {Array} 新的在任官员列表
+ * 请退名流
+ * @param {string} officialId - 名流ID
+ * @param {Array} currentOfficials - 当前在册名流列表
+ * @returns {Array} 新的在册名流列表
  */
 export const fireOfficial = (officialId, currentOfficials) => {
-    // [FIX] 添加安全检查：确保只删除有有效ID的目标官员
+    // [FIX] 添加安全检查：确保只删除有有效ID的目标名流
     if (!officialId) {
         console.error('[FIRE BUG] Attempting to fire official with no ID');
         return currentOfficials;
@@ -138,7 +138,7 @@ export const fireOfficial = (officialId, currentOfficials) => {
 
 /**
  * 计算每日总俸禄
- * @param {Array} officials - 在任官员列表
+ * @param {Array} officials - 在册名流列表
  * @returns {number} 总日薪
  */
 export const calculateTotalDailySalary = (officials) => {
@@ -156,7 +156,7 @@ export const isSelectionAvailable = (lastDay, currentDay) => {
     return (currentDay - lastDay) >= OFFICIAL_SELECTION_COOLDOWN;
 };
 
-// 时代对官员容量的加成
+// 时代对名流容量的加成
 const EPOCH_OFFICIAL_BONUS = {
     0: 0,   // 石器时代：基础容量
     1: 3,   // 青铜时代：+3
@@ -170,7 +170,7 @@ const EPOCH_OFFICIAL_BONUS = {
     9: 27,  // 原子时代：+27
 };
 
-// 科技对官员容量的加成
+// 科技对名流容量的加成
 const TECH_OFFICIAL_BONUS = {
     'early_administration': 2,  // 早期行政
     'bureaucracy': 3,           // 官僚制度
@@ -180,18 +180,18 @@ const TECH_OFFICIAL_BONUS = {
 };
 
 /**
- * 计算有效官员容量
+ * 计算有效名流容量
  * @param {number} epoch - 当前时代
  * @param {Object} polityEffects - 当前格局效果
  * @param {Array} techsUnlocked - 已解锁科技列表
  * @param {number} ideologyBonus - 理念加成（来自装备的理念规则）
- * @returns {number} 有效官员容量
+ * @returns {number} 有效名流容量
  */
 export const calculateOfficialCapacity = (epoch = 0, polityEffects = {}, techsUnlocked = [], ideologyBonus = 0) => {
     // 基础容量
     const baseCapacity = 2;
 
-    // 时代加成（每个时代递增3，确保升级时代后官员上限不下降）
+    // 时代加成（每个时代递增3，确保升级时代后名流上限不下降）
     const epochBonus = EPOCH_OFFICIAL_BONUS[epoch] ?? (epoch * 3);
 
     // 体制加成
@@ -212,8 +212,8 @@ export const calculateOfficialCapacity = (epoch = 0, polityEffects = {}, techsUn
 };
 
 /**
- * 聚合所有官员的效果
- * @param {Array} officials - 在任官员列表
+ * 聚合所有名流的效果
+ * @param {Array} officials - 在册名流列表
  * @param {boolean} isPaid - 是否支付了全额薪水（否则效果减半）
  * @returns {Object} 聚合后的效果对象，格式兼容 applyEffects
  */
@@ -451,7 +451,7 @@ export const getAggregatedOfficialEffects = (officials, isPaid) => {
 };
 
 /**
- * 计算单个官员的"绝对影响力"（用于把官员数量少的问题，通过质量/资历放大）
+ * 计算单个名流的"绝对影响力"（用于把名流人数少的问题，通过质量/资历放大）
  * 设计目标：
  * - 影响力主要由：出身阶层、个人财富、产业规模、在位时间 决定
  * - 输出是一个"绝对值"，后续会换算成对出身阶层的百分比加成
@@ -482,7 +482,7 @@ export const calculateOfficialAbsoluteInfluence = (official, context = {}) => {
 
     // 出身阶层基座：
     // 1) 先给一个"阶层固有基座"（让贵族/资本出身天然更有盘根错节的影响力）
-    // 2) 再与"该阶层当前影响力"挂钩：阶层越强，培养/供养出的官员天然更能撬动权力
+    // 2) 再与"该阶层当前影响力"挂钩：阶层越强，培养/供养出的名流天然更能撬动权力
     const stratumBase = {
         // 上层与新兴精英
         capitalist: 260,
@@ -509,7 +509,7 @@ export const calculateOfficialAbsoluteInfluence = (official, context = {}) => {
     const staticBase = stratumBase[sourceStratum] ?? 100;
 
     // classInfluence 在 simulation 中的定义是"绝对影响力值"（不是占比），量级通常在几十~几百+
-    // 用对数把它压到一个温和区间，避免阶层影响力巨大时把官员绝对值推爆
+    // 用对数把它压到一个温和区间，避免阶层影响力巨大时把名流绝对值推爆
     const classInfluence = context.classInfluence || {};
     const currentStratumInfluence = Math.max(0, classInfluence[sourceStratum] || 0);
     const dynamicBase = Math.log10(currentStratumInfluence + 1) * 70; // 通常 0~(随影响力增长)
@@ -522,11 +522,11 @@ export const calculateOfficialAbsoluteInfluence = (official, context = {}) => {
     const propertyLevelScore = Math.sqrt(propertyLevelSum) * 45;   // 升级越高越像大庄园/大工厂
     const propertyValueScore = Math.log10(propertyValue + 1) * 40; // 总资产规模
 
-    // 体制官僚容量：容量越高，官僚体系越成熟，单官员可以撬动更大权力
+    // 体制官僚容量：容量越高，官僚体系越成熟，单名流可以撬动更大权力
     const officialCapacity = Math.max(0, polityEffects.officialCapacity || 0);
     const bureaucracyFactor = 1 + Math.min(1.2, officialCapacity * 0.05); // 最多2.2x
 
-    // 官员个体天赋（旧字段兼容）：stratumInfluenceBonus 本来是百分比，这里当作"额外权威"折算
+    // 名流个体天赋（旧字段兼容）：stratumInfluenceBonus 本来是百分比，这里当作"额外权威"折算
     const legacyBonus = Math.max(0, official.stratumInfluenceBonus || 0);
     const legacyScore = legacyBonus * 120; // 0~30(若0.25)，用于保持原有差异
 
@@ -538,8 +538,8 @@ export const calculateOfficialAbsoluteInfluence = (official, context = {}) => {
 };
 
 /**
- * 计算官员对出身阶层的影响力加成（方案A：绝对值加点）
- * @param {Array} officials - 在任官员列表
+ * 计算名流对出身阶层的影响力加成（方案A：绝对值加点）
+ * @param {Array} officials - 在册名流列表
  * @param {boolean} isPaid - 是否支付了全额薪水（否则效果减半）
  * @returns {Object} 各阶层的影响力加点 { stratumKey: influencePoints }
  */
@@ -553,9 +553,9 @@ export const getOfficialInfluencePoints = (officials, isPaid = true, context = {
     const payMultiplier = isPaid ? 1 : 0.5;
 
     // 设计目标：
-    // - 官员数量少时也能在后期显著"抬升"其出身阶层影响力
+    // - 名流人数少时也能在后期显著"抬升"其出身阶层影响力
     // - 直接返回"绝对影响力点数"，由 simulation 采用加法叠加
-    // - 单官员加点上限，避免极端财富导致离谱
+    // - 单名流加点上限，避免极端财富导致离谱
     const MAX_SINGLE_OFFICIAL_POINTS = 20000; // 单人最多 +2万（原25万，大幅下调）
 
     officials.forEach(official => {
@@ -564,7 +564,7 @@ export const getOfficialInfluencePoints = (officials, isPaid = true, context = {
         const stratum = official.sourceStratum;
         const absoluteInfluence = calculateOfficialAbsoluteInfluence(official, context);
 
-        // 轻微"班底份额"修正：大班底官僚体系更容易把官员力量制度化
+        // 轻微"班底份额"修正：大班底官僚体系更容易把名流力量制度化
         const baseStratumInfluence = Math.max(0, classInfluence[stratum] || 0);
         const factionShare = totalInfluence > 0 ? (baseStratumInfluence / totalInfluence) : 0;
         const factionMultiplier = 1 + Math.min(0.35, factionShare * 0.7); // 上限+35%
@@ -572,7 +572,7 @@ export const getOfficialInfluencePoints = (officials, isPaid = true, context = {
         // 缩放：把 absoluteInfluence 映射到"可见的后期加点"区间
         // absoluteInfluence 基于 log(财富)，通常在 500-1500 之间
         // SCALE = 10 -> 单人贡献约 5000 - 15000 点影响力
-        // 相当于 1 个官员 = 1万 - 3万 平民的影响力
+        // 相当于 1 个名流 = 1万 - 3万 平民的影响力
         const SCALE = 10;
         let points = absoluteInfluence * SCALE * factionMultiplier;
 
@@ -581,11 +581,11 @@ export const getOfficialInfluencePoints = (officials, isPaid = true, context = {
 
         if (points <= 0) return;
         
-        // 官员影响力加成：
+        // 名流影响力加成：
         // 1. 给出身阶层加 100% 的影响力点数
         pointsMap[stratum] = (pointsMap[stratum] || 0) + points;
 
-        // 2. 同时给官员阶层加 25% 的影响力点数（基于官员自身的影响力）
+        // 2. 同时给名流阶层加 25% 的影响力点数（基于名流自身的影响力）
         // 如果出身本身就是 official，则不重复加（上面已经加过了）
         if (stratum !== 'official') {
             pointsMap['official'] = (pointsMap['official'] || 0) + points * 0.25;
@@ -637,8 +637,8 @@ export const getOfficialInfluenceBonus = (officials, isPaid = true, context = {}
 // ========== 做事主张效果聚合 ==========
 
 /**
- * 聚合所有官员的做事主张效果
- * @param {Array} officials - 在任官员列表
+ * 聚合所有名流的做事主张效果
+ * @param {Array} officials - 在册名流列表
  * @param {Object} gameState - 当前游戏状态（用于检查条件）
  * @returns {Object} { aggregatedEffects, satisfiedCount, unsatisfiedCount }
  */
@@ -718,8 +718,8 @@ export const getAggregatedStanceEffects = (officials, gameState) => {
     officials.forEach(official => {
         if (!official) return;
 
-        // 检查该官员的做事主张条件是否满足
-        // [FIX] 与官员卡片/详情页统一口径：优先采用模拟端每帧缓存的生效值
+        // 检查该名流的做事主张条件是否满足
+        // [FIX] 与名流卡片/详情页统一口径：优先采用模拟端每帧缓存的生效值
         // （official.isStanceSatisfied），缺失时再用传入的 gameState 实时计算。
         // 避免汇总面板"满足X/未满足Y"统计与卡片显示不一致。
         const conditionParams = official.stanceConditionParams;
@@ -729,11 +729,11 @@ export const getAggregatedStanceEffects = (officials, gameState) => {
 
         if (satisfied) {
             satisfiedCount++;
-            // 应用该官员独特的满足效果
+            // 应用该名流独特的满足效果
             applyEffects(official.stanceActiveEffects);
         } else {
             unsatisfiedCount++;
-            // 应用该官员独特的不满足惩罚
+            // 应用该名流独特的不满足惩罚
             applyEffects(official.stanceUnsatisfiedPenalty);
         }
     });
@@ -762,9 +762,9 @@ const EFFECT_WEIGHTS = {
 };
 
 /**
- * 计算官员威望值
+ * 计算名流威望值
  * 威望 = 能力分 + 财富分 + 任期分，受阶层出身修正
- * @param {Object} official - 官员对象
+ * @param {Object} official - 名流对象
  * @param {number} currentDay - 当前游戏天数
  * @returns {number} 威望值 (0-100+)
  */
@@ -822,7 +822,7 @@ export const getPrestigeLevel = (prestige) => {
     return { level: 'obscure', name: '无名小卒', color: 'text-gray-400' };
 };
 
-// ========== 官员处置系统 ==========
+// ========== 名流处置系统 ==========
 
 /**
  * 处置类型定义
@@ -837,7 +837,7 @@ export const DISPOSAL_TYPES = {
         approvalPenaltyMultiplier: 0,
         stabilityPenalty: 0,
         organizationBonus: 0,
-        confirmText: '确定解雇此官员？无法获取其财产，其名下产业将全部倒闭。',
+        confirmText: '确定解雇此名流？无法获取其财产，其名下产业将全部倒闭。',
         logTemplate: '解雇了 {name}，其自行离去。',
     },
     exile: {
@@ -849,7 +849,7 @@ export const DISPOSAL_TYPES = {
         approvalPenaltyMultiplier: 0.5,
         stabilityPenalty: 0.02,
         organizationBonus: 10,
-        confirmText: '流放此官员？将没收其一半财产，其名下产业将全部倒闭，其出身阶层会产生不满。',
+        confirmText: '流放此名流？将没收其一半财产，其名下产业将全部倒闭，其出身阶层会产生不满。',
         logTemplate: '流放了 {name} ({prestigeLevel})，没收财产 {seized} 银。{stratum}阶层好感度 {penalty}。',
     },
     execute: {
@@ -861,14 +861,14 @@ export const DISPOSAL_TYPES = {
         approvalPenaltyMultiplier: 1.0,
         stabilityPenalty: 0.05,
         organizationBonus: 25,
-        confirmText: '处死此官员？将抄没全部家产，其名下产业将转交给原始业主阶层，但可能引发严重政治后果。',
+        confirmText: '处死此名流？将抄没全部家产，其名下产业将转交给原始业主阶层，但可能引发严重政治后果。',
         logTemplate: '处死了 {name} ({prestigeLevel})，抄家获得 {seized} 银。{stratum}阶层好感度 {penalty}，稳定度 {stabilityChange}。',
     },
 };
 
 /**
  * 计算处置后果
- * @param {Object} official - 官员对象
+ * @param {Object} official - 名流对象
  * @param {string} disposalType - 处置类型 ('fire' | 'exile' | 'execute')
  * @param {number} currentDay - 当前游戏天数
  * @returns {Object} 处置后果详情
@@ -912,17 +912,17 @@ export const getDisposalConsequences = (official, disposalType, currentDay) => {
 };
 
 /**
- * 执行官员处置
- * @param {string} officialId - 官员ID
+ * 执行名流处置
+ * @param {string} officialId - 名流ID
  * @param {string} disposalType - 处置类型
- * @param {Array} currentOfficials - 当前官员列表
+ * @param {Array} currentOfficials - 当前名流列表
  * @param {number} currentDay - 当前游戏天数
  * @returns {Object} { success, newOfficials, wealthGained, effects, logMessage }
  */
 export const disposeOfficial = (officialId, disposalType, currentOfficials, currentDay) => {
     const official = currentOfficials.find(o => o.id === officialId);
     if (!official) {
-        return { success: false, error: '未找到该官员' };
+        return { success: false, error: '没找到这位名流' };
     }
 
     const consequences = getDisposalConsequences(official, disposalType, currentDay);
@@ -930,11 +930,11 @@ export const disposeOfficial = (officialId, disposalType, currentOfficials, curr
         return { success: false, error: '无效的处置类型' };
     }
 
-    // [FIX] 添加安全检查：确保只删除有有效ID的目标官员
+    // [FIX] 添加安全检查：确保只删除有有效ID的目标名流
     const targetId = official.id;
     if (!targetId) {
         console.error('[DISPOSE BUG] Official has no ID:', official);
-        return { success: false, error: '官员ID无效' };
+        return { success: false, error: '名流ID无效' };
     }
     const newOfficials = currentOfficials.filter(o => o && o.id && o.id !== targetId);
 
@@ -1018,10 +1018,10 @@ export const disposeOfficial = (officialId, disposalType, currentOfficials, curr
 // ========== 产业政策切换 ==========
 
 /**
- * 切换单个官员的产业政策
+ * 切换单个名流的产业政策
  * @param {string} fromPolicy - 当前政策 ('private' | 'high_salary' | 'state_managed')
  * @param {string} toPolicy - 目标政策
- * @param {Object} official - 目标官员对象
+ * @param {Object} official - 目标名流对象
  * @param {number} currentDay - 当前天数
  * @param {string} confiscationMode - 没收模式 ('compensate' | 'force')，仅从私产制切换时有效
  * @returns {Object} { success, updatedOfficial, treasuryChange, effects, logMessages, error }
@@ -1037,12 +1037,12 @@ export const switchPropertyPolicy = (fromPolicy, toPolicy, official, currentDay,
         return { success: false, error: '无效的政策类型' };
     }
 
-    // 逐官员冷却检查
+    // 逐名流冷却检查
     const cooldown = fromConfig.switchCooldown || 90;
     const lastChangeDay = official.lastPolicyChangeDay ?? -999;
     if (currentDay - lastChangeDay < cooldown) {
         const remaining = cooldown - (currentDay - lastChangeDay);
-        return { success: false, error: `该官员政策切换冷却中，还需${remaining}天` };
+        return { success: false, error: `该名流政策切换冷却中，还需${remaining}天` };
     }
 
     const transitionKey = `from_${fromPolicy}`;
@@ -1051,7 +1051,7 @@ export const switchPropertyPolicy = (fromPolicy, toPolicy, official, currentDay,
     const logMessages = [];
     let treasuryChange = 0;
 
-    // 计算忠诚度变化（仅影响当事官员）
+    // 计算忠诚度变化（仅影响当事名流）
     let loyaltyChange = transitionConfig.loyaltyPenalty || 0;
 
     // 普惠/进取额外惩罚
@@ -1088,7 +1088,7 @@ export const switchPropertyPolicy = (fromPolicy, toPolicy, official, currentDay,
             }
             newPropertySummary = { byBuilding: {}, byBuildingLevel: {}, totalCount: 0 };
         } else if (toPolicy === 'state_managed') {
-            // 私产制 → 代经营制：产权转为国有，官员改为代管人
+            // 私产制 → 代经营制：产权转为国有，名流改为代管人
             newManagedSummary = {
                 byBuilding: { ...newPropertySummary.byBuilding },
                 totalCount: newPropertySummary.totalCount,
@@ -1100,11 +1100,11 @@ export const switchPropertyPolicy = (fromPolicy, toPolicy, official, currentDay,
 
     // 从代经营制切换走：清除代管关系
     if (fromPolicy === 'state_managed') {
-        // [BUG FIX] 代管建筑是"国有"资产，与该官员的个人产权无关。
+        // [BUG FIX] 代管建筑是"国有"资产，与该名流的个人产权无关。
         //   - 旧实现：代管→私产 时把 _managedSummary 整个并入 _propertySummary，
-        //     把国有建筑直接"洗白"成官员私产；该官员之后一旦变乱，就会把这些
-        //     "假私产"（实为国有）一并带走 → 表现为"官员谋反后几乎所有建筑都没了"。
-        //   - 正确语义：切换出代经营后，官员只解除"代管职责"，国有建筑实体保留，
+        //     把国有建筑直接"洗白"成名流私产；该名流之后一旦变乱，就会把这些
+        //     "假私产"（实为国有）一并带走 → 表现为"名流谋反后几乎所有建筑都没了"。
+        //   - 正确语义：切换出代经营后，名流只解除"代管职责"，国有建筑实体保留，
         //     归属归类自然回退为"阶层业主"（参见 ownerTypes.buildOwnershipListFromLegacy
         //     的剩余兜底逻辑）。变乱只会带走真正的私产，不会触及曾经代管的建筑。
         const managedReleaseCount = newManagedSummary.totalCount || 0;
@@ -1141,15 +1141,15 @@ export const switchPropertyPolicy = (fromPolicy, toPolicy, official, currentDay,
     };
 };
 
-// ========== 内阁协同度 API ==========
+// ========== 班底协同度 API ==========
 
 /**
- * 获取内阁综合状态（协同度 + 主导班底 + 效果）
- * @param {Array} officials - 在任官员列表
+ * 获取班底综合状态（协同度 + 主导班底 + 效果）
+ * @param {Array} officials - 在册名流列表
  * @param {Object} activeDecrees - 当前生效的临时法令
- * @param {number} capacity - 官员编制容量
+ * @param {number} capacity - 名流人数上限
  * @param {number} epoch - 当前时代
- * @returns {Object} 内阁状态
+ * @returns {Object} 班底状态
  */
 export const getCabinetStatus = (officials, activeDecrees = {}, capacity = 3, epoch = 0) => {
     // [DEBUG] 追踪传入参数
@@ -1191,9 +1191,9 @@ export {
     getActiveDecreeEffects,
 } from './cabinetSynergy';
 
-// ========== 全部官员加成统一聚合（汇总面板用）==========
+// ========== 全部名流加成统一聚合（汇总面板用）==========
 
-// 部长经济职位 -> 类别产出 target（用于把部长产出加成归一到 categories 条目）
+// 主事经济职位 -> 类别产出 target（用于把主事产出加成归一到 categories 条目）
 const MINISTER_ROLE_TO_CATEGORY = {
     agriculture: 'gather',
     industry: 'industry',
@@ -1202,9 +1202,9 @@ const MINISTER_ROLE_TO_CATEGORY = {
 };
 
 /**
- * 计算部长任命加成，归一化为与 effects 同构的条目列表
+ * 计算主事委派加成，归一化为与 effects 同构的条目列表
  * @param {Object} ministerAssignments - { role: officialId }
- * @param {Array} officials - 在任官员（用于查属性）
+ * @param {Array} officials - 在册名流（用于查属性）
  * @returns {Array<{type,target,value}>}
  */
 const getMinisterBonusEntries = (ministerAssignments = {}, officials = []) => {
@@ -1262,11 +1262,11 @@ const flattenEffectObject = (obj) => {
 };
 
 /**
- * 统一聚合所有在任官员的加成（基础效果 + 做事主张效果 + 部长任命加成），
+ * 统一聚合所有在册名流的加成（基础效果 + 做事主张效果 + 主事委派加成），
  * 按 type|target 累加净值，再按类别分组，供「全部加成汇总」面板使用。
  *
  * @param {Object} params
- * @param {Array}  params.officials           在任官员列表
+ * @param {Array}  params.officials           在册名流列表
  * @param {boolean} params.officialsPaid       是否全额支付薪水（否则基础效果减半）
  * @param {Object} params.stanceContext        主张条件判定所需的游戏状态
  * @param {Object} params.ministerAssignments  { role: officialId }
@@ -1291,7 +1291,7 @@ export const aggregateAllOfficialBonuses = ({
     const stanceResult = getAggregatedStanceEffects(safeOfficials, stanceContext || {});
     const stanceEffects = stanceResult?.aggregatedEffects || {};
 
-    // 3. 部长任命加成
+    // 3. 主事委派加成
     const ministerEntries = getMinisterBonusEntries(ministerAssignments, safeOfficials);
 
     // 合并三来源为统一条目，按 type|target 累加

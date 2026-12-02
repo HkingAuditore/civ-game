@@ -106,7 +106,7 @@ const equilibriumPrices = calculateEquilibriumPrices({
   classFinancialData: Object,      // 阶层财务数据
   buildingFinancialData: Object,   // 建筑财务数据
   dailyMilitaryExpense: number,    // 每日军费
-  officials: Array,                // 官员列表
+  officials: Array,                // 名流列表
   taxBreakdown: Object,            // 奉献分解
   demandBreakdown: Object,         // 需求分解
   marketPrices: Object,            // 市场价格

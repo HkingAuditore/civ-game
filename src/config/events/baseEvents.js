@@ -986,7 +986,7 @@ export const BASE_EVENTS = [
                     stratumDemandMod: {
                         knight: -0.18,      // 骑士活动大幅减少
                         landowner: -0.08,   // 地主活动减少
-                        official: 0.1,      // 官员活动增加（执行登记）
+                        official: 0.1,      // 名流活动增加（执行登记）
                     },
                 },
             },
@@ -1079,7 +1079,7 @@ export const BASE_EVENTS = [
                     stratumDemandMod: {
                         cleric: -0.12,       // 神职人员活动减少
                         peasant: 0.08,       // 农民活动略微增加
-                        official: 0.06,      // 官员活动增加（收取奉献）
+                        official: 0.06,      // 名流活动增加（收取奉献）
                     },
                     buildingProductionMod: {
                         church: -0.1,     // 修道院活动减少
@@ -1229,7 +1229,7 @@ export const BASE_EVENTS = [
                     stratumDemandMod: {
                         worker: 0.12,      // 工人活动增加（安抚后复工）
                         miner: 0.1,        // 矿工活动增加
-                        official: 0.08,    // 官员活动增加（专员工作）
+                        official: 0.08,    // 名流活动增加（专员工作）
                     },
                     buildingProductionMod: {
                         mine: 0.1,         // 矿山生产恢复
@@ -1414,7 +1414,7 @@ export const BASE_EVENTS = [
                         merchant: 0.18,      // 商人活动增加（资助沙龙）
                         engineer: 0.15,      // 工程师活动增加
                         scribe: 0.12,        // 文士活动增加
-                        official: 0.05,      // 官员关注
+                        official: 0.05,      // 名流关注
                     },
                     buildingProductionMod: {
                         coffee_house: 0.2,   // 咖啡馆活动增加
@@ -1490,7 +1490,7 @@ export const BASE_EVENTS = [
                     stratumDemandMod: {
                         worker: 0.15,      // 工人活动增加（复工后）
                         capitalist: -0.1,  // 资本家活动减少（成本增加）
-                        official: 0.08,    // 官员活动增加（监督执行）
+                        official: 0.08,    // 名流活动增加（监督执行）
                     },
                     buildingProductionMod: {
                         textile_mill: 0.12,     // 工厂生产恢复
@@ -2503,7 +2503,7 @@ export const BASE_EVENTS = [
             {
                 id: 'establish_just_code',
                 text: '颁布公正的法典',
-                description: '组织抄写员和官员编纂法典，明确所有阶层的权利与义务。',
+                description: '组织抄写员和名流一同编纂法典，明确所有阶层的权利与义务。',
                 effects: {
                     resourcePercent: {
                         silver: -0.025,
@@ -2710,7 +2710,7 @@ export const BASE_EVENTS = [
             {
                 id: 'regulate_guilds',
                 text: '加以管制',
-                description: '允许行会存在，但必须接受官员的严格监管，这让你能更好地控制市场。',
+                description: '允许行会存在，但必须由名流从严照看，这让你能更好地控制市场。',
                 effects: {
                     resourcePercent: {
                         silver: 0.02,
@@ -3136,7 +3136,7 @@ export const BASE_EVENTS = [
             {
                 id: 'establish_state_bank',
                 text: '建立国家银行',
-                description: '将银行业务收归国有，由官员管理，以确保国家对金融的控制。',
+                description: '将银号买卖收归公家，交由名流打理，好把钱路握在自己手里。',
                 effects: {
                     resourcePercent: {
                         silver: -0.04, // 启动资金

@@ -440,7 +440,7 @@ triggerConditions: { minPopulation: 100, minEpoch: 2, maxEpoch: 4 },
     options: [
       {
         id: 'mediate',
-        text: '官府调解，划分市场',
+        text: '主家出面调解，划分市场',
         effects: {
           resourcePercent: { silver: -0.02 },
           approval: { artisan: 5, merchant: 5, official: 5 },
@@ -716,7 +716,7 @@ triggerConditions: { minPopulation: 130, minEpoch: 3, maxEpoch: 6 },
     id: 'counterfeiting_ring',
     name: '伪币集团',
     icon: 'Shield',
-    description: '官府查获了一个大规模的伪币制造集团，市面上的假币数量惊人。',
+    description: '主家查获了一个大规模的伪币制造集团，市面上的假币数量惊人。',
 triggerConditions: { minPopulation: 80, minEpoch: 2, maxEpoch: 5 },
     options: [
       {

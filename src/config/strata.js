@@ -366,7 +366,7 @@ export const STRATA = {
 
     // 上层
     official: {
-        name: "官员",
+        name: "名流",
         icon: 'ScrollText',
         weight: 5,
         tax: 2,
@@ -376,7 +376,7 @@ export const STRATA = {
         influenceBase: 4,
         startingWealth: 400,
         defaultResource: 'science',
-        wealthElasticity: 2.5, // 官员：贪婪消费，极高弹性
+        wealthElasticity: 2.5, // 名流：贪婪消费，极高弹性
         maxConsumptionMultiplier: 50, // 极高消费上限
         greedy: true, // 启用贪婪消费逻辑
         needs: { food: 0.85, cloth: 0.14 },
@@ -387,12 +387,12 @@ export const STRATA = {
             2.0: { culture: 0.25, machinery: 0.02, electricity: 0.03, medicine: 0.025, composites: 0.01, plastics: 0.06 }, // 文化 + 机械/电力/更多医药/复合材料/塑料
             2.5: { steel: 0.04, iron: 0.03, coal: 0.03, automobile: 0.025, electronics: 0.025, composites: 0.012, rubber: 0.05 }, // 钢 + 更多汽车/电子/复合材料/橡胶
             4.0: { papyrus: 0.08, copper: 0.04, stone: 0.04, culture: 0.35, science: 0.02, electricity: 0.04, software: 0.03, aluminum: 0.04 },       // 纸张，铜器，文化，行政管理学 + 更多软件/铝
-            6.0: { fine_clothes: 0.15, delicacies: 0.35, coffee: 0.10, culture: 0.40, science: 0.04, automobile: 0.03, electronics: 0.03, electricity: 0.06, composites: 0.015 }, // 奢宴 + 高级政务 + 更多汽车/电子/复合材料
+            6.0: { fine_clothes: 0.15, delicacies: 0.35, coffee: 0.10, culture: 0.40, science: 0.04, automobile: 0.03, electronics: 0.03, electricity: 0.06, composites: 0.015 }, // 奢宴 + 高级事务 + 更多汽车/电子/复合材料
             9.0: { delicacies: 0.45, fine_clothes: 0.12, papyrus: 0.08, culture: 0.55, electricity: 0.08, composites: 0.02, software: 0.03 }, // 体面与铺张继续攀升 + 复合材料/软件
         },
         buffs: {
             satisfied: { desc: "吏治清明", taxIncome: 0.1 },
-            dissatisfied: { desc: "官员腐败", taxIncome: -0.2 }
+            dissatisfied: { desc: "名流贪墨", taxIncome: -0.2 }
         }
     },
 

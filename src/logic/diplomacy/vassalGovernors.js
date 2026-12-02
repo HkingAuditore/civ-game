@@ -1,8 +1,8 @@
 /**
  * Vassal Governor System
- * 总督系统：将官员能力与附庸国治理深度整合
+ * 总管系统：将名流本事与附庸国治理深度整合
  * 
- * 官员属性影响：
+ * 名流属性影响：
  * - Prestige (威望): 独立倾向压制、精英阶层满意度
  * - Administrative (行政): 朝贡效率、腐败减少
  * - Military (军事): 稳定性、叛乱压制
@@ -13,8 +13,8 @@ import { INDEPENDENCE_CONFIG } from '../../config/diplomacy.js';
 import { getNationGDP } from './economyUtils.js';
 
 /**
- * 总督任期目标 (Governor Mandates)
- * 决定总督治理的侧重点，并修正属性收益
+ * 总管任期目标 (Governor Mandates)
+ * 决定总管治理的侧重点，并修正属性收益
  */
 export const GOVERNOR_MANDATES = {
     pacify: {
@@ -48,10 +48,10 @@ export const GOVERNOR_MANDATES = {
 };
 
 /**
- * 总督效果配置 (数值增强版)
+ * 总管效果配置 (数值增强版)
  */
 export const GOVERNOR_EFFECTS_CONFIG = {
-    // 基础效果（无总督时）
+    // 基础效果（无总管时）
     base: {
         independenceReduction: 0,
         tributeModifier: 1.0,
@@ -103,8 +103,8 @@ export const GOVERNOR_EFFECTS_CONFIG = {
 };
 
 /**
- * 计算总督的完整效果
- * @param {Object} official - 分配的官员对象
+ * 计算总管的完整效果
+ * @param {Object} official - 分配的名流对象
  * @param {Object} vassalNation - 附庸国家对象
  * @returns {Object} 效果汇总
  */
@@ -262,7 +262,7 @@ function generateGovernorEvent(official, mandate, nation) {
 }
 
 /**
- * 计算总督的腐败损失
+ * 计算总管的腐败损失
  * @param {number} tributeAmount - 原始朝贡金额
  * @param {number} corruptionRate - 腐败率
  * @returns {Object} { actualTribute, siphoned }
@@ -276,7 +276,7 @@ export const calculateCorruptionLoss = (tributeAmount, corruptionRate) => {
 };
 
 /**
- * 应用总督效果到附庸国
+ * 应用总管效果到附庸国
  * @param {Object} nation - 附庸国家对象
  * @param {Object} governorEffects - calculateGovernorFullEffects 的返回值
  * @returns {Object} 更新后的国家对象
@@ -313,8 +313,8 @@ export const applyGovernorEffectsToVassal = (nation, governorEffects) => {
 };
 
 /**
- * 检查官员是否可以被分配为总督
- * @param {Object} official - 官员对象
+ * 检查名流是否可以被分配为总管
+ * @param {Object} official - 名流对象
  * @param {Array} allVassals - 所有附庸国家列表
  * @returns {Object} { canAssign, reason }
  */
@@ -323,7 +323,7 @@ export const canAssignAsGovernor = (official, allVassals = []) => {
         return { canAssign: false, reason: 'no_official' };
     }
 
-    // 检查是否已经是某个附庸的总督
+    // 检查是否已经是某个附庸的总管
     const existingAssignment = allVassals.find(v =>
         v.vassalPolicy?.controlMeasures?.governor?.officialId === official.id
     );
@@ -340,10 +340,10 @@ export const canAssignAsGovernor = (official, allVassals = []) => {
 };
 
 /**
- * 获取指定附庸的总督官员对象
+ * 获取指定附庸的总管名流对象
  * @param {Object} nation - 附庸国家对象
- * @param {Array} officials - 所有官员列表
- * @returns {Object|null} 总督官员对象或null
+ * @param {Array} officials - 所有名流列表
+ * @returns {Object|null} 总管名流对象或null
  */
 export const getGovernorOfficial = (nation, officials = []) => {
     const officialId = nation?.vassalPolicy?.controlMeasures?.governor?.officialId;

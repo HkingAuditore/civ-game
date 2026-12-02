@@ -53,7 +53,7 @@ export const STRATUM_ORGANIZATION_MULTIPLIER = {
     // 上层
     capitalist: 2.4,    // 资本家 (原2.0)
     landowner: 1.8,     // 地主 (原1.5)
-    official: 1.5,      // 官员 (原1.2)
+    official: 1.5,      // 名流 (原1.2)
     engineer: 1.4,      // 工程师 (原1.0)
     // 中层
     merchant: 1.5,      // 商人 (原1.1)
@@ -85,7 +85,7 @@ export const RIVAL_PAIRS = {
     engineer: 'capitalist',
     navigator: 'merchant',
     scribe: 'cleric',
-    // 缺失对立面的阶层默认对立官员
+    // 缺失对立面的阶层默认对立名流
     official: 'merchant',
     landowner: 'peasant',
     capitalist: 'worker',
@@ -612,7 +612,7 @@ export function updateStratumOrganization(
         growthRate = 0;
     }
 
-    // 官员阶层完全禁用叛乱组织度系统
+    // 名流阶层完全禁用叛乱组织度系统
     if (stratumKey === 'official') {
         state.organization = 0;
         state.stage = ORGANIZATION_STAGE.PEACEFUL;

@@ -871,12 +871,12 @@ export const useGameLoop = (gameState, addLog, actions) => {
         setLegitimacy, // 鍚堟硶鎬ф洿鏂板嚱鏁?
         setModifiers, // Modifiers更新函数
 difficulty, // 游戏难度
-        officials, // 官员系统
+        officials, // 名流系统
         setOfficials, // 瀹樺憳鐘舵€佹洿鏂板嚱鏁?
         officialsSimCursor,
         setOfficialsSimCursor,
-        officialCapacity, // 官员容量
-        setOfficialCapacity, // 官员容量更新函数
+        officialCapacity, // 名流容量
+        setOfficialCapacity, // 名流容量更新函数
         ministerAssignments,
         ministerAutoExpansion,
         lastMinisterExpansionDay,
@@ -1326,7 +1326,7 @@ difficulty, // 游戏难度
                 current.eventEffectSettings,
             );
 
-            // 官员薪水计算
+            // 名流薪水计算
             const officialDailySalary = calculateTotalDailySalary(current.officials || []);
             const canAffordOfficials = (current.resources?.silver || 0) >= officialDailySalary;
 
@@ -1501,7 +1501,7 @@ difficulty, // 游戏难度
                 eventBuildingProductionModifiers: buildingProductionModifiers,
                 previousLegitimacy: current.legitimacy ?? 0,
 
-                // 官员系统
+                // 名流系统
                 officials: current.officials || [],
                 officialsSimCursor: current.officialsSimCursor || 0,
                 officialsPaid: canAffordOfficials,
@@ -1690,14 +1690,14 @@ difficulty, // 游戏难度
                 let forcedSubsidyUnpaid = 0;
 
                 // 鎵ｉ櫎瀹樺憳钖按锛堝疄浠橈細鏈€澶氭墸鍒?锛?
-                // 如果薪水为负数，则从官员那里收取费用（需要在simulation中处理官员财富扣除）
+                // 如果薪水为负数，则从名流那里收取费用（需要在simulation中处理名流财富扣除）
                 if (officialDailySalary > 0) {
                     const before = Number(adjustedResources.silver || 0);
                     const pay = Math.min(officialDailySalary, before);
                     adjustedResources.silver = before - pay;
                     officialSalaryPaid = pay;
                 } else if (officialDailySalary < 0) {
-                    // 负薪酬：从官员那里收钱到国库
+                    // 负薪酬：从名流那里收钱到国库
                     // 实际收到的金额会在simulation涓牴鎹畼鍛樿储瀵岃绠?
                     // 这里先记录预期收入（负数），实际收入会在simulation中更新
                     officialSalaryPaid = officialDailySalary; // 负数表示预期收入
@@ -1844,7 +1844,7 @@ difficulty, // 游戏难度
                 if (_fiscalDebug) {
                     if (breakdown.subsidy) debugLog('fiscal', '  奉献补贴:', breakdown.subsidy.toFixed(2));
                     if (breakdown.tariffSubsidy) debugLog('fiscal', '  商路奉献补贴:', breakdown.tariffSubsidy.toFixed(2));
-                    if (officialSalaryPaid > 0) debugLog('fiscal', '  官员薪俸:', officialSalaryPaid.toFixed(2));
+                    if (officialSalaryPaid > 0) debugLog('fiscal', '  名流酬金:', officialSalaryPaid.toFixed(2));
                     if (forcedSubsidyPaid > 0) debugLog('fiscal', '  强制补贴:', forcedSubsidyPaid.toFixed(2));
                     if (breakdown.policyExpense) debugLog('fiscal', '  政令支出:', breakdown.policyExpense.toFixed(2));
                     if (breakdown.priceControlExpense) debugLog('fiscal', '  价格管制支出:', breakdown.priceControlExpense.toFixed(2));
@@ -1902,7 +1902,7 @@ difficulty, // 游戏难度
                 // === useGameLoop本地扣除（simulation涔嬪悗锛?==
                 const useGameLoopDeductions = [];
                 if (officialSalaryPaid > 0) {
-                    useGameLoopDeductions.push({ reason: '官员薪俸', amount: -officialSalaryPaid });
+                    useGameLoopDeductions.push({ reason: '名流酬金', amount: -officialSalaryPaid });
                 }
                 if (forcedSubsidyPaid > 0) {
                     useGameLoopDeductions.push({ reason: '强制补贴', amount: -forcedSubsidyPaid });
@@ -2602,7 +2602,7 @@ difficulty, // 游戏难度
 
                 _apMark('ideology+investment_dispatch');
 
-                // ========== 官员成长系统（每日经验与升级）==========
+                // ========== 名流成长系统（每日经验与升级）==========
                 let progressionChanges = [];
                 if (result.officials && result.officials.length > 0) {
                     const progressionResult = updateAllOfficialsDaily(result.officials, {
@@ -2616,7 +2616,7 @@ difficulty, // 游戏难度
                         const statDetails = Object.entries(change.statChanges || {})
                             .map(([stat, val]) => `${stat}+${val}`)
                             .join(', ');
-                        addLog('[官员升级] ' + change.officialName + ' 升至 Lv.' + change.newLevel + ' (' + statDetails + ')');
+                        addLog('[名流进阶] ' + change.officialName + ' 升至 Lv.' + change.newLevel + ' (' + statDetails + ')');
                     });
                 }
 
@@ -2677,14 +2677,14 @@ difficulty, // 游戏难度
                         const triggerChance = Math.min(0.15, 0.02 * loyaltyFactor);
 
                         if (Math.random() < triggerChance) {
-                            // [FIX] 添加安全检查：确保目标官员有有效的ID，避免意外删除其他官员
+                            // [FIX] 添加安全检查：确保目标名流有有效的ID，避免意外删除其他名流
                             const targetId = target.official.id;
                             if (!targetId) {
                                 console.error('[COUP BUG] Target official has no ID:', target.official);
                             }
-                            // [FIX] 防止同一官员在状态更新前重复触发变乱（多tick竞态）
+                            // [FIX] 防止同一名流在状态更新前重复触发变乱（多tick竞态）
                             if (coupTriggeredOfficialIds.current.has(targetId)) {
-                                // 该官员已触发变乱，跳过
+                                // 该名流已触发变乱，跳过
                             } else {
                                 coupTriggeredOfficialIds.current.set(targetId, current.daysElapsed || 0);
                                 // [PERF] Tick-based cleanup: remove entries older than 180 ticks (~half a year)
@@ -2700,18 +2700,18 @@ difficulty, // 游戏难度
                             const newOfficials = officialsList.filter(o => o && o.id && o.id !== targetId);
                             // [BUG FIX] simulation 仅在建筑发生变动时才返回 result.buildings，否则为 null（性能优化）。
                             //   变乱多半发生在没有建筑变动的 tick，若此处用 result.buildings(=null) 会得到空对象 {}，
-                            //   随后写回 setBuildings 时会把玩家所有建筑清空（表现为"官员叛乱后建筑全部消失"）。
+                            //   随后写回 setBuildings 时会把玩家所有建筑清空（表现为"名流叛乱后建筑全部消失"）。
                             //   回退到本 tick 喂给 simulation 的 mergedBuildings（含 pending 增量）作为权威建筑状态。
                             const newBuildings = { ...(result.buildings || mergedBuildings || current.buildings || {}) };
                             const newBuildingUpgrades = { ...(result.buildingUpgrades || current.buildingUpgrades || {}) };
                             const newPopStructure = { ...(result.popStructure || current.popStructure || {}) };
                             let populationLoss = 1;
 
-                            // 携资叛逃：只扣除该官员的"私产"建筑（_propertySummary）。
-                            // 注意：代经营/国有建筑（_managedSummary）不会跟着官员走，这里不动。
+                            // 携资叛逃：只扣除该名流的"私产"建筑（_propertySummary）。
+                            // 注意：代经营/国有建筑（_managedSummary）不会跟着名流走，这里不动。
                             // [BUG FIX] 旧实现只减 buildings 不减 buildingUpgrades，会出现
                             //   buildings[bid] 已为 0 但 buildingUpgrades[bid][level] 残留的数据漂移。
-                            //   按官员私产的等级分布（_propertySummary.byBuildingLevel）从高到低同步扣减。
+                            //   按名流私产的等级分布（_propertySummary.byBuildingLevel）从高到低同步扣减。
                             const coupPropertySummary = target.official._propertySummary || {};
                             const coupByBuildingLevel = coupPropertySummary.byBuildingLevel || {};
 
@@ -2729,8 +2729,8 @@ difficulty, // 游戏难度
                                     delete newBuildings[buildingId];
                                 }
 
-                                // 同步减少 buildingUpgrades：按官员私产的等级分布从高到低优先扣除
-                                // （高等级建筑通常是官员"自掏腰包升级"的，谋反时跟随）
+                                // 同步减少 buildingUpgrades：按名流私产的等级分布从高到低优先扣除
+                                // （高等级建筑通常是名流"自掏腰包升级"的，谋反时跟随）
                                 const levelMap = coupByBuildingLevel[buildingId] || {};
                                 const upgradeLevels = Object.keys(levelMap)
                                     .map(l => Number(l))
@@ -3359,11 +3359,11 @@ difficulty, // 游戏难度
                     if (result.army) {
                         setArmy(result.army); // 保存战斗损失
                     }
-                    // 更新官员状态（含独立财务数据）
-                    // [FIX] 使用函数式更新，合并新雇佣/已解雇的官员避免竞态条件覆盖
+                    // 更新名流状态（含独立财务数据）
+                    // [FIX] 使用函数式更新，合并新雇佣/已解雇的名流避免竞态条件覆盖
                     if (nextOfficials) {
                         setOfficials(prevOfficials => {
-                            // 如果 simulation 返回的官员列表和当前状态一致，直接使用
+                            // 如果 simulation 返回的名流列表和当前状态一致，直接使用
                             if (!prevOfficials || prevOfficials.length === 0) {
                                 return nextOfficials;
                             }
@@ -3372,13 +3372,13 @@ difficulty, // 游戏难度
                             const simOfficialMap = new Map(nextOfficials.map(o => [o?.id, o]));
                             const prevOfficialIdSet = new Set(prevOfficials.map(o => o?.id).filter(Boolean));
 
-                            // 找出当前状态中存在但 simulation 结果中没有的官员（新雇佣的）
+                            // 找出当前状态中存在但 simulation 结果中没有的名流（新雇佣的）
                             const newlyHiredOfficials = prevOfficials.filter(
                                 o => o?.id && !simOfficialMap.has(o.id)
                             );
 
-                            // [FIX] 找出 simulation 结果中存在但当前状态中没有的官员（已被解雇/处置的）
-                            // 这些官员是用户在 tick 运行期间解雇的，simulation 用的是旧快照所以还带着它们
+                            // [FIX] 找出 simulation 结果中存在但当前状态中没有的名流（已被解雇/处置的）
+                            // 这些名流是用户在 tick 运行期间解雇的，simulation 用的是旧快照所以还带着它们
                             const firedOfficialIds = new Set(
                                 nextOfficials.filter(o => o?.id && !prevOfficialIdSet.has(o.id)).map(o => o.id)
                             );
@@ -3388,14 +3388,14 @@ difficulty, // 游戏难度
                                 return nextOfficials;
                             }
 
-                            // 从 simulation 结果中排除已解雇的官员，保留更新后的财务数据
+                            // 从 simulation 结果中排除已解雇的名流，保留更新后的财务数据
                             let baseOfficials = nextOfficials;
                             if (firedOfficialIds.size > 0) {
                                 debugLog('mainThread', `[FIRE FIX] Removing ${firedOfficialIds.size} fired official(s) that simulation still carried`);
                                 baseOfficials = nextOfficials.filter(o => !firedOfficialIds.has(o?.id));
                             }
 
-                            // 合并：过滤后的 simulation 结果 + 新雇佣的官员
+                            // 合并：过滤后的 simulation 结果 + 新雇佣的名流
                             if (newlyHiredOfficials.length > 0) {
                                 debugLog('mainThread', `[HIRE FIX] Preserving ${newlyHiredOfficials.length} newly hired official(s) from race condition`);
                             }
@@ -3411,7 +3411,7 @@ difficulty, // 游戏难度
                     }                    if (typeof result.officialsSimCursor === 'number' && typeof setOfficialsSimCursor === 'function') {
                         setOfficialsSimCursor(result.officialsSimCursor);
                     }
-                    // 更新官员容量（基于时代、体制、科技动态计算）
+                    // 更新名流容量（基于时代、体制、科技动态计算）
                     if (typeof result.effectiveOfficialCapacity === 'number' && typeof setOfficialCapacity === 'function') {
                         setOfficialCapacity(result.effectiveOfficialCapacity);
                     }

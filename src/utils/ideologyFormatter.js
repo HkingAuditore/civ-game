@@ -98,7 +98,7 @@ export const BUILDING_ID_LABELS = {
 /** 规则修改类型 -> 中文显示名 */
 export const RULE_MOD_LABELS = {
     building_cost_mod: '建筑费用',
-    official_bonus: '官员体系效率',
+    official_bonus: '名流共事效率',
     tax_modifier: '总体奉献比例',
     cooldown_mod: '冷却时间',
     price_volatility_mod: '价格波动',
@@ -120,7 +120,7 @@ export const RULE_MOD_LABELS = {
 export const CONVERTER_SOURCE_LABELS = {
     resource: '资源',
     buildingCount: '建筑数量',
-    officialCount: '官员数量',
+    officialCount: '名流人数',
     population: '人口',
     stability: '稳定度',
     warCount: '战争数',
@@ -149,8 +149,8 @@ export const CONVERTER_SOURCE_NAME_LABELS = {
     food: '粮食',
     stability: '稳定度',
     population: '人口',
-    official: '官员',
-    officialCount: '官员',
+    official: '名流',
+    officialCount: '名流',
     chain: '完整产业链',
     naval: '海军单位',
     infantry: '步兵单位',
@@ -308,7 +308,7 @@ export function getConverterSourcePhrase(converter, step) {
         case 'specificBuilding':
             return `每${step}座${sourceName}`;
         case 'officialCount':
-            return `每${step}名官员`;
+            return `每${step}位名流`;
         case 'population':
             if (converter.source && converter.source !== 'population') {
                 return `每${step}${getStratumName(converter.source)}人口`;
@@ -534,7 +534,7 @@ export function describeTriggerEffect(te) {
         case 'official_faction_bonus': {
             const bonusDetail = describeBonusDetail(te.bonus);
             const fName = te.faction || '班底';
-            return `每${te.per || 1}个${fName}官员: ${bonusDetail || '额外加成'}`;
+            return `每${te.per || 1}个${fName}名流: ${bonusDetail || '额外加成'}`;
         }
         case 'resource_drain': {
             const resName = RESOURCE_LABELS[te.resource] || te.resource;

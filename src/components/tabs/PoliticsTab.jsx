@@ -1,6 +1,6 @@
 
-// 政令标签页组件 -> 改名为政务标签页 (由于不再只包含政令)
-// 显示政府、奉献及官员管理
+// 政令标签页组件 -> 改名为事务标签页 (由于不再只包含政令)
+// 显示政府、奉献及名流事务
 
 import React, { memo } from 'react';
 import { createPortal } from 'react-dom';
@@ -524,8 +524,8 @@ const BusinessTaxCard = ({ building, displayPercent, buildingCount, draftPercent
 };
 
 /**
- * 政务标签页组件 (PoliticsTab)
- * 管理政府、奉献和官员
+ * 事务标签页组件 (PoliticsTab)
+ * 管理政府、奉献和名流
  */
 const PoliticsTabComponent = ({
     // Shared Props
@@ -959,7 +959,7 @@ const PoliticsTabComponent = ({
                 >
                     <span className="flex items-center justify-center gap-1.5 font-bold">
                         <Icon name="Landmark" size={14} />
-                        政务
+                        事务
                     </span>
                 </button>
                 <button
@@ -982,7 +982,7 @@ const PoliticsTabComponent = ({
                     <span className="flex items-center justify-center gap-1.5 font-bold">
                         {epoch < 1 && <Icon name="Lock" size={12} className="text-gray-500" />}
                         <Icon name="Users" size={14} />
-                        官员
+                        名流
                     </span>
                 </button>
             </div>
@@ -1187,9 +1187,9 @@ const PoliticsTabComponent = ({
                 ) : (
 <div className="glass-ancient p-4 rounded-lg border border-ancient-gold/30 text-center">
                         <Icon name="Lock" size={48} className="text-gray-500 mx-auto mb-4" />
-                        <h3 className="text-lg font-bold text-gray-400 mb-2">官员系统未解锁</h3>
+                        <h3 className="text-lg font-bold text-gray-400 mb-2">名流共事未解锁</h3>
                         <p className="text-gray-500 text-sm">
-                            进入<span className="text-orange-400 font-semibold">青铜时代</span>后，方可启用官员制度。
+                            进入<span className="text-orange-400 font-semibold">青铜时代</span>之后才能请名流共事。
                         </p>
                     </div>
                 )

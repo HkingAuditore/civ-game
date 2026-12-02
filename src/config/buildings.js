@@ -439,7 +439,7 @@ export const BUILDINGS = [
     {
         id: 'town_hall',
         name: "市政厅",
-        desc: "官员办公地，提供官员岗位，需要少量维护。",
+        desc: "名流议事处，提供名流席位，需要少量维护。",
         baseCost: { brick: 200, plank: 200, cloth: 20 },
         input: { brick: 0.20, papyrus: 0.02, delicacies: 0.05, fine_clothes: 0.02, culture: 0.03, science: 0.05 },
         output: { silver: 8, culture: 1 }, // silver 主产（行政奉献），culture 副产
@@ -807,8 +807,8 @@ export const BUILDINGS = [
 
     {
         id: 'magistrate_office',
-        name: "官署",
-        desc: "早期行政机构，管理青铜时代的奉献与民政。提供少量官员岗位。",
+        name: "管事房",
+        desc: "早期行政机构，管理青铜时代的奉献与民政。提供少量名流席位。",
         baseCost: { plank: 80, stone: 60, brick: 40 },
         input: { papyrus: 0.05, brick: 0.03 },
         output: { silver: 0.6 },

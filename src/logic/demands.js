@@ -464,7 +464,7 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
             });
         }
 
-        // [NEW] 满意度上限过低（由生活水平+官员负面效果决定）
+        // [NEW] 满意度上限过低（由生活水平+名流负面效果决定）
         const effectiveCap = approvalBill.effectiveApprovalCap;
         if (effectiveCap != null && effectiveCap < 70 && approval < effectiveCap) {
             const isCoalitionCap = approvalBill.isCoalition && approvalBill.coalitionCapPenalty > 0;
@@ -474,7 +474,7 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
                 label: isCoalitionCap ? '联盟期望限制' : '满意度上限限制',
                 detail: isCoalitionCap
                     ? `满意度被限制在 ${Number(effectiveCap).toFixed(0)}%（联盟成员想要更好的生活，提升生活水平可降低此惩罚）`
-                    : `满意度被限制在 ${Number(effectiveCap).toFixed(0)}%（由生活水平+官员惩罚决定）`,
+                    : `满意度被限制在 ${Number(effectiveCap).toFixed(0)}%（由生活水平+名流惩罚决定）`,
                 contribution: Math.min(2.0, (70 - effectiveCap) / 20),
                 severity: effectiveCap < 50 ? 'danger' : 'warning',
             });
@@ -640,7 +640,7 @@ export function analyzeDissatisfactionSources(stratumKey, context) {
                     type: 'approvalCap',
                     icon: 'MinusCircle',
                     label: '满意度上限压制',
-                    detail: `上限 ${Number(approvalBill.capApplied).toFixed(0)}%（生活水平/官员惩罚导致）`,
+                    detail: `上限 ${Number(approvalBill.capApplied).toFixed(0)}%（生活水平/名流惩罚导致）`,
                     contribution: 1.0,
                     severity: 'warning',
                 });

@@ -555,8 +555,8 @@ export const simulateTick = ({
     migrationCooldowns = {}, // 阶层迁移冷却状?
 
     difficulty, // 游戏难度设置
-    officials = [], // 官员列表
-    officialsSimCursor = 0, // 官员分片模拟游标
+    officials = [], // 名流列表
+    officialsSimCursor = 0, // 名流分片模拟游标
     activeDecrees, // [NEW] Reform decrees
     officialsPaid = true, // 是否足额支付薪水
     ministerAssignments = {}, // [NEW] Minister role assignments
@@ -1109,7 +1109,7 @@ export const simulateTick = ({
         return scaledEffects;
     };
 
-    // === 应用官员效果（含薪水不足减益?===
+    // === 应用名流效果（含薪水不足减益?===
     const activeOfficialEffects = scaleOfficialEffects(
         getAggregatedOfficialEffects(officials, officialsPaid),
         ideologyOfficialBonusMod
@@ -1127,7 +1127,7 @@ export const simulateTick = ({
 
     // [DEBUG] Track after officials
     bonusDebug.afterOfficials = bonuses.taxBonus || 0;
-    // === 应用官员专属效果?bonuses ===
+    // === 应用名流专属效果?bonuses ===
     // 科研速度 ?scienceBonus
     if (activeOfficialEffects.researchSpeed) {
         bonuses.scienceBonus = (bonuses.scienceBonus || 0) + activeOfficialEffects.researchSpeed;
@@ -1252,7 +1252,7 @@ export const simulateTick = ({
     // 主张生产成本效果存储供后续使?
     bonuses.stanceProductionInputCost = stanceEffects.productionInputCost || {};
 
-    // === 部长任命加成 ===
+    // === 主事委派加成 ===
     const ministerRoster = buildMinisterRoster(officials || []);
     const ministerEffects = {
         buildingBonuses: {},
@@ -1538,9 +1538,9 @@ export const simulateTick = ({
         // corruption_mod: 叠加到腐败率（负值=减少腐败）
         const ideoCorruptionMod = ideologyRuleMods.corruption_mod?._global || 0;
         if (ideoCorruptionMod) bonuses.corruption = Math.max(0, (bonuses.corruption || 0) + ideoCorruptionMod);
-        // official_bonus: 作为官员体系整体强度修正，供 UI/后续系统消费
+        // official_bonus: 作为名流体系整体强度修正，供 UI/后续系统消费
         bonuses.ideoOfficialBonusMod = ideologyRuleMods.official_bonus?._global || 0;
-        // official_capacity: 理念加官员上限（整数加成）
+        // official_capacity: 理念加名流上限（整数加成）
         bonuses.ideoOfficialCapacityBonus = Math.floor(ideologyRuleMods.official_capacity?._global || 0);
         // tax_modifier: 作用于整体收取奉献倍率，和 taxIncome 区分开
         bonuses.ideoTaxModifier = ideologyRuleMods.tax_modifier?._global || 0;
@@ -1824,13 +1824,13 @@ export const simulateTick = ({
     // ========== 统一业主系统：修正非阶层业主的建筑岗?==========
     // 使用 buildOwnershipListFromLegacy 从分散数据源构建业主信息
     // 然后根据业主类型调整 jobsAvailable
-    // 核心逻辑：只有阶层业?STRATUM)才提供业主岗位，其他类型(官员/外资/国企)不提?
+    // 核心逻辑：只有阶层业?STRATUM)才提供业主岗位，其他类型(名流/外资/国企)不提?
 
-    // 每个建筑的实际岗位需求（考虑外资/官员减少业主岗位?
+    // 每个建筑的实际岗位需求（考虑外资/名流减少业主岗位?
     perfStart('ownerJobsAdjust');
     const buildingJobsRequired = {};
     // [BUGFIX] 记录每个建筑类型的业主分布，用于按比例分摊工资责任
-    // 修复：1 个本国阶层业主被错误地承担了同类型 N 栋建筑（含外资/官员私产/国有）的全部雇员工资
+    // 修复：1 个本国阶层业主被错误地承担了同类型 N 栋建筑（含外资/名流私产/国有）的全部雇员工资
     // 结构：{ buildingId: { stratumCount, officialCount, officialOwners: { officialId: count }, foreignCount, stateCount, stateManagedBy: { officialId: count }, totalCount } }
     const buildingOwnershipMap = {};
 
@@ -2106,9 +2106,9 @@ export const simulateTick = ({
     const defaultWageEstimate = calculateWeightedAverageWage(popStructure, previousWages);
 
     // 处理岗位上限（裁员）：如果职业人数超过岗位数，将多出的人转为失业
-    // 注意：official 阶层不参与自由流动，人数由雇佣的官员数决?
+    // 注意：official 阶层不参与自由流动，人数由雇佣的名流数决?
     ROLE_PRIORITY.forEach(role => {
-        if (role === 'official') return; // 官员不参与普通裁员逻辑
+        if (role === 'official') return; // 名流不参与普通裁员逻辑
 
         const current = popStructure[role] || 0;
         const slots = Math.max(0, jobsAvailable[role] || 0);
@@ -2129,13 +2129,13 @@ export const simulateTick = ({
         }
     });
 
-    // === 官员阶层特殊处理 ===
-    // 官员人数 = min(建筑提供的岗? 雇佣的官员数)
+    // === 名流阶层特殊处理 ===
+    // 名流人数 = min(建筑提供的岗? 雇佣的名流数)
     const officialJobs = jobsAvailable.official || 0;
     const hiredOfficialCount = Array.isArray(officials) ? officials.length : 0;
     const actualOfficialCount = hiredOfficialCount; // Allow all hired officials to be counted, even if exceeding jobs
     popStructure.official = actualOfficialCount;
-    // 官员财富由每位官员独立持有，不计?wealth.official（清零以避免重复?
+    // 名流财富由每位名流独立持有，不计?wealth.official（清零以避免重复?
     wealth.official = 0;
 
     let taxModifier = 1.0;
@@ -2147,7 +2147,7 @@ export const simulateTick = ({
     let legitimacyTaxModifier = getLegitimacyTaxModifier(previousLegitimacy);
 
     // 奉献征收效率：基础效率 = taxModifier × legitimacyTaxModifier（范围 [0.3, 1.0]）
-    // taxBonus/ideoTaxModifier 用于恢复效率损耗（如官员加成减少腐败），而非凭空增增加奉献收
+    // taxBonus/ideoTaxModifier 用于恢复效率损耗（如名流加成减少腐败），而非凭空增增加奉献收
     // 公式：effectiveTaxModifier = base + (1 - base) × bonusRecovery，结果永远 ≤ 1.0
     const baseTaxEfficiency = taxModifier * legitimacyTaxModifier; // [0.3, 1.0]
     const bonusRecovery = Math.max(0, Math.min(1, (bonuses.taxBonus || 0) + (bonuses.ideoTaxModifier || 0)));
@@ -2799,12 +2799,12 @@ export const simulateTick = ({
         let inputCostPerMultiplier = 0;
         let isInLowEfficiencyMode = false;
 
-        // === 应用生产成本修正（官员效?+ 做事主张效果?===
+        // === 应用生产成本修正（名流效?+ 做事主张效果?===
         // 只对?input 且有 output 的建筑生效（加工类建筑）
         const hasInput = Object.keys(effectiveOps.input).length > 0;
         const hasOutput = Object.keys(effectiveOps.output).some(k => k !== 'maxPop' && k !== 'militaryCapacity');
         if (hasInput && hasOutput) {
-            // 合并官员效果和做事主张效?
+            // 合并名流效果和做事主张效?
             const officialInputCostMod = bonuses.officialProductionInputCost?.[b.id] || 0;
             const stanceInputCostMod = bonuses.stanceProductionInputCost?.[b.id] || 0;
             // V2: 理念建筑消耗修正（按建筑分类 scope）
@@ -3039,7 +3039,7 @@ export const simulateTick = ({
             let minAffordableMultiplier = Infinity;
             const ownerDetails = debugData ? [] : null;
             // [口径统一] 业主可负担门槛只覆盖该阶层"实际拥有"的建筑份额。
-            //   官员私产 / 外资 / 国有部分由各自渠道出资（参见工资分摊 stratumShare 段），
+            //   名流私产 / 外资 / 国有部分由各自渠道出资（参见工资分摊 stratumShare 段），
             //   不应让本国阶层业主为这些非己有建筑垫付运营现金、连带把整类型产量拖垮。
             const ownershipForAfford = buildingOwnershipMap[b.id] || null;
             const stratumOwnedShare = (ownershipForAfford && ownershipForAfford.totalCount > 0)
@@ -3385,7 +3385,7 @@ export const simulateTick = ({
             };
         });
 
-        // [BUGFIX] 业主工资责任按 ownership 类型分摊，避免 1 个本国阶层业主为外资/官员私产/国有建筑的雇员买单
+        // [BUGFIX] 业主工资责任按 ownership 类型分摊，避免 1 个本国阶层业主为外资/名流私产/国有建筑的雇员买单
         // ownerPaidRatio 保留为按"虚拟 owner 通道"区分的比例对象，仅供 UI/调试参考；
         // 实际工资发放使用 building-level 整体支付比例 buildingWagePaidRatio。
         const ownerPaidRatio = {}; // { ownerKey | _official | _state | _foreign: paid / bill }
@@ -3455,7 +3455,7 @@ export const simulateTick = ({
                 }
             }
 
-            // 2) 官员私产部分：按 officialOwners 详情从对应 official.wealth 扣除
+            // 2) 名流私产部分：按 officialOwners 详情从对应 official.wealth 扣除
             // 注意：不走 ledger.transfer('official',...)，避免与 4815 行 classFinancialData.official.expense.wages 双重计账（该处已按比例分摊）
             if (officialShare > 0 && ownership && ownership.officialCount > 0) {
                 const officialBill = plannedWageBill * officialShare;
@@ -3675,7 +3675,7 @@ export const simulateTick = ({
                 // taxBreakdown ?Ledger 自动更新
             } else if (totalBusinessTax < 0) {
                 // [FIX] 负值：?owner 比例发放补贴
-                // 补贴也应该受征收效率影响（腐败官员会贪污补贴?
+                // 补贴也应该受征收效率影响（腐败名流会贪污补贴?
                 // 注意：此?efficiency 尚未计算，使?currentStability 估算
                 // 实际到账金额 = 补贴金额 × 效率
                 const subsidyAmount = Math.abs(totalBusinessTax);
@@ -4177,7 +4177,7 @@ export const simulateTick = ({
                 requirement *= WAR_MILITARY_MULTIPLIER;
             }
 
-            // 新增：计算官员平均贪婪度（仅在计算官员阶层需求时生效?
+            // 新增：计算名流平均贪婪度（仅在计算名流阶层需求时生效?
             let officialGreedModifier = 1.0;
             if (key === 'official' && officials && officials.length > 0) {
                 const totalGreed = officials.reduce((sum, off) => sum + (off.greed || 1.0), 0);
@@ -4207,7 +4207,7 @@ export const simulateTick = ({
                 // incomeRatio在这里使用wealthRatio近似（因为高财富意味着历史上收入高?
                 let wealthElasticity = def.wealthElasticity || 1.0;
 
-                // 应用官员贪婪度修正：贪婪度直接放大财富弹性，意味着越有钱越想通过消费展示
+                // 应用名流贪婪度修正：贪婪度直接放大财富弹性，意味着越有钱越想通过消费展示
                 if (key === 'official') {
                     wealthElasticity *= officialGreedModifier;
                 }
@@ -4450,9 +4450,9 @@ export const simulateTick = ({
     // 5. Advanced Cabinet Mechanics (Left/Right Dominance Active Effects)
     // ====================================================================================================
 
-    // [PERF] 内阁机制属于deferred级，按配置频率执行
+    // [PERF] 班底机制属于deferred级，按配置频率执行
     let _freeMarketDebug = null;
-    // 代经营制下，阶层业主扩张的建筑需要分配给代经营制官员代管
+    // 代经营制下，阶层业主扩张的建筑需要分配给代经营制名流代管
     let pendingStateManagedBuildings = {};
     const shouldUpdateCabinet = shouldRunThisTick(tick, 'cabinet');
     if (shouldUpdateCabinet) {
@@ -4592,7 +4592,7 @@ export const simulateTick = ({
                 // logs.push(`- ${exp.owner} built ${id} for ${exp.cost}`);
             });
 
-            // 代经营制下，将阶层业主扩张的建筑记录到 pendingStateManagedBuildings，等待分配给代经营制官员
+            // 代经营制下，将阶层业主扩张的建筑记录到 pendingStateManagedBuildings，等待分配给代经营制名流
             const hasStateManagedOfficials = (officials || []).some(o => (o.propertyPolicy || 'private') === 'state_managed');
             if (hasStateManagedOfficials) {
                 expansions.forEach(exp => {
@@ -4620,7 +4620,7 @@ export const simulateTick = ({
     // ====================================================================================================
     // Move official processing here so their wealth is aggregated into `wealth` BEFORE
     // calculateLivingStandards runs. This ensures StrataPanel shows correct data.
-    // [PERF] 官员系统属于deferred级，按配置频率执行；跳过时保留上次计算的官员财富
+    // [PERF] 名流系统属于deferred级，按配置频率执行；跳过时保留上次计算的名流财富
     // 变量声明提到守卫外部，确保后续代码引用安全
     let totalOfficialWealth = 0;
     let totalOfficialExpense = 0;
@@ -4640,10 +4640,10 @@ export const simulateTick = ({
 
     const officialList = Array.isArray(officials) ? officials : [];
     const officialCount = officialList.length;
-    // [OPTIMIZATION REMOVED] 移除批处理机制，所有官员每个Tick都进行完整计?
+    // [OPTIMIZATION REMOVED] 移除批处理机制，所有名流每个Tick都进行完整计?
     // 原因?
     // 1. 建筑生产、工资发放、盈利都是每个Tick更新?
-    // 2. 官员的收入（薪水、产业收益）和支出（消费、奉献）应该实时计算
+    // 2. 名流的收入（薪水、产业收益）和支出（消费、奉献）应该实时计算
     // 3. 投资决策已有内置冷却时间（INVESTMENT_COOLDOWN=90, UPGRADE_COOLDOWN=60），不会造成性能问题
     updatedOfficials = officialCount === 0 ? [] : officialList.map((official, index) => {
         if (!official) return official;
@@ -4659,7 +4659,7 @@ export const simulateTick = ({
         }
         let currentWealth = Math.min(rawWealth, MAX_WEALTH);
 
-        // [DEBUG] 追踪官员财富变化
+        // [DEBUG] 追踪名流财富变化
         const debugInitialWealth = currentWealth;
 
         // 初始化支出相关变量（需要在使用前声明）
@@ -4674,13 +4674,13 @@ export const simulateTick = ({
         let upgradeCost = 0;
         let managementFeeIncome = 0; // 代经营管理费收入
 
-        // 产业政策薪资倍率（逐官员设置，高薪养廉模式下薪资 x1.6）
+        // 产业政策薪资倍率（逐名流设置，高薪养廉模式下薪资 x1.6）
         const officialPolicy = normalizedOfficial.propertyPolicy || 'private';
         const policyConfig = PROPERTY_POLICY_CONFIG[officialPolicy] || PROPERTY_POLICY_CONFIG.private;
         const policySalaryMultiplier = policyConfig.salaryMultiplier || 1.0;
 
         // 收入：如果足额支付薪水，获得薪水
-        // 负薪酬：官员需要向国库缴纳费用
+        // 负薪酬：名流需要向国库缴纳费用
         if (officialsPaid && typeof normalizedOfficial.salary === 'number') {
             const effectiveSalary = Math.round(normalizedOfficial.salary * policySalaryMultiplier);
             if (effectiveSalary > 0) {
@@ -4694,7 +4694,7 @@ export const simulateTick = ({
                     classFinancialData.official.income.salary = (classFinancialData.official.income.salary || 0) + effectiveSalary;
                 }
             } else if (normalizedOfficial.salary < 0) {
-                // 负薪酬：官员向国库缴纳费用（最多扣到官员财富为0?
+                // 负薪酬：名流向国库缴纳费用（最多扣到名流财富为0?
                 const requiredPayment = Math.abs(normalizedOfficial.salary);
                 const actualPayment = Math.min(requiredPayment, currentWealth);
                 currentWealth = Math.max(0, currentWealth - actualPayment);
@@ -4702,7 +4702,7 @@ export const simulateTick = ({
                 // 记录负薪酬收入到国库（通过ledger系统?
                 if (actualPayment > 0) {
                     ledger.transfer('official', 'state', actualPayment, 'NEGATIVE_SALARY', 'NEGATIVE_SALARY');
-                    // 记录到官员支?
+                    // 记录到名流支?
                     headTaxPaid += actualPayment; // 暂时归入headTaxPaid统计（或可以新增字段?
                 }
 
@@ -4712,7 +4712,7 @@ export const simulateTick = ({
             // console.log(`[OFFICIAL DEBUG] ${normalizedOfficial.name}: NO SALARY! officialsPaid=${officialsPaid}, salary=${normalizedOfficial.salary}, wealth=${currentWealth}`);
         }
 
-        // 支出：官员独立购买商品，更新市场供需与奉献?
+        // 支出：名流独立购买商品，更新市场供需与奉献?
         const expenseBreakdown = {};
         // Soft cap: limit luxury spending per tick to reduce extreme wealth swings.
         const LUXURY_SPEND_CAP_RATIO = 0.05;
@@ -4778,7 +4778,7 @@ export const simulateTick = ({
                         totalOfficialIncome += subsidyAmount;
                         totalOfficialLaborIncome += subsidyAmount; // Add to labor income
                     } else if (tick % 20 === 0) {
-                        recordAggregatedLog(`国库空虚，无法为 官员 支付 ${RESOURCES[resource]?.name || resource} 消费补贴！`);
+                        recordAggregatedLog(`国库空虚，无法为 名流 支付 ${RESOURCES[resource]?.name || resource} 消费补贴！`);
                     }
                 } else if (taxPaid > 0) {
                     ledger.transfer('official', 'state', taxPaid, TRANSACTION_CATEGORIES.EXPENSE.RESOURCE_TAX, TRANSACTION_CATEGORIES.EXPENSE.RESOURCE_TAX);
@@ -4856,7 +4856,7 @@ export const simulateTick = ({
         // [DEBUG] 追踪财富变化 - 商品消费后（按人奉献之前）
         const debugAfterGoodsConsumption = currentWealth;
 
-        // 按人奉献：官员拥有独立财富，因此在此单独结算
+        // 按人奉献：名流拥有独立财富，因此在此单独结算
         // [FIX] 奉献基 = 本 tick 薪俸 + 上一 tick 产业收入（与商人贸易收入同理，产业收入在按人奉献之后才结算）
         const headRate = getHeadTaxRate('official');
         const taxRatioOff = TAX_BASE_RATES?.HEAD_TAX_INCOME_RATIO || 1.0;
@@ -4896,30 +4896,30 @@ export const simulateTick = ({
             }
         }
 
-        // [FIX] 记录官员应计奉献到 classFinancialData，供 UI 显示正确的奉献基
+        // [FIX] 记录名流应计奉献到 classFinancialData，供 UI 显示正确的奉献基
         if (classFinancialData.official) {
             classFinancialData.official.income.taxableIncome = (classFinancialData.official.income.taxableIncome || 0) + officialTotalTaxableIncome;
         }
 
         // [BUG FIX] 移除重复扣支出的代码
         // dailyExpense 已在 consumeOfficialResource 中实时从 currentWealth 扣除（第2948行）
-        // 这里不应该再扣一次，否则会导致官员财富被双重扣减，存款无法积?
+        // 这里不应该再扣一次，否则会导致名流财富被双重扣减，存款无法积?
 
         // [DEBUG] 追踪财富变化 - 按人奉献后
         const debugAfterConsumption = currentWealth;
         const debugPlannedHeadTax = plannedPerCapitaTax;
 
-        // 官员产业收益结算（根据该官员的产业政策模式分流）
+        // 名流产业收益结算（根据该名流的产业政策模式分流）
         const isPrivatePolicy = officialPolicy === 'private';
         const isHighSalaryPolicy = officialPolicy === 'high_salary';
         const isStateManagedPolicy = officialPolicy === 'state_managed';
 
-        // 官员产业收益结算（独立核算）
+        // 名流产业收益结算（独立核算）
         let totalPropertyIncome = 0;
-        let totalOfficialProductionCosts = 0; // 官员建筑的生产成?
-        let totalOfficialWages = 0; // 官员建筑的工资支?
-        let totalOfficialBusinessTax = 0; // 官员建筑的营业奉献
-        let totalOfficialOwnerRevenue = 0; // 官员建筑的业主收?
+        let totalOfficialProductionCosts = 0; // 名流建筑的生产成?
+        let totalOfficialWages = 0; // 名流建筑的工资支?
+        let totalOfficialBusinessTax = 0; // 名流建筑的营业奉献
+        let totalOfficialOwnerRevenue = 0; // 名流建筑的业主收?
         const actualProfitCache = {};
         const getActualProfitPerBuilding = (buildingId) => {
             if (actualProfitCache[buildingId] !== undefined) return actualProfitCache[buildingId];
@@ -4973,12 +4973,12 @@ export const simulateTick = ({
                 totalPropertyIncome += perBuildingProfit * count;
             }
             
-            // [FIX] 记录官员建筑的成本和收入到财务统?
+            // [FIX] 记录名流建筑的成本和收入到财务统?
             const finance = buildingFinancialData?.[buildingId];
             if (finance) {
                 const totalCount = builds?.[buildingId] || 0;
                 if (totalCount > 0) {
-                    // 按比例分摊：官员拥有的建筑数?/ 总建筑数?
+                    // 按比例分摊：名流拥有的建筑数?/ 总建筑数?
                     const ownerShare = count / totalCount;
                     totalOfficialOwnerRevenue += (finance.ownerRevenue || 0) * ownerShare;
                     totalOfficialProductionCosts += (finance.productionCosts || 0) * ownerShare;
@@ -4991,7 +4991,7 @@ export const simulateTick = ({
         });
         if (totalPropertyIncome !== 0) {
             if (isStateManagedPolicy && totalPropertyIncome > 0) {
-                // 代经营制：利润按比例分配给国库和官员管理费
+                // 代经营制：利润按比例分配给国库和名流事务费
                 const profitSplit = calculateStateManagedProfitSplit(totalPropertyIncome, normalizedOfficial);
                 const treasuryIncome = profitSplit.toTreasury || 0;
                 managementFeeIncome = profitSplit.toOfficial;
@@ -5015,7 +5015,7 @@ export const simulateTick = ({
             }
         }
         
-        // [FIX] 记录官员的产业成本和收入到classFinancialData
+        // [FIX] 记录名流的产业成本和收入到classFinancialData
         if (classFinancialData.official) {
             classFinancialData.official.income.ownerRevenue = (classFinancialData.official.income.ownerRevenue || 0) + totalOfficialOwnerRevenue;
             classFinancialData.official.expense.productionCosts = (classFinancialData.official.expense.productionCosts || 0) + totalOfficialProductionCosts;
@@ -5066,7 +5066,7 @@ export const simulateTick = ({
             // 高薪养廉：完全禁止投资
             investmentDecision = null;
         } else if (isStateManagedPolicy) {
-            // 代经营制：国库出资，官员选择经营目标
+            // 代经营制：国库出资，名流选择经营目标
             // 预算为国库可分配金额的一部分（简化处理：使用当前资源中的白银）
             const treasuryBudget = (res.silver || 0) * 0.02; // 每次最多用国库2%
             investmentDecision = processStateManagedInvestment(
@@ -5082,7 +5082,7 @@ export const simulateTick = ({
                 treasuryBudget
             );
         } else {
-            // 私产制：官员用个人财富投资
+            // 私产制：名流用个人财富投资
             investmentDecision = processOfficialInvestment(
                 { ...normalizedOfficial, wealth: currentWealth },
                 tick,
@@ -5151,7 +5151,7 @@ export const simulateTick = ({
             } // end if (investmentCost > 0)
         }
 
-        // 代经营制下，将 pendingStateManagedBuildings 中的建筑分配给第一个代经营制官员代管
+        // 代经营制下，将 pendingStateManagedBuildings 中的建筑分配给第一个代经营制名流代管
         if (isStateManagedPolicy && Object.keys(pendingStateManagedBuildings).length > 0) {
             const firstStateManagedIndex = officialList.findIndex(o => (o.propertyPolicy || 'private') === 'state_managed');
             if (firstStateManagedIndex === index) {
@@ -5233,17 +5233,17 @@ export const simulateTick = ({
         const computedTotalInfluence = Object.values(classInfluence || {}).reduce((sum, v) => sum + (v || 0), 0);
 
         // [FIX] 构建 classIncome 时，由于 roleWagePayout.official 在循环结束后才设置，
-        // 这里需要为官员阶层使用当前官员的薪资作为预估收?
+        // 这里需要为名流阶层使用当前名流的薪资作为预估收?
         const estimatedClassIncome = {
             ...roleWagePayout,
-            // 官员收入使用当前官员的薪资（如果有支付的话）加上产业收入预估
+            // 名流收入使用当前名流的薪资（如果有支付的话）加上产业收入预估
             official: officialsPaid ? (normalizedOfficial.salary || 0) + (normalizedOfficial.lastDayPropertyIncome || 0) : 0
         };
 
         const stanceGameState = {
             classApproval: classApproval,
             classInfluence: classInfluence,
-            classIncome: estimatedClassIncome,  // [FIX] 使用包含官员收入预估的数?
+            classIncome: estimatedClassIncome,  // [FIX] 使用包含名流收入预估的数?
             classLivingStandard: currentClassLivingStandard || {},
             totalInfluence: computedTotalInfluence,
             stability: (currentStability ?? 50) / 100,
@@ -5898,7 +5898,7 @@ export const simulateTick = ({
 
     const baseTotalInfluence = Object.values(classInfluence).reduce((sum, val) => sum + val, 0);
 
-    // 应用官员对出身阶层的影响力加成（方案A：直接增加“绝对影响力点数”，避免后期被阶层基数稀释）
+    // 应用名流对出身阶层的影响力加成（方案A：直接增加“绝对影响力点数”，避免后期被阶层基数稀释）
     const officialInfluencePoints = getOfficialInfluencePoints(officials || [], officialsPaid, {
         classInfluence,
         totalInfluence: baseTotalInfluence,
@@ -6500,7 +6500,7 @@ export const simulateTick = ({
             next.relation = Math.min(100, Math.max(0, (next.relation ?? 50) - dailyPenalty));
         }
 
-        // 应用官员和做事主张的外交加成到玩家与AI的关?
+        // 应用名流和做事主张的外交加成到玩家与AI的关?
         if (!isExpiredNation && bonuses.diplomaticBonus && !next.isRebelNation && !next.isAtWar) {
             // On hard: improving is harder
             const dailyBonus = (bonuses.diplomaticBonus / 30) * relationMultipliers.good;
@@ -8108,7 +8108,7 @@ export const simulateTick = ({
         }
 
 
-        // 应用官员贸易加成到商人财?
+        // 应用名流贸易加成到商人财?
         if (bonuses.tradeBonusMod && totalProfit > 0) {
             const tradeBonus = totalProfit * bonuses.tradeBonusMod;
             wealth.merchant = (wealth.merchant || 0) + tradeBonus;
@@ -8501,7 +8501,7 @@ export const simulateTick = ({
         };
     });
 
-    // 过滤?'official' 阶层，防止其参与自动转职（官员只能通过任命产生?
+    // 过滤?'official' 阶层，防止其参与自动转职（名流只能通过任命产生?
     const migrationRoles = activeRoleMetrics.filter(r => r.role !== 'official');
 
     const totalMigratablePop = migrationRoles.reduce((sum, r) => r.pop > 0 ? sum + r.pop : sum, 0);
@@ -8551,9 +8551,9 @@ export const simulateTick = ({
 
     // [FIX] 同步更新 classLivingStandard 中的 wealthPerCapita
     // 因为 calculateLivingStandards ?wealth 完全更新前调用，导致 wealthPerCapita 可能滞后
-    // 注意：跳过官员阶层，因为官员财富使用独立管理机制（在?3306-3320 行已正确设置?
+    // 注意：跳过名流阶层，因为名流财富使用独立管理机制（在?3306-3320 行已正确设置?
     Object.keys(STRATA).forEach(key => {
-        // 跳过官员阶层，官员的 wealthPerCapita 在官员模拟循环后已正确设?
+        // 跳过名流阶层，名流的 wealthPerCapita 在名流模拟循环后已正确设?
         if (key === 'official') return;
         if (classLivingStandard[key]) {
             const count = popStructure[key] || 0;
@@ -8565,7 +8565,7 @@ export const simulateTick = ({
         }
     });
 
-    // ========== 部长自动扩建系统 ==========
+    // ========== 主事自动扩建系统 ==========
     let nextLastMinisterExpansionDay = normalizeMinisterExpansionCooldowns(lastMinisterExpansionDay);
     const shouldAttemptMinisterExpansion = ECONOMIC_MINISTER_ROLES.some(
         (role) => ministerAssignments?.[role] && ministerAutoExpansion?.[role] === true
@@ -8827,7 +8827,7 @@ export const simulateTick = ({
         }
     });
 
-    // ========== 官员产业升级落地 ==========
+    // ========== 名流产业升级落地 ==========
     if (pendingOfficialUpgrades.length > 0) {
         pendingOfficialUpgrades.forEach(upgrade => {
             const { buildingId, fromLevel, toLevel, officialName, cost } = upgrade;
@@ -8850,7 +8850,7 @@ export const simulateTick = ({
                 delete updatedBuildingUpgrades[buildingId];
             }
 
-            // logs.push(`⚠️ 官员${officialName}升级了${buildingId}（花费${Math.ceil(cost)} 银）`);
+            // logs.push(`⚠️ 名流${officialName}升级了${buildingId}（花费${Math.ceil(cost)} 银）`);
         });
     }
 
@@ -8883,7 +8883,7 @@ export const simulateTick = ({
     // 3. 结果?
     //    - 阶层：支?100% 奉献款（按 effectiveTaxModifier 计算?
     //    - 国库：收?效率% 的奉献款（扣除腐败后）
-    //    - 官员：获?(1-效率)% 的贪污收?
+    //    - 名流：获?(1-效率)% 的贪污收?
     // ============================================================================
 
     // 由于 taxBreakdown 现在?实际入库"，collectedXxx 直接等于 taxBreakdown.xxx?
@@ -8919,7 +8919,7 @@ export const simulateTick = ({
     //     officialsCount: updatedOfficials.length
     // });
 
-    // 腐败分配逻辑：将部分奉献收入视为被贪污挪走（真实从国库扣除），并按权重分配给官员财富?
+    // 腐败分配逻辑：将部分奉献收入视为被贪污挪走（真实从国库扣除），并按权重分配给名流财富?
     // 腐败损失 = 奉献基 × (理论效率 - 实际效率)
     // 例如：奉献?000，理论效?00%，实际效?0% ?腐败损失 = 1000 × (1.0 - 0.7) = 300
     const corruptionLoss = Math.max(0, taxBaseForCorruption * (efficiencyNoCorruption - effectiveTaxEfficiency));
@@ -9007,7 +9007,7 @@ export const simulateTick = ({
 
     // 奉献处理
     // 注意：Ledger 已将奉献 (taxBreakdown.xxx) 添加到国库并记录日志
-    // 征收效率损失已通过腐败分配给官员（?6082-6105 行）
+    // 征收效率损失已通过腐败分配给名流（?6082-6105 行）
     // 这里只需要处理收入倍率加成（如?incomePercentMultiplier > 1?
 
     // [FIX] 方案B：征收效率只影响国库收入，不凭空增加银币
@@ -9120,7 +9120,7 @@ export const simulateTick = ({
 
     _silverCheckpoint('fiscal+corruption');
 
-    // === 官员独立财务计算 ===
+    // === 名流独立财务计算 ===
     // Official processing moved to early simulation phase (before living standards)
     // Set official income for UI report (after applyRoleIncomeToWealth to avoid double count in wealth)
     roleWagePayout.official = totalOfficialIncome || 0;
@@ -9654,7 +9654,7 @@ export const simulateTick = ({
         classExpense: { ...roleExpense }, // [PERF] 浅拷贝复用对象
         jobFill: buildingJobFill,
         jobsAvailable,
-        buildingJobsRequired, // 每个建筑的实际岗位需求（考虑外资/官员减少业主岗位?
+        buildingJobsRequired, // 每个建筑的实际岗位需求（考虑外资/名流减少业主岗位?
         taxes,
         classFinancialData: _shouldComputeFinancialDetail ? classFinancialData : null,
         buildingFinancialData: _shouldComputeFinancialDetail ? buildingFinancialData : null,
@@ -9706,13 +9706,13 @@ export const simulateTick = ({
                 // 阶层财富增长对需求的影响（财富越高需求越高）
                 // 阶层财富增长对需求的影响（财富越高需求越高）
                 stratumWealthMultiplier: stratumWealthMultipliers,
-                // 建筑原料消耗修正（官员效果 + 做事主张效果，累加合并）
+                // 建筑原料消耗修正（名流效果 + 做事主张效果，累加合并）
                 productionInputCost: _mergedProductionInputCost,
                 // 战争经济：建筑战损统计和前线产出惩罚
                 warDamagedBuildings: warDamagedBuildings || {},
                 frontlineProductionPenalty: frontlineProductionPenalty || 0,
             } : null,
-            // 官员效果修饰符（供外部使用）
+            // 名流效果修饰符（供外部使用）
             // V2: 理念 ruleMods 数据（供 hooks 层消费）
             ideologyRuleMods: {
                 buildingCostMod: bonuses.ideoBuildingCostMod || {},
@@ -9758,8 +9758,8 @@ export const simulateTick = ({
         activeFronts, // [NEW] 活跃战线
         _cleanedNationIds: cleanedNationIds,
         activeBattles, // [NEW] 进行中的战斗
-        officials: updatedOfficials, // 更新后的官员列表（含财务数据?
-        // 计算有效官员容量（基于时代、体制、科技和理念）
+        officials: updatedOfficials, // 更新后的名流列表（含财务数据?
+        // 计算有效名流容量（基于时代、体制、科技和理念）
         effectiveOfficialCapacity: calculateOfficialCapacity(epoch, currentPolityEffects || {}, techsUnlocked, bonuses.ideoOfficialCapacityBonus || 0),
         buildings: _buildingsModified ? builds : null, // [FIX] Only return when actually modified to prevent unnecessary state updates
         lastMinisterExpansionDay: nextLastMinisterExpansionDay,

@@ -259,7 +259,7 @@ export const OfficialDetailModal = ({
     const stratumKey = official?.sourceStratum || official?.stratum;
     const stratumDef = STRATA[stratumKey];
 
-    // 官员效果
+    // 名流效果
     const displayEffects = useMemo(() => {
         if (official?.effects && Object.keys(official.effects).length > 0) return official.effects;
         if (Array.isArray(official?.rawEffects) && official.rawEffects.length > 0) {
@@ -280,7 +280,7 @@ export const OfficialDetailModal = ({
     const canEditSalary = typeof onUpdateSalary === 'function' && official?.id;
     const canEditName = typeof onUpdateName === 'function' && official?.id;
     const parsedSalaryDraft = Number.parseInt(salaryDraft, 10);
-    const displayName = official?.name || '官员';
+    const displayName = official?.name || '名流';
     const trimmedNameDraft = nameDraft.trim();
 
     const adminValue = official?.stats?.administrative ?? official?.administrative ?? 50;
@@ -463,7 +463,7 @@ export const OfficialDetailModal = ({
                                 }}
                                 maxLength={20}
                                 className="w-36 bg-gray-900/60 border border-gray-600/60 rounded px-2 py-1 text-sm text-gray-100 focus:outline-none focus:ring-1 focus:ring-emerald-400/60"
-                                placeholder="输入官员姓名"
+                                placeholder="输入名流姓名"
                             />
                         ) : (
                             <div className="text-base font-semibold text-gray-100 truncate max-w-[10rem]">
@@ -471,7 +471,7 @@ export const OfficialDetailModal = ({
                             </div>
                         )}
                         {canEditName && !isEditingName && (
-                            <button type="button" className="p-1 rounded bg-gray-800/70 text-gray-300 hover:text-emerald-300 hover:bg-gray-700/70 transition-colors" onClick={() => setIsEditingName(true)} title="修改官员姓名">
+                            <button type="button" className="p-1 rounded bg-gray-800/70 text-gray-300 hover:text-emerald-300 hover:bg-gray-700/70 transition-colors" onClick={() => setIsEditingName(true)} title="修改名流姓名">
                                 <Icon name="Edit2" size={12} />
                             </button>
                         )}
@@ -562,7 +562,7 @@ export const OfficialDetailModal = ({
                         <div className="rounded-lg border border-gray-700/50 bg-gray-900/40 p-3">
                             <div className="flex items-center gap-2 text-xs font-semibold text-gray-300 mb-2">
                                 <Icon name="BarChart2" size={14} />
-                                官员属性
+                                名流属性
                                 {(official?.level || 1) > 1 && (
                                     <span className="ml-1 px-1.5 py-0.5 bg-purple-900/50 text-purple-300 rounded text-xs">Lv.{official.level}</span>
                                 )}
@@ -611,12 +611,12 @@ export const OfficialDetailModal = ({
                             </div>
                         )}
 
-                        {/* 官员能力/效果 */}
+                        {/* 名流本事/效果 */}
                         {(displayEffects && Object.keys(displayEffects).length > 0 || official?.stratumInfluenceBonus > 0) && (
                             <div className="rounded-lg border border-gray-700/50 bg-gray-900/40 p-3">
                                 <div className="flex items-center gap-2 text-xs font-semibold text-gray-300 mb-2">
                                     <Icon name="Zap" size={14} />
-                                    官员能力
+                                    名流本事
                                 </div>
                                 <div className="space-y-1">
                                     {official?.stratumInfluenceBonus > 0 && (
@@ -954,7 +954,7 @@ export const OfficialDetailModal = ({
                         ) : (
                             <div className="rounded-lg border border-gray-700/50 bg-gray-900/40 p-6 text-center">
                                 <Icon name="Flag" size={24} className="text-gray-600 mx-auto mb-2" />
-                                <div className="text-sm text-gray-500">该官员无做事主张</div>
+                                <div className="text-sm text-gray-500">这位名流没有特别主张</div>
                             </div>
                         )}
                     </div>

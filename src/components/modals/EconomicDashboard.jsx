@@ -524,7 +524,7 @@ export const EconomicDashboard = ({
                       <div className="h-full bg-yellow-500" style={{ width: `${(gdp.government / gdp.total) * 100}%` }}></div>
                     </div>
                     <div className="mt-1 text-xs sm:text-sm text-gray-400">
-                      包括：军费开支 + 官员薪资 + 政府补贴
+                      包括：护队开支 + 名流酬金 + 公家补贴
                     </div>
                   </div>
 

@@ -634,7 +634,7 @@ export const processVassalUpdates = ({
                                 type: 'governor_no_official',
                                 nationId: updated.id,
                                 nationName: updated.name,
-                                message: `${updated.name}的总督职位空缺，控制效果失效`,
+                                message: `${updated.name}的总管职位空缺，控制效果失效`,
                             });
                             // Still charge cost but no effect
                             break;
@@ -673,13 +673,13 @@ export const processVassalUpdates = ({
                         if (govEffects.warnings.includes('low_loyalty_corruption_risk') && Math.random() < 0.01) {
                             // Daily 1% chance to trigger corruption event
                             controlMeasureIndependenceReduction -= 0.05;
-                            logs.push(`⚠️ ${updated.name}的总督${govEffects.officialName}行为不端，引发民众不满`);
+                            logs.push(`⚠️ ${updated.name}的总管${govEffects.officialName}行为不端，引发民众不满`);
                         }
 
-                        // ========== NEW: 处理总督治理事件 (Governor Events) ==========
+                        // ========== NEW: 处理总管治理事件 (Governor Events) ==========
                         if (govEffects.governorEvent) {
                             const event = govEffects.governorEvent;
-                            logs.push(`🏛️ ${updated.name}总督事件: ${event.desc}`);
+                            logs.push(`🏛️ ${updated.name}总管事件: ${event.desc}`);
 
                             // 效果应用
                             if (event.effect.silver) {
@@ -983,11 +983,11 @@ export const calculateEnhancedTribute = (vassalNation) => {
     const resistanceFactor = Math.max(0.3, 1 - (independenceDesire / 150));
     baseTribute *= resistanceFactor;
 
-    // ========== NEW: 应用总督效率加成 ==========
+    // ========== NEW: 应用总管效率加成 ==========
     const governorTributeModifier = vassalNation._governorTributeModifier || 1.0;
     baseTribute *= governorTributeModifier;
 
-    // 应用总督腐败损失
+    // 应用总管腐败损失
     const governorCorruptionRate = vassalNation._governorCorruptionRate || 0;
     const corruptionLoss = baseTribute * governorCorruptionRate;
     baseTribute -= corruptionLoss;
@@ -1176,7 +1176,7 @@ const getEnhancedIndependenceGrowthRate = (nation, epoch) => {
  * 纯每日加减模型，显示当前值和所有影响因素
  * @param {Object} nation - 附庸国对象
  * @param {number} epoch - 当前时代
- * @param {Array} officials - 官员列表（用于计算总督效果）
+ * @param {Array} officials - 名流列表（用于计算总管效果）
  * @param {number} suzereainWealth - 宗主国财富
  * @param {number} suzereainPopulation - 宗主国人口
  * @param {string} difficultyLevel - 游戏难度等级
@@ -1333,7 +1333,7 @@ export const getIndependenceChangeBreakdown = (nation, epoch = 1, officials = []
     // ========== 6. 控制措施减少 ==========
     const controlMeasures = vassalPolicy.controlMeasures || {};
     
-    // 6.1 派遣总督
+    // 6.1 派遣总管
     const governorData = controlMeasures.governor;
     if (governorData && (governorData === true || governorData.active)) {
         const officialId = governorData.officialId;
@@ -1343,7 +1343,7 @@ export const getIndependenceChangeBreakdown = (nation, epoch = 1, officials = []
             const govEffects = calculateGovernorFullEffects(official, nation);
             const reduction = govEffects.independenceReduction || 0.02;
             decreaseFactors.push({
-                name: '派遣总督',
+                name: '派遣总管',
                 value: reduction,
                 description: `${official.name}（威望${official.prestige || 50}）`,
                 effect: 'decrease',
@@ -1351,9 +1351,9 @@ export const getIndependenceChangeBreakdown = (nation, epoch = 1, officials = []
         } else {
             const baseReduction = cfg.controlMeasures?.governor?.independenceReduction || 0.02;
             decreaseFactors.push({
-                name: '派遣总督',
+                name: '派遣总管',
                 value: baseReduction,
-                description: '基础效果（需指派官员）',
+                description: '基础效果（需请名流主持）',
                 effect: 'decrease',
             });
         }

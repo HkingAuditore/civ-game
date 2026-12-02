@@ -1,4 +1,4 @@
-// 官员系统 Store
+// 名流系统 Store
 // 包含：officials, candidates, capacity, ministerAssignments 等
 
 import { create } from 'zustand';
